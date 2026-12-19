@@ -1,0 +1,44 @@
+export const iconPaths = {
+  gold: 'm3 16 2-5h6l2 5H3Zm8 0 2-5h6l2 5H11ZM7 11l2-5h6l2 5H7Z',
+  calculator:
+    'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2 4h8M8 11h1m3 0h1m3 0h0M8 15h1m3 0h1m3 0h0M8 18h1m3 0h1m3 0h0',
+  trend: 'm3 17 6-6 4 4 7-8m-5 0h5v5',
+  down: 'm6 9 6 6 6-6',
+  shield:
+    'm12 22 3-2c4-2.5 5-5 5-9V5l-8-3-8 3v6c0 4 1 6.5 5 9l3 2Zm-3-10 2 2 4-4',
+  clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-10-5v5l3 2',
+  info: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-10-1v6m0-10h.01',
+  arrow: 'M4 12h15m-6-6 6 6-6 6',
+  reset: 'M3 12a9 9 0 1 1 3 7m-3-7V5m0 7h7',
+  scale: 'M12 3v17m-5 1h10M4 7h16M6 7l-4 8h8L6 7Zm12 0-4 8h8l-4-8Z',
+  diamond: 'm3 9 4-5h10l4 5-9 12L3 9Zm0 0h18M9 9l3 12 3-12-2-5',
+  bolt: 'm13 2-9 12h7l-1 8 10-12h-7l1-8Z',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  close: 'm6 6 12 12M18 6 6 18',
+  plus: 'M12 5v14M5 12h14',
+  book: 'M12 6c-3-2-6-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Zm0 0v15',
+} as const
+
+export type IconName = keyof typeof iconPaths
+
+interface IconProps {
+  name: IconName
+  className?: string
+}
+
+export default function Icon({ name, className = 'size-5' }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={iconPaths[name]} />
+    </svg>
+  )
+}
