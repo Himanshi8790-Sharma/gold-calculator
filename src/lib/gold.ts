@@ -1,23 +1,26 @@
 export const navItems = [
   { label: 'Home', href: '/' },
-  { label: 'Gold Calculator', href: '/gold-calculator' },
+  { label: 'Calculator', href: '/gold-calculator' },
   { label: 'Gold Price Guide', href: '/gold-price-guide' },
   { label: 'How It Works', href: '/how-it-works' },
   { label: 'About Us', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact Us', href: '/contact' },
 ] as const
 
 export const footerLinks = {
   tools: [
     { label: 'Home', href: '/' },
-    { label: 'Gold Calculator', href: '/gold-calculator' },
-    { label: 'Gold Price Guide', href: '/gold-price-guide' },
+    { label: 'Calculator', href: '/gold-calculator' },
+    { label: 'Price Guide', href: '/gold-price-guide' },
+    { label: 'Blog', href: '/blog' },
     { label: 'How It Works', href: '/how-it-works' },
   ],
   company: [
     { label: 'About Us', href: '/about' },
     { label: 'Contact', href: '/contact' },
-    { label: 'FAQs', href: '/how-it-works#faq' },
+    { label: 'FAQs', href: '/faq' },
   ],
   legal: [
     { label: 'Privacy Policy', href: '/privacy-policy' },
@@ -166,6 +169,40 @@ export const faqs = [
   },
 ] as const
 
+export const faqPageItems = [
+  ...faqs,
+  {
+    question: 'What does the Gold Calculator estimate?',
+    answer:
+      'It estimates the metal value of gold from the weight and karat you enter using the available market quote. You can also add making charges and tax for an estimate of those costs. It is not an appraisal or an offer to buy or sell.',
+  },
+  {
+    question: 'How do 24K, 22K, and 18K gold affect the estimate?',
+    answer:
+      'The calculator uses 24K as its pure-gold reference. 22K is 22 parts gold out of 24 (about 91.7%), and 18K is 18 parts out of 24 (75%). The selected karat scales the 24K price accordingly.',
+  },
+  {
+    question: 'How is the gold price calculated?',
+    answer:
+      'The 24K spot quote is converted from its USD-per-troy-ounce basis to a price per gram, then converted to your selected currency if needed. The calculator adjusts that price for karat and weight, adds any making charge, and applies the entered tax percentage to the subtotal.',
+  },
+  {
+    question: 'Which weight units can I enter?',
+    answer:
+      'You can enter grams, kilograms, troy ounces, or pennyweight (dwt). Gold prices are commonly quoted per troy ounce. If your scale measures regular ounces, convert that measurement to a supported unit before entering it.',
+  },
+  {
+    question: 'What are making charges?',
+    answer:
+      'Making charges are an optional amount you can add to account for the cost of crafting an item. Enter the amount in the selected currency. The calculator adds it to the gold value before applying the tax percentage.',
+  },
+  {
+    question: 'Does the calculator store my entries?',
+    answer:
+      'Your calculator entries are handled in your browser and are not sent to the market-data providers. No account is required. To retrieve rates, your browser contacts Gold API and Frankfurter; those services may receive standard network request information. See our Privacy Policy for details.',
+  },
+] as const
+
 export const policies = {
   'Privacy Policy':
     'Your calculator entries stay in this page and are not sent to the pricing providers. Your browser contacts Gold API and Frankfurter for market data and Google Fonts for typography; those services may receive standard request information such as your IP address.',
@@ -291,4 +328,180 @@ export const workedExampleRows = [
   { label: 'Making charges', amount: '$50.00', highlight: false },
   { label: 'Tax (5% of $800)', amount: '$40.00', highlight: false },
   { label: 'Estimated purchase total', amount: '$840.00', highlight: true },
+] as const
+
+export const howItWorksStepsHome = [
+  {
+    step: '01',
+    icon: 'scale',
+    title: 'Weight Input',
+    description:
+      'Enter how much your gold weighs in grams, troy ounces, pennyweight, or kilograms.',
+  },
+  {
+    step: '02',
+    icon: 'diamond',
+    title: 'Karat Selection',
+    description:
+      'Select the purity stamped on your item — choose from 10K, 14K, 18K, 22K, or 24K.',
+  },
+  {
+    step: '03',
+    icon: 'trend',
+    title: 'Live Gold Price Feed',
+    description:
+      'The calculator applies the current 24K spot price per gram from a live market feed.',
+  },
+  {
+    step: '04',
+    icon: 'calculator',
+    title: 'Calculation',
+    description:
+      'Multiplies weight × purity fraction × spot rate, then adds optional making charges and tax.',
+  },
+] as const
+
+export const goldPurityGuideRows = [
+  {
+    karat: '24K',
+    purity: '99.9%',
+    ratio: '24 / 24 parts',
+    type: 'Pure gold',
+    bestFor: 'Investment bars, coins & bullion',
+    barWidth: '100%',
+  },
+  {
+    karat: '22K',
+    purity: '91.67%',
+    ratio: '22 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'Traditional fine jewelry & bridal pieces',
+    barWidth: '91.67%',
+  },
+  {
+    karat: '18K',
+    purity: '75%',
+    ratio: '18 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'Fine everyday jewelry & designer rings',
+    barWidth: '75%',
+  },
+  {
+    karat: '14K',
+    purity: '58.33%',
+    ratio: '14 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'Durable daily-wear rings & chains',
+    barWidth: '58.33%',
+  },
+  {
+    karat: '10K',
+    purity: '41.67%',
+    ratio: '10 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'Budget-friendly & scratch-resistant jewelry',
+    barWidth: '41.67%',
+  },
+] as const
+
+export const exampleDetailsRows = [
+  { detail: 'Gold Weight', value: '10 g', highlight: false },
+  { detail: 'Purity', value: '18K', highlight: false },
+  { detail: 'Pure Gold Content', value: '7.5 g', highlight: false },
+  { detail: '24K Rate', value: '$100/g', highlight: false },
+  { detail: 'Base Gold Value', value: '$750', highlight: true },
+] as const
+
+export const whyChooseFeatures = [
+  {
+    icon: 'shield',
+    title: 'Free Gold Value Calculation',
+    description:
+      'Estimate the metal value of jewelry, coins, and bars at no cost with unlimited calculations.',
+  },
+  {
+    icon: 'bolt',
+    title: 'Simple and User-Friendly Interface',
+    description:
+      'Clean inputs and clear labels make it easy to check an estimate on desktop or mobile.',
+  },
+  {
+    icon: 'layers',
+    title: 'Multiple Gold Purity Options',
+    description:
+      'Switch effortlessly between 10K, 14K, 18K, 22K, and 24K across grams, oz t, dwt, and kg.',
+  },
+  {
+    icon: 'calculator',
+    title: 'Transparent Calculation Breakdown',
+    description:
+      'Review base gold value, making charges, and tax separately so you know where every number comes from.',
+  },
+  {
+    icon: 'clock',
+    title: 'Updated Gold Market Reference',
+    description:
+      'Uses market spot quotes with a visible timestamp and clearly labels reference data when a feed is unavailable.',
+  },
+  {
+    icon: 'userCheck',
+    title: 'No Registration Required',
+    description:
+      'Start calculating right away — no sign-up forms, passwords, or personal accounts needed.',
+  },
+] as const
+
+export const goldValueFactors = [
+  {
+    number: '01',
+    icon: 'scale',
+    title: 'Gold Weight',
+    description:
+      'Heavier items contain more metal and carry a higher base value. Always weigh only the gold alloy without stones, clasps, or non-gold parts.',
+  },
+  {
+    number: '02',
+    icon: 'diamond',
+    title: 'Gold Purity',
+    description:
+      'Purity is measured in karats out of 24. Higher-karat gold holds a larger share of pure gold per gram, directly increasing the calculated melt value.',
+  },
+  {
+    number: '03',
+    icon: 'trend',
+    title: 'Current Gold Market Price',
+    description:
+      'Gold spot rates move throughout the trading day based on global demand and currency shifts. The calculator uses the latest available 24K spot rate.',
+  },
+  {
+    number: '04',
+    icon: 'percent',
+    title: 'Making Charges and Taxes',
+    description:
+      'When buying jewelry, making charges and applicable tax raise the final total above the metal value, though they do not increase the weight of pure gold inside.',
+  },
+] as const
+
+export const goldUseCases = [
+  {
+    icon: 'sparkles',
+    title: 'Gold Jewelry',
+    description:
+      'Estimate the gold content value of rings, necklaces, bangles, and bracelets before buying, insuring, or comparing quotes.',
+    tag: 'Rings · Necklaces · Bracelets',
+  },
+  {
+    icon: 'coins',
+    title: 'Gold Coins',
+    description:
+      'Calculate the approximate melt value of gold coins based on their exact weight and karat purity.',
+    tag: 'Bullion & Collector Coins',
+  },
+  {
+    icon: 'gold',
+    title: 'Gold Bars',
+    description:
+      'Estimate the metal value of investment gold bars using their stamped weight, unit, and fineness.',
+    tag: 'Bullion Bars & Ingots',
+  },
 ] as const

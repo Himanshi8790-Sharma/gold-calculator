@@ -3,17 +3,24 @@ import { containerClass } from '@/lib/styles'
 import Icon from '@/components/common/Icon'
 import SectionIntro from '@/components/common/SectionIntro'
 
-export default function FaqSection() {
+interface FaqSectionProps {
+  items?: readonly { question: string; answer: string }[]
+  title?: string
+  description?: string
+}
+
+export default function FaqSection({
+  items = faqs,
+  title = 'Gold Calculator FAQs',
+  description = 'Answers to common questions about gold purity, weight, and pricing.',
+}: FaqSectionProps) {
   return (
     <section id="faq" className={`${containerClass} scroll-mt-24 py-14 sm:py-17`}>
-      <SectionIntro
-        label="Frequently asked questions"
-        title="Gold Calculator FAQs"
-      >
-        Answers to common questions about gold purity, weight, and pricing.
+      <SectionIntro label="Frequently asked questions" title={title}>
+        {description}
       </SectionIntro>
       <div className="mx-auto grid max-w-3xl gap-2.5">
-        {faqs.map(({ question, answer }) => (
+        {items.map(({ question, answer }) => (
           <details key={question} className="group rounded-xl border border-line bg-white">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-3 text-sm font-bold text-navy sm:px-5">
               {question}

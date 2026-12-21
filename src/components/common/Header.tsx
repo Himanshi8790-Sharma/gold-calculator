@@ -22,7 +22,7 @@ export default function Header() {
       <div className={`${containerClass} flex h-[73px] items-center justify-between gap-4`}>
         <Brand />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav aria-label="Main navigation" className="hidden items-center gap-4 xl:flex xl:gap-6">
           {navItems.map(({ label, href }) => {
             const active = isActive(href)
             return (
@@ -42,7 +42,7 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center lg:flex">
+        <div className="hidden items-center xl:flex">
           <Link
             href="/gold-calculator"
             className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1f326b]"
@@ -58,7 +58,7 @@ export default function Header() {
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="grid size-11 place-items-center rounded-lg border border-line text-navy lg:hidden"
+          className="grid size-11 place-items-center rounded-lg border border-line text-navy xl:hidden"
         >
           <Icon name={menuOpen ? 'close' : 'menu'} />
         </button>
@@ -68,7 +68,7 @@ export default function Header() {
         id="mobile-navigation"
         hidden={!menuOpen}
         aria-label="Mobile navigation"
-        className="absolute inset-x-0 top-full border-t border-line bg-white px-5 py-3 shadow-lg lg:hidden"
+        className="absolute inset-x-0 top-full border-t border-line bg-white px-5 py-3 shadow-lg xl:hidden"
       >
         <div className="grid gap-1">
           {navItems.map(({ label, href }) => {
