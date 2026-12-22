@@ -4,69 +4,37 @@ import { useState, type FormEvent } from 'react'
 import { type Currency } from '@/lib/gold'
 import {
   calculateBuyEstimate,
-  calculateSpotPerGram24K,
-  calculateSpotPerOzt,
+  convertGramsToUnit,
+  convertWeightToGrams,
   toFiniteNumber,
-  type PurityInput,
 } from '@/lib/goldMath'
 import { containerClass } from '@/lib/styles'
 import { useMarket } from '@/components/common/MarketProvider'
-import Icon, { type IconName } from '@/components/common/Icon'
-import BudgetCalculatorPanel from './BudgetCalculatorPanel'
-import CalculatorForm, { type BuyFormState } from './CalculatorForm'
+import CalculatorForm, {
+  UNIFIED_PURITY_OPTIONS,
+  type UnifiedFormState,
+  type UnifiedUnit,
+} from './CalculatorForm'
 import EstimateCard from './EstimateCard'
-import MultiItemCalculatorPanel from './MultiItemCalculatorPanel'
 import PriceGuideSection from './PriceGuideSection'
-import ScrapSellCalculatorPanel from './ScrapSellCalculatorPanel'
-import UsCoinCalculatorPanel from './UsCoinCalculatorPanel'
 
-type CalculatorTab = 'buy' | 'melt' | 'scrap' | 'budget' | 'multi' | 'coins'
-
-const calculatorTabs: readonly { id: CalculatorTab; label: string; icon: IconName }[] = [
-  { id: 'buy', label: 'Value / Buy', icon: 'calculator' },
-  { id: 'melt', label: 'Melt Value', icon: 'flame' },
-  { id: 'scrap', label: 'Scrap / Sell', icon: 'scale' },
-  { id: 'budget', label: 'By Budget', icon: 'wallet' },
-  { id: 'multi', label: 'Multi-Item', icon: 'layers' },
-  { id: 'coins', label: 'US Coins', icon: 'coins' },
-]
-
-const defaultBuyState: BuyFormState = {
+const defaultFormState: UnifiedFormState = {
   weight: '10',
   unit: 'g',
-  deductionWeight: '0',
-  deductionUnit: 'g',
-  purity: {
-    isCustom: false,
-    karat: 22,
-    customMode: 'karat',
-    customValue: '22',
-  },
+  purityId: '22k',
+  useCustomSpot: false,
+  customSpotPrice: '',
   makingMode: 'fixed',
   makingValue: '0',
-  dealerMode: 'none',
-  dealerDirection: 'premium',
-  dealerValue: '0',
-  tax: '0',
+  additionalFees: '0',
+  salesTax: '0',
 }
 
-function toPurityInput(purity: BuyFormState['purity']): PurityInput {
-  if (!purity.isCustom) {
-    return { mode: 'karat', karat: purity.karat }
-  }
-  return purity.customMode === 'karat'
-    ? { mode: 'karat', karat: toFiniteNumber(purity.customValue, 0) }
-    : { mode: 'fineness', fineness: toFiniteNumber(purity.customValue, 0) }
-}
-
-function formatPurityLabel(purity: BuyFormState['purity']): string {
-  if (!purity.isCustom) return `${purity.karat}K gold`
-  if (purity.customMode === 'karat') return `${purity.customValue || 0}K custom`
-  const fin = Number(purity.customValue)
-  if (fin === 585) return '14K 585'
-  if (fin === 999) return '999 Fine'
-  if (fin === 999.9) return '999.9 Fine'
-  return `${purity.customValue || 0} fine`
+function formatConvertedWeight(value: number): string {
+  if (!Number.isFinite(value) || value <= 0) return ''
+  if (value >= 100) return String(Number(value.toFixed(4)))
+  if (value >= 1) return String(Number(value.toFixed(5)))
+  return String(Number(value.toFixed(6)))
 }
 
 interface GoldCalculatorWorkspaceProps {
@@ -78,197 +46,177 @@ export default function GoldCalculatorWorkspace({
   overlapHero = false,
   showPriceGuide = true,
 }: GoldCalculatorWorkspaceProps) {
-  const [activeTab, setActiveTab] = useState<CalculatorTab>('buy')
-  const [inputs, setInputs] = useState<BuyFormState>(defaultBuyState)
-  const [submitted, setSubmitted] = useState<BuyFormState>(defaultBuyState)
+  const [inputs, setInputs] = useState<UnifiedFormState>(defaultFormState)
+  const [submitted, setSubmitted] = useState<UnifiedFormState>(defaultFormState)
   const [announcement, setAnnouncement] = useState('')
   const [currencyWarning, setCurrencyWarning] = useState<string | null>(null)
+  const [validationError, setValidationError] = useState<string | null>(null)
 
-  const { quote, fx, fxLive, isStale, statusLabel, currency, setCurrency } = useMarket()
+  const {
+    quote,
+    fx,
+    feed,
+    fxLive,
+    isRefreshing,
+    statusLabel,
+    currency,
+    setCurrency,
+    refresh,
+  } = useMarket()
 
   const handleCurrencyChange = (nextCurrency: Currency) => {
     if (nextCurrency === currency) return
     const hasFlatMaking =
-      inputs.makingMode === 'fixed' && toFiniteNumber(inputs.makingValue, 0) > 0
-    const hasFlatPerGram =
-      inputs.makingMode === 'per_gram' && toFiniteNumber(inputs.makingValue, 0) > 0
-    const hasFlatDealer =
-      inputs.dealerMode === 'fixed' && toFiniteNumber(inputs.dealerValue, 0) > 0
+      inputs.makingMode !== 'percent' && toFiniteNumber(inputs.makingValue, 0) > 0
+    const hasFees = toFiniteNumber(inputs.additionalFees, 0) > 0
+    const hasCustomSpot = inputs.useCustomSpot && toFiniteNumber(inputs.customSpotPrice, 0) > 0
 
-    if (hasFlatMaking || hasFlatPerGram || hasFlatDealer) {
+    if (hasFlatMaking || hasFees || hasCustomSpot) {
       setCurrencyWarning(
-        `Switched currency to ${nextCurrency}. Fixed/per-gram fees stay at their entered number — adjust them if needed.`
+        `Switched currency to ${nextCurrency}. Manually entered flat amounts (custom spot price, fixed/per-gram making charges, or additional fees) stay at their typed numbers — adjust them if needed.`
       )
     } else {
       setCurrencyWarning(null)
     }
-
     setCurrency(nextCurrency)
     setAnnouncement(`Currency changed to ${nextCurrency}.`)
   }
 
-  const isMeltTab = activeTab === 'melt'
-  const signedDealerValue =
-    submitted.dealerDirection === 'discount'
-      ? -Math.abs(toFiniteNumber(submitted.dealerValue, 0))
-      : Math.abs(toFiniteNumber(submitted.dealerValue, 0))
+  const handleWeightUnitChange = (nextUnit: UnifiedUnit) => {
+    if (nextUnit === inputs.unit) return
+    const numericWeight = toFiniteNumber(inputs.weight, 0)
+    if (numericWeight > 0) {
+      const grams = convertWeightToGrams(numericWeight, inputs.unit)
+      const converted = convertGramsToUnit(grams, nextUnit)
+      setInputs((current) => ({
+        ...current,
+        unit: nextUnit,
+        weight: formatConvertedWeight(converted),
+      }))
+    } else {
+      setInputs((current) => ({ ...current, unit: nextUnit }))
+    }
+    setValidationError(null)
+    setAnnouncement('')
+  }
 
-  const estimateResult = calculateBuyEstimate({
-    grossWeight: toFiniteNumber(submitted.weight, 0),
-    unit: submitted.unit,
-    deductionWeight: toFiniteNumber(submitted.deductionWeight, 0),
-    deductionUnit: submitted.deductionUnit,
-    purity: toPurityInput(submitted.purity),
-    spotUsdPerOzt: quote.price,
-    fxRate: fx.rates[currency],
-    makingMode: isMeltTab ? 'fixed' : submitted.makingMode,
-    makingValue: isMeltTab ? 0 : toFiniteNumber(submitted.makingValue, 0),
-    dealerMode: isMeltTab ? 'none' : submitted.dealerMode,
-    dealerValue: isMeltTab ? 0 : signedDealerValue,
-    taxPercent: isMeltTab ? 0 : toFiniteNumber(submitted.tax, 0),
-  })
-
-  const dirty = JSON.stringify(inputs) !== JSON.stringify(submitted)
-
-  const handleUpdate = <K extends keyof BuyFormState>(key: K, value: BuyFormState[K]) => {
+  const handleUpdate = <K extends keyof UnifiedFormState>(
+    key: K,
+    value: UnifiedFormState[K]
+  ) => {
     setInputs((current) => ({ ...current, [key]: value }))
+    setValidationError(null)
     setAnnouncement('')
   }
 
   const handleCalculate = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setSubmitted({ ...inputs, purity: { ...inputs.purity } })
-    setAnnouncement(isMeltTab ? 'Melt value updated.' : 'Estimate updated.')
+
+    const w = toFiniteNumber(inputs.weight, 0)
+    if (!Number.isFinite(w) || w <= 0) {
+      setValidationError('Please enter a valid gold weight greater than 0.')
+      return
+    }
+    if (inputs.useCustomSpot) {
+      const custom = toFiniteNumber(inputs.customSpotPrice, 0)
+      if (!Number.isFinite(custom) || custom <= 0) {
+        setValidationError('Please enter a valid custom 24K spot price greater than 0.')
+        return
+      }
+    }
+
+    setValidationError(null)
+    setSubmitted({ ...inputs })
+    setAnnouncement('Gold value estimate updated.')
   }
 
   const handleReset = () => {
-    setInputs(defaultBuyState)
-    setSubmitted(defaultBuyState)
+    setInputs(defaultFormState)
+    setSubmitted(defaultFormState)
     setCurrencyWarning(null)
-    setAnnouncement('Calculator reset.')
+    setValidationError(null)
+    setCurrency('USD')
+    setAnnouncement('Calculator reset to defaults.')
   }
 
-  const spotPerOzt = calculateSpotPerOzt(quote.price, fx.rates[currency])
-  const spotPerGram = calculateSpotPerGram24K(quote.price, fx.rates[currency])
+  const selectedPurityOption =
+    UNIFIED_PURITY_OPTIONS.find((p) => p.id === submitted.purityId) ??
+    UNIFIED_PURITY_OPTIONS[4] // 22K fallback
+
+  const effectiveSpotUsdPerOzt = submitted.useCustomSpot
+    ? toFiniteNumber(submitted.customSpotPrice, 0) / fx.rates[currency]
+    : quote.price
+
+  const estimateResult = calculateBuyEstimate({
+    grossWeight: toFiniteNumber(submitted.weight, 0),
+    unit: submitted.unit,
+    purity: selectedPurityOption.input,
+    spotUsdPerOzt: effectiveSpotUsdPerOzt,
+    fxRate: fx.rates[currency],
+    makingMode: submitted.makingMode,
+    makingValue: toFiniteNumber(submitted.makingValue, 0),
+    additionalFees: toFiniteNumber(submitted.additionalFees, 0),
+    taxPercent: toFiniteNumber(submitted.salesTax, 0),
+  })
+
+  const priceSource = (() => {
+    if (submitted.useCustomSpot) {
+      return { label: 'Custom Price', isLive: false }
+    }
+    if (feed === 'live') {
+      return { label: 'Live Price', isLive: true }
+    }
+    if (feed === 'checking' || isRefreshing) {
+      return { label: 'Updating', isLive: false }
+    }
+    if (feed === 'delayed' || feed === 'stale') {
+      return { label: 'Stale Price', isLive: false }
+    }
+    return { label: 'Reference Quote', isLive: false }
+  })()
+
+  const dirty = JSON.stringify(inputs) !== JSON.stringify(submitted)
 
   return (
     <>
       <section
         id="calculator"
-        aria-label="Gold calculator suite"
+        aria-label="Unified gold value calculator"
         className={`${containerClass} relative z-10 scroll-mt-24 ${
           overlapHero ? '-mt-10' : 'pt-10 pb-6 sm:pt-12'
         }`}
       >
-        <div
-          data-no-print="true"
-          role="tablist"
-          aria-label="Calculator modes"
-          className="mb-4 flex gap-1.5 overflow-x-auto rounded-2xl border border-[#e9e5dc] bg-white p-1.5 shadow-[0_6px_20px_#1725540a]"
-        >
-          {calculatorTabs.map(({ id, label, icon }) => {
-            const selected = activeTab === id
-            return (
-              <button
-                key={id}
-                role="tab"
-                type="button"
-                aria-selected={selected}
-                onClick={() => setActiveTab(id)}
-                className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-colors sm:flex-1 sm:justify-center sm:text-sm ${
-                  selected
-                    ? 'bg-navy text-white shadow-sm'
-                    : 'text-navy hover:bg-cream hover:text-gold-dark'
-                }`}
-              >
-                <Icon
-                  name={icon}
-                  className={`size-4 ${selected ? 'text-gold-light' : 'text-gold-dark'}`}
-                />
-                {label}
-              </button>
-            )
-          })}
+        <div className="grid gap-5 lg:grid-cols-[1.36fr_1fr]">
+          <CalculatorForm
+            currency={currency}
+            onCurrencyChange={handleCurrencyChange}
+            inputs={inputs}
+            quote={quote}
+            fx={fx}
+            fxLive={fxLive}
+            feed={feed}
+            isRefreshing={isRefreshing}
+            onRefresh={refresh}
+            onWeightUnitChange={handleWeightUnitChange}
+            onUpdate={handleUpdate}
+            onSubmit={handleCalculate}
+            onReset={handleReset}
+            currencyWarning={currencyWarning}
+            onClearCurrencyWarning={() => setCurrencyWarning(null)}
+            validationError={validationError}
+          />
+          <EstimateCard
+            currency={currency}
+            grossWeight={submitted.weight}
+            unit={submitted.unit}
+            purityLabel={selectedPurityOption.title}
+            priceSourceLabel={priceSource.label}
+            priceSourceIsLive={priceSource.isLive}
+            result={estimateResult}
+            dirty={dirty}
+            announcement={announcement}
+          />
         </div>
-
-        {isStale && (
-          <div
-            data-no-print="true"
-            className="mb-4 flex items-start gap-2 rounded-xl border border-warning/35 bg-gold-tint px-4 py-2.5 text-xs text-navy"
-          >
-            <Icon name="info" className="mt-0.5 size-4 text-warning" />
-            <span>
-              The displayed gold spot quote is older than 24 hours. Use the refresh
-              button in the top spot ticker to check for a newer rate.
-            </span>
-          </div>
-        )}
-
-        {(activeTab === 'buy' || activeTab === 'melt') && (
-          <div className="grid gap-5 lg:grid-cols-[1.36fr_1fr]">
-            <CalculatorForm
-              mode={activeTab}
-              currency={currency}
-              onCurrencyChange={handleCurrencyChange}
-              inputs={inputs}
-              spotPricePerGram={spotPerGram}
-              spotPricePerOzt={spotPerOzt}
-              fx={fx}
-              fxLive={fxLive}
-              currencyWarning={currencyWarning}
-              onClearCurrencyWarning={() => setCurrencyWarning(null)}
-              onUpdate={handleUpdate}
-              onSubmit={handleCalculate}
-              onReset={handleReset}
-            />
-            <EstimateCard
-              mode={activeTab}
-              currency={currency}
-              grossWeight={submitted.weight}
-              unit={submitted.unit}
-              purityLabel={formatPurityLabel(submitted.purity)}
-              result={estimateResult}
-              dirty={dirty}
-              announcement={announcement}
-            />
-          </div>
-        )}
-
-        {activeTab === 'scrap' && (
-          <ScrapSellCalculatorPanel
-            currency={currency}
-            onCurrencyChange={handleCurrencyChange}
-            quote={quote}
-            fx={fx}
-          />
-        )}
-
-        {activeTab === 'budget' && (
-          <BudgetCalculatorPanel
-            currency={currency}
-            onCurrencyChange={handleCurrencyChange}
-            quote={quote}
-            fx={fx}
-          />
-        )}
-
-        {activeTab === 'multi' && (
-          <MultiItemCalculatorPanel
-            currency={currency}
-            onCurrencyChange={handleCurrencyChange}
-            quote={quote}
-            fx={fx}
-          />
-        )}
-
-        {activeTab === 'coins' && (
-          <UsCoinCalculatorPanel
-            currency={currency}
-            onCurrencyChange={handleCurrencyChange}
-            quote={quote}
-            fx={fx}
-          />
-        )}
       </section>
 
       {showPriceGuide && (

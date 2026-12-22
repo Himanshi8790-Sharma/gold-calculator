@@ -454,3 +454,77 @@ describe('8. US Mint coins (American Gold Eagle & Buffalo)', () => {
     assert.equal(overflow.valid, false)
   })
 })
+
+describe('9. Unified calculator (additional fees, custom spot, unit switch conversion)', () => {
+  it('keeps melt value strictly isolated from making charges, additional fees, and sales tax', () => {
+    const res = calculateBuyEstimate({
+      grossWeight: 10,
+      unit: 'g',
+      purity: { mode: 'fineness', fineness: 585 },
+      spotUsdPerOzt: EXACT_100_PER_G_SPOT,
+      fxRate: 1,
+      makingMode: 'per_gram',
+      makingValue: 15,
+      additionalFees: 35,
+      taxPercent: 8,
+    })
+    assert.equal(res.valid, true)
+    assertClose(res.fineGoldGrams, 5.85, 1e-6)
+    assertClose(res.meltValue, 585, 1e-6) // pure metal only
+    assertClose(res.makingCharge, 150, 1e-6)
+    assertClose(res.additionalFees, 35, 1e-6)
+    assertClose(res.subtotal, 770, 1e-6)
+    assertClose(res.taxAmount, 61.6, 1e-6)
+    assertClose(res.finalTotal, 831.6, 1e-6)
+  })
+
+  it('clamps negative additional fees to 0 with warning', () => {
+    const res = calculateBuyEstimate({
+      grossWeight: 10,
+      unit: 'g',
+      purity: { mode: 'karat', karat: 24 },
+      spotUsdPerOzt: EXACT_100_PER_G_SPOT,
+      fxRate: 1,
+      additionalFees: -25,
+    })
+    assert.equal(res.additionalFees, 0)
+    assertClose(res.finalTotal, 1000, 1e-6)
+    assert.ok(res.warnings.length >= 1)
+  })
+
+  it('supports custom spot price across all 9 unified purity levels', () => {
+    const customSpot = 3000
+    const purities = [
+      { mode: 'karat' as const, karat: 12, expected: 0.5 },
+      { mode: 'karat' as const, karat: 14, expected: 14 / 24 },
+      { mode: 'fineness' as const, fineness: 585, expected: 0.585 },
+      { mode: 'karat' as const, karat: 16, expected: 16 / 24 },
+      { mode: 'karat' as const, karat: 18, expected: 0.75 },
+      { mode: 'karat' as const, karat: 22, expected: 22 / 24 },
+      { mode: 'karat' as const, karat: 24, expected: 1.0 },
+      { mode: 'fineness' as const, fineness: 999, expected: 0.999 },
+      { mode: 'fineness' as const, fineness: 999.9, expected: 0.9999 },
+    ]
+    for (const p of purities) {
+      const res = calculateBuyEstimate({
+        grossWeight: 1,
+        unit: 'oz t',
+        purity: p,
+        spotUsdPerOzt: customSpot,
+        fxRate: 1,
+      })
+      assertClose(res.meltValue, customSpot * p.expected, 1e-6)
+    }
+  })
+
+  it('converts entered weight cleanly when switching between g, oz t, kg, and dwt', () => {
+    const gToOzt = convertGramsToUnit(convertWeightToGrams(10, 'g'), 'oz t')
+    const oztToKg = convertGramsToUnit(convertWeightToGrams(gToOzt, 'oz t'), 'kg')
+    const kgToDwt = convertGramsToUnit(convertWeightToGrams(oztToKg, 'kg'), 'dwt')
+    const dwtToG = convertGramsToUnit(convertWeightToGrams(kgToDwt, 'dwt'), 'g')
+    assertClose(gToOzt, 0.3215074657, 1e-7)
+    assertClose(oztToKg, 0.01, 1e-9)
+    assertClose(kgToDwt, 6.43014931, 1e-6)
+    assertClose(dwtToG, 10, 1e-9)
+  })
+})

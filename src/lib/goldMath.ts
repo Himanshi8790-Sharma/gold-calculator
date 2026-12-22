@@ -70,6 +70,7 @@ export interface MeltValueResult {
 export interface BuyEstimateParams extends MeltValueParams {
   makingMode?: ChargeMode
   makingValue?: number
+  additionalFees?: number
   dealerMode?: DealerAdjustMode
   dealerValue?: number
   taxPercent?: number
@@ -77,6 +78,7 @@ export interface BuyEstimateParams extends MeltValueParams {
 
 export interface BuyEstimateResult extends MeltValueResult {
   makingCharge: number
+  additionalFees: number
   dealerAdjustment: number
   subtotal: number
   taxPercent: number
@@ -392,6 +394,7 @@ export function calculateBuyEstimate(params: BuyEstimateParams): BuyEstimateResu
   const {
     makingMode = 'fixed',
     makingValue = 0,
+    additionalFees = 0,
     dealerMode = 'none',
     dealerValue = 0,
     taxPercent = 0,
@@ -403,6 +406,7 @@ export function calculateBuyEstimate(params: BuyEstimateParams): BuyEstimateResu
     return {
       ...melt,
       makingCharge: 0,
+      additionalFees: 0,
       dealerAdjustment: 0,
       subtotal: 0,
       taxPercent: safeTax,
@@ -418,11 +422,16 @@ export function calculateBuyEstimate(params: BuyEstimateParams): BuyEstimateResu
   if (!Number.isFinite(makingValue) || makingValue < 0) {
     warnings.push('Negative making charges were treated as 0.')
   }
+  if (!Number.isFinite(additionalFees) || additionalFees < 0) {
+    warnings.push('Negative additional fees were treated as 0.')
+  }
   if (taxPercent < 0 || taxPercent > 100) {
     warnings.push('Sales tax percentage was clamped between 0% and 100%.')
   }
 
   const makingCharge = calculateChargeAmount(makingMode, makingValue, melt.meltValue, melt.netGrams)
+  const safeAdditionalFees =
+    Number.isFinite(additionalFees) && additionalFees > 0 ? additionalFees : 0
 
   let dealerAdjustment = 0
   if (dealerMode === 'fixed') {
@@ -432,7 +441,7 @@ export function calculateBuyEstimate(params: BuyEstimateParams): BuyEstimateResu
     dealerAdjustment = melt.meltValue * (safePct / 100)
   }
 
-  const rawSubtotal = melt.meltValue + makingCharge + dealerAdjustment
+  const rawSubtotal = melt.meltValue + makingCharge + safeAdditionalFees + dealerAdjustment
   if (rawSubtotal < 0) {
     warnings.push('Dealer discount exceeds gold value; subtotal was clamped to 0.')
   }
@@ -445,6 +454,7 @@ export function calculateBuyEstimate(params: BuyEstimateParams): BuyEstimateResu
       valid: false,
       error: 'Calculation overflowed. Enter smaller fee or weight values.',
       makingCharge: 0,
+      additionalFees: 0,
       dealerAdjustment: 0,
       subtotal: 0,
       taxPercent: safeTax,
@@ -461,6 +471,7 @@ export function calculateBuyEstimate(params: BuyEstimateParams): BuyEstimateResu
   return {
     ...melt,
     makingCharge,
+    additionalFees: safeAdditionalFees,
     dealerAdjustment,
     subtotal,
     taxPercent: safeTax,
