@@ -11,6 +11,7 @@ import {
   calculateMeltValue,
   calculateMultiItemLot,
   calculateScrapPayout,
+  calculateSellEstimate,
   calculateUsCoinEstimate,
   convertGramsToUnit,
   convertWeightToGrams,
@@ -526,5 +527,71 @@ describe('9. Unified calculator (additional fees, custom spot, unit switch conve
     assertClose(oztToKg, 0.01, 1e-9)
     assertClose(kgToDwt, 6.43014931, 1e-6)
     assertClose(dwtToG, 10, 1e-9)
+  })
+})
+
+describe('10. Buy/Sell mode (Sell Gold payout calculation)', () => {
+  it('computes percentage and fixed dealer deductions minus additional fees', () => {
+    const pctSell = calculateSellEstimate({
+      grossWeight: 22,
+      unit: 'g',
+      purity: { mode: 'karat', karat: 24 },
+      spotUsdPerOzt: 3585.2,
+      fxRate: 1,
+      deductionMode: 'percent',
+      deductionValue: 10,
+      additionalFees: 20,
+    })
+    assert.equal(pctSell.valid, true)
+    assertClose(pctSell.meltValue, (22 * 3585.2) / GRAMS_PER_TROY_OUNCE, 1e-4)
+    assertClose(pctSell.dealerDeduction, pctSell.meltValue * 0.1, 1e-4)
+    assertClose(
+      pctSell.estimatedPayout,
+      pctSell.meltValue - pctSell.dealerDeduction - 20,
+      1e-4
+    )
+
+    const fixedSell = calculateSellEstimate({
+      grossWeight: 10,
+      unit: 'g',
+      purity: { mode: 'karat', karat: 18 },
+      spotUsdPerOzt: EXACT_100_PER_G_SPOT,
+      fxRate: 1,
+      deductionMode: 'fixed',
+      deductionValue: 100,
+      additionalFees: 25,
+    })
+    assertClose(fixedSell.meltValue, 750, 1e-6)
+    assertClose(fixedSell.estimatedPayout, 625, 1e-6)
+  })
+
+  it('clamps payout to 0 and warns when deductions exceed gold value or are negative', () => {
+    const clamped = calculateSellEstimate({
+      grossWeight: 1,
+      unit: 'g',
+      purity: { mode: 'karat', karat: 12 },
+      spotUsdPerOzt: EXACT_100_PER_G_SPOT,
+      fxRate: 1,
+      deductionMode: 'fixed',
+      deductionValue: 200,
+      additionalFees: 50,
+    })
+    assert.equal(clamped.estimatedPayout, 0)
+    assert.ok(clamped.warnings.length >= 1)
+
+    const neg = calculateSellEstimate({
+      grossWeight: 10,
+      unit: 'g',
+      purity: { mode: 'karat', karat: 24 },
+      spotUsdPerOzt: EXACT_100_PER_G_SPOT,
+      fxRate: 1,
+      deductionMode: 'fixed',
+      deductionValue: -50,
+      additionalFees: -10,
+    })
+    assert.equal(neg.dealerDeduction, 0)
+    assert.equal(neg.additionalFees, 0)
+    assertClose(neg.estimatedPayout, 1000, 1e-6)
+    assert.equal(neg.warnings.length, 2)
   })
 })

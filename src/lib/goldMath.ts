@@ -89,6 +89,22 @@ export interface BuyEstimateResult extends MeltValueResult {
   warnings: string[]
 }
 
+export interface SellEstimateParams extends MeltValueParams {
+  deductionMode?: 'percent' | 'fixed'
+  deductionValue?: number
+  additionalFees?: number
+}
+
+export interface SellEstimateResult extends MeltValueResult {
+  deductionMode: 'percent' | 'fixed'
+  deductionValue: number
+  dealerDeduction: number
+  additionalFees: number
+  estimatedPayout: number
+  payoutPercentOfMelt: number
+  warnings: string[]
+}
+
 export interface ScrapPayoutParams extends MeltValueParams {
   payoutPercent: number
   refiningMode?: 'fixed' | 'percent'
@@ -479,6 +495,83 @@ export function calculateBuyEstimate(params: BuyEstimateParams): BuyEstimateResu
     finalTotal,
     spreadAmount,
     spreadPercent,
+    warnings,
+  }
+}
+
+export function calculateSellEstimate(params: SellEstimateParams): SellEstimateResult {
+  const {
+    deductionMode = 'percent',
+    deductionValue = 0,
+    additionalFees = 0,
+  } = params
+
+  const melt = calculateMeltValue(params)
+  const safeDeductionVal =
+    Number.isFinite(deductionValue) && deductionValue > 0 ? deductionValue : 0
+  const safeFees =
+    Number.isFinite(additionalFees) && additionalFees > 0 ? additionalFees : 0
+
+  if (!melt.valid) {
+    return {
+      ...melt,
+      deductionMode,
+      deductionValue: safeDeductionVal,
+      dealerDeduction: 0,
+      additionalFees: safeFees,
+      estimatedPayout: 0,
+      payoutPercentOfMelt: 0,
+      warnings: [],
+    }
+  }
+
+  const warnings: string[] = []
+  if (!Number.isFinite(deductionValue) || deductionValue < 0) {
+    warnings.push('Negative dealer deduction was treated as 0.')
+  }
+  if (!Number.isFinite(additionalFees) || additionalFees < 0) {
+    warnings.push('Negative additional fees were treated as 0.')
+  }
+
+  const dealerDeduction =
+    deductionMode === 'percent'
+      ? melt.meltValue * (safeDeductionVal / 100)
+      : safeDeductionVal
+
+  const rawPayout = melt.meltValue - dealerDeduction - safeFees
+  if (!Number.isFinite(dealerDeduction) || !Number.isFinite(rawPayout)) {
+    return {
+      ...melt,
+      valid: false,
+      error: 'Calculation overflowed. Enter smaller deduction or fee values.',
+      deductionMode,
+      deductionValue: safeDeductionVal,
+      dealerDeduction: 0,
+      additionalFees: 0,
+      estimatedPayout: 0,
+      payoutPercentOfMelt: 0,
+      warnings,
+    }
+  }
+
+  if (rawPayout < 0) {
+    warnings.push(
+      'Dealer deduction and additional fees exceed gold value; estimated payout is clamped to 0.'
+    )
+  }
+
+  const estimatedPayout = Math.max(0, rawPayout)
+  const payoutPercentOfMelt =
+    melt.meltValue > 0 ? (estimatedPayout / melt.meltValue) * 100 : 0
+
+  return {
+    ...melt,
+    deductionMode,
+    deductionValue: safeDeductionVal,
+    dealerDeduction,
+    additionalFees: safeFees,
+    estimatedPayout,
+    payoutPercentOfMelt,
     warnings,
   }
 }
