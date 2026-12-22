@@ -1,39 +1,69 @@
 'use client'
 
-import type { FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import {
   currencyNames,
   formatMoney,
-  karats,
   unitLabels,
-  type CalculatorInputs,
   type Currency,
   type FxRates,
   type Unit,
 } from '@/lib/gold'
+import type { ChargeMode, DealerAdjustMode } from '@/lib/goldMath'
+import { US_SALES_TAX_NOTE } from '@/lib/usData'
 import { inputClass } from '@/lib/styles'
 import { Field, Select } from '@/components/common/FormFields'
 import Icon from '@/components/common/Icon'
+import PuritySelector, { type PuritySelection } from './PuritySelector'
+
+export interface BuyFormState {
+  weight: string
+  unit: Unit
+  deductionWeight: string
+  deductionUnit: Unit
+  purity: PuritySelection
+  makingMode: ChargeMode
+  makingValue: string
+  dealerMode: DealerAdjustMode
+  dealerDirection: 'premium' | 'discount'
+  dealerValue: string
+  tax: string
+}
 
 interface CalculatorFormProps {
-  inputs: CalculatorInputs
+  mode: 'buy' | 'melt'
+  currency: Currency
+  onCurrencyChange: (currency: Currency) => void
+  inputs: BuyFormState
   spotPricePerGram: number
+  spotPricePerOzt: number
   fx: FxRates
   fxLive: boolean
-  onUpdate: <K extends keyof CalculatorInputs>(key: K, value: CalculatorInputs[K]) => void
+  currencyWarning?: string | null
+  onClearCurrencyWarning?: () => void
+  onUpdate: <K extends keyof BuyFormState>(key: K, value: BuyFormState[K]) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   onReset: () => void
 }
 
 export default function CalculatorForm({
+  mode,
+  currency,
+  onCurrencyChange,
   inputs,
   spotPricePerGram,
+  spotPricePerOzt,
   fx,
   fxLive,
+  currencyWarning,
+  onClearCurrencyWarning,
   onUpdate,
   onSubmit,
   onReset,
 }: CalculatorFormProps) {
+  const [showAdvanced, setShowAdvanced] = useState(false)
+  const isMeltOnly = mode === 'melt'
+
   return (
     <form
       onSubmit={onSubmit}
@@ -41,14 +71,18 @@ export default function CalculatorForm({
     >
       <div className="mb-5 flex items-start justify-between gap-2">
         <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#f8efda] text-[#805c17]">
-            <Icon name="calculator" className="size-[22px]" />
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gold-soft text-gold-dark">
+            <Icon name={isMeltOnly ? 'flame' : 'calculator'} className="size-[22px]" />
           </span>
           <div>
-            <h2 className="text-[23px] leading-tight font-bold tracking-[-.04em] text-navy">
-              Gold Calculator
+            <h2 className="text-[22px] leading-tight font-bold tracking-[-.04em] text-navy">
+              {isMeltOnly ? 'Gold Melt Value Calculator' : 'Gold Value / Buy Calculator'}
             </h2>
-            <p className="mt-1 text-sm text-muted">Enter your gold details below</p>
+            <p className="mt-0.5 text-sm text-muted">
+              {isMeltOnly
+                ? 'Calculate pure gold metal value with zero fees or tax'
+                : 'Enter your gold details below'}
+            </p>
           </div>
         </div>
         <button
@@ -64,8 +98,8 @@ export default function CalculatorForm({
         <div className="col-span-2 sm:col-span-1">
           <Field title="Currency">
             <Select
-              value={inputs.currency}
-              onChange={(value) => onUpdate('currency', value as Currency)}
+              value={currency}
+              onChange={(value) => onCurrencyChange(value as Currency)}
             >
               {Object.entries(currencyNames).map(([code, name]) => (
                 <option key={code} value={code}>
@@ -104,75 +138,236 @@ export default function CalculatorForm({
         </Field>
       </div>
 
-      <fieldset className="mt-4 min-w-0">
-        <legend className="mb-2 text-sm font-semibold text-navy">Gold purity</legend>
-        <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
-          {karats.map((karat) => (
-            <label key={karat} className="relative min-w-0 cursor-pointer">
-              <input
-                type="radio"
-                name="karat"
-                value={karat}
-                checked={inputs.karat === karat}
-                onChange={() => onUpdate('karat', karat)}
-                className="peer sr-only"
-              />
-              <span className="grid min-h-12 place-items-center rounded-lg border border-[#dcdfe6] bg-[#fcfcfe] text-sm font-bold text-navy hover:border-gold peer-checked:border-[#ac8029] peer-checked:bg-[#fcf2d7] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy">
-                {karat}K
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <Field title="Making charges">
-          <span className="relative block">
-            <input
-              min="0"
-              max="1000000000000"
-              step="any"
-              type="number"
-              inputMode="decimal"
-              value={inputs.making}
-              onChange={(e) => onUpdate('making', e.target.value)}
-              className={`${inputClass} pr-[67px]`}
-            />
-            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-medium text-muted">
-              {inputs.currency}
-            </span>
-          </span>
-        </Field>
-
-        <Field title="Tax">
-          <span className="relative block">
-            <input
-              min="0"
-              max="100"
-              step="any"
-              type="number"
-              inputMode="decimal"
-              value={inputs.tax}
-              onChange={(e) => onUpdate('tax', e.target.value)}
-              className={`${inputClass} pr-14`}
-            />
-            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-medium text-muted">
-              %
-            </span>
-          </span>
-        </Field>
+      <div className="mt-4">
+        <PuritySelector
+          idPrefix={mode}
+          value={inputs.purity}
+          onChange={(next) => onUpdate('purity', next)}
+        />
       </div>
+
+      {isMeltOnly ? (
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <Field title="Stone / non-gold deduction (optional)">
+            <input
+              min="0"
+              max="1000000000"
+              step="any"
+              type="number"
+              inputMode="decimal"
+              placeholder="0"
+              value={inputs.deductionWeight}
+              onChange={(e) => onUpdate('deductionWeight', e.target.value)}
+              className={inputClass}
+            />
+          </Field>
+          <Field title="Deduction unit">
+            <Select
+              value={inputs.deductionUnit}
+              onChange={(value) => onUpdate('deductionUnit', value as Unit)}
+            >
+              {(Object.entries(unitLabels) as [Unit, string][]).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        </div>
+      ) : (
+        <>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <label
+                  htmlFor="making-value-input"
+                  className="text-sm font-semibold text-navy"
+                >
+                  Making charges
+                </label>
+                <div className="flex gap-1 rounded-md border border-line bg-cream p-0.5 text-[11px] font-bold">
+                  {(
+                    [
+                      ['fixed', currency],
+                      ['percent', '%'],
+                      ['per_gram', '/g'],
+                    ] as const
+                  ).map(([val, lbl]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => onUpdate('makingMode', val)}
+                      className={`rounded px-1.5 py-0.5 transition-colors ${
+                        inputs.makingMode === val
+                          ? 'bg-navy text-white'
+                          : 'text-muted hover:text-navy'
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <span className="relative block">
+                <input
+                  id="making-value-input"
+                  min="0"
+                  max="1000000000000"
+                  step="any"
+                  type="number"
+                  inputMode="decimal"
+                  value={inputs.makingValue}
+                  onChange={(e) => onUpdate('makingValue', e.target.value)}
+                  className={`${inputClass} pr-16`}
+                />
+                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-medium text-muted">
+                  {inputs.makingMode === 'percent'
+                    ? '%'
+                    : inputs.makingMode === 'per_gram'
+                      ? `${currency}/g`
+                      : currency}
+                </span>
+              </span>
+            </div>
+
+            <Field title="Sales tax (optional)">
+              <span className="relative block">
+                <input
+                  min="0"
+                  max="100"
+                  step="any"
+                  type="number"
+                  inputMode="decimal"
+                  value={inputs.tax}
+                  onChange={(e) => onUpdate('tax', e.target.value)}
+                  className={`${inputClass} pr-12`}
+                />
+                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-medium text-muted">
+                  %
+                </span>
+              </span>
+            </Field>
+          </div>
+
+          <p className="mt-2 text-xs leading-relaxed text-muted">{US_SALES_TAX_NOTE}</p>
+
+          <div className="mt-3">
+            <button
+              type="button"
+              aria-expanded={showAdvanced}
+              onClick={() => setShowAdvanced((prev) => !prev)}
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-bold text-gold-dark hover:underline"
+            >
+              <Icon
+                name="down"
+                className={`size-3.5 transition-transform ${showAdvanced ? 'rotate-180' : ''}`}
+              />
+              {showAdvanced ? 'Hide advanced options' : 'Dealer premium / discount & stone deduction'}
+            </button>
+
+            {showAdvanced && (
+              <div className="mt-2.5 grid gap-3 rounded-xl border border-gold-border bg-cream/70 p-4">
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <Field title="Dealer adjustment">
+                    <Select
+                      value={inputs.dealerMode}
+                      onChange={(value) => onUpdate('dealerMode', value as DealerAdjustMode)}
+                    >
+                      <option value="none">None</option>
+                      <option value="percent">Percent (%)</option>
+                      <option value="fixed">Flat ({currency})</option>
+                    </Select>
+                  </Field>
+
+                  <Field title="Type">
+                    <Select
+                      value={inputs.dealerDirection}
+                      onChange={(value) =>
+                        onUpdate('dealerDirection', value as 'premium' | 'discount')
+                      }
+                    >
+                      <option value="premium">Premium (+)</option>
+                      <option value="discount">Discount (−)</option>
+                    </Select>
+                  </Field>
+
+                  <Field title="Amount">
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputMode="decimal"
+                      disabled={inputs.dealerMode === 'none'}
+                      value={inputs.dealerValue}
+                      onChange={(e) => onUpdate('dealerValue', e.target.value)}
+                      className={`${inputClass} disabled:opacity-50`}
+                    />
+                  </Field>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 border-t border-gold-border/80 pt-3">
+                  <Field title="Stone / non-gold deduction">
+                    <input
+                      min="0"
+                      max="1000000000"
+                      step="any"
+                      type="number"
+                      inputMode="decimal"
+                      placeholder="0"
+                      value={inputs.deductionWeight}
+                      onChange={(e) => onUpdate('deductionWeight', e.target.value)}
+                      className={inputClass}
+                    />
+                  </Field>
+                  <Field title="Deduction unit">
+                    <Select
+                      value={inputs.deductionUnit}
+                      onChange={(value) => onUpdate('deductionUnit', value as Unit)}
+                    >
+                      {(Object.entries(unitLabels) as [Unit, string][]).map(
+                        ([value, label]) => (
+                          <option key={value} value={value}>
+                            {label}
+                          </option>
+                        )
+                      )}
+                    </Select>
+                  </Field>
+                </div>
+              </div>
+            )}
+          </div>
+        </>
+      )}
+
+      {currencyWarning && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-warning/35 bg-gold-tint px-3 py-2 text-xs text-navy">
+          <span>{currencyWarning}</span>
+          {onClearCurrencyWarning && (
+            <button
+              type="button"
+              onClick={onClearCurrencyWarning}
+              className="font-bold text-gold-dark underline"
+            >
+              Dismiss
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border border-[#eae3d2] bg-[#fbf8ef] px-3 py-2.5 text-sm">
         <span className="inline-flex items-center gap-2 text-muted">
-          <Icon name="trend" className="size-[17px] text-[#805c17]" /> 24K spot price used
+          <Icon name="trend" className="size-[17px] text-gold-dark" /> 24K spot price
         </span>
         <span className="font-bold tabular-nums text-navy">
-          {formatMoney(spotPricePerGram, inputs.currency)}{' '}
+          {formatMoney(spotPricePerGram, currency)}{' '}
           <span className="font-medium text-muted">/ g</span>
+          <span className="ml-2 text-xs font-medium text-muted">
+            ({formatMoney(spotPricePerOzt, currency)} / oz t)
+          </span>
         </span>
-        {inputs.currency !== 'USD' && (
-          <span className="basis-full text-muted">
+        {currency !== 'USD' && (
+          <span className="basis-full text-xs text-muted">
             {fxLive ? 'Daily' : 'Reference'} FX rate · {fx.date}
           </span>
         )}
@@ -180,9 +375,10 @@ export default function CalculatorForm({
 
       <button
         type="submit"
-        className="mt-4 inline-flex min-h-[49px] w-full items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2 font-bold text-[#241c0b] hover:bg-[#e4b951]"
+        className="mt-4 inline-flex min-h-[49px] w-full items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2 font-bold text-[#241c0b] transition-colors hover:bg-gold-hover"
       >
-        <Icon name="calculator" className="size-[19px]" /> Calculate Gold Value{' '}
+        <Icon name={isMeltOnly ? 'flame' : 'calculator'} className="size-[19px]" />
+        {isMeltOnly ? 'Calculate Melt Value' : 'Calculate Gold Value'}
         <Icon name="arrow" className="size-[18px]" />
       </button>
     </form>

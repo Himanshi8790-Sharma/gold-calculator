@@ -1,3 +1,12 @@
+import {
+  GRAMS_PER_TROY_OUNCE,
+  STANDARD_KARATS,
+  UNIT_FACTORS,
+  calculateRatePerGram,
+  type StandardKarat,
+  type WeightUnit,
+} from './goldMath'
+
 export const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Calculator', href: '/gold-calculator' },
@@ -29,24 +38,101 @@ export const footerLinks = {
   ],
 } as const
 
-export const karats = [10, 14, 18, 22, 24] as const
+export const karats = STANDARD_KARATS
 
 export const priceGuideKarats = [24, 22, 18] as const
 
-export const gramsPerOunce = 31.1034768
+export interface KaratMetadata {
+  karat: StandardKarat
+  label: string
+  purityPercent: number
+  percentLabel: string
+  fineness: string
+  ratioLabel: string
+  type: 'Pure gold' | 'Gold alloy'
+  bestFor: string
+  barWidth: string
+}
 
-export const units = {
-  g: 1,
-  'oz t': gramsPerOunce,
-  dwt: gramsPerOunce / 20,
-  kg: 1000,
-} as const
+export const karatMeta: Record<StandardKarat, KaratMetadata> = {
+  12: {
+    karat: 12,
+    label: '12K',
+    purityPercent: 50,
+    percentLabel: '50.00%',
+    fineness: '500',
+    ratioLabel: '12 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'Specialty & vintage gold alloys',
+    barWidth: '50%',
+  },
+  14: {
+    karat: 14,
+    label: '14K',
+    purityPercent: 58.333,
+    percentLabel: '58.333%',
+    fineness: '583.33',
+    ratioLabel: '14 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'US theoretical 14K (see 14K 585 for 58.5% actual)',
+    barWidth: '58.33%',
+  },
+  16: {
+    karat: 16,
+    label: '16K',
+    purityPercent: 66.667,
+    percentLabel: '66.667%',
+    fineness: '667',
+    ratioLabel: '16 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'Mid-high karat jewelry & custom pieces',
+    barWidth: '66.67%',
+  },
+  18: {
+    karat: 18,
+    label: '18K',
+    purityPercent: 75,
+    percentLabel: '75%',
+    fineness: '750',
+    ratioLabel: '18 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'Fine everyday jewelry & designer rings',
+    barWidth: '75%',
+  },
+  22: {
+    karat: 22,
+    label: '22K',
+    purityPercent: 91.667,
+    percentLabel: '91.667%',
+    fineness: '916.67',
+    ratioLabel: '22 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'Traditional fine jewelry & 22K coins',
+    barWidth: '91.67%',
+  },
+  24: {
+    karat: 24,
+    label: '24K',
+    purityPercent: 100,
+    percentLabel: '100% theoretical',
+    fineness: '1000 theoretical',
+    ratioLabel: '24 / 24 parts',
+    type: 'Pure gold',
+    bestFor: 'Theoretical pure gold benchmark (999 / 999.9 bars use actual fineness)',
+    barWidth: '100%',
+  },
+}
 
-export const unitLabels: Record<Unit, string> = {
+export const gramsPerOunce = GRAMS_PER_TROY_OUNCE
+
+export const units = UNIT_FACTORS
+
+export const unitLabels: Record<WeightUnit, string> = {
   g: 'Grams (g)',
-  'oz t': 'Troy ounces',
-  dwt: 'Pennyweight',
-  kg: 'Kilograms',
+  'oz t': 'Troy ounces (oz t)',
+  dwt: 'Pennyweight (dwt)',
+  gr: 'Grains (gr)',
+  kg: 'Kilograms (kg)',
 }
 
 export const currencyNames = {
@@ -59,8 +145,17 @@ export const currencyNames = {
 } as const
 
 export type Currency = keyof typeof currencyNames
-export type Unit = keyof typeof units
-export type FeedStatus = 'checking' | 'live' | 'delayed' | 'offline'
+export type Unit = WeightUnit
+export type FeedStatus = 'checking' | 'live' | 'delayed' | 'stale' | 'offline'
+
+export const currencyLocales: Record<Currency, string> = {
+  USD: 'en-US',
+  EUR: 'en-US',
+  GBP: 'en-GB',
+  CAD: 'en-CA',
+  AUD: 'en-AU',
+  INR: 'en-IN',
+}
 
 export interface CalculatorInputs {
   currency: Currency
@@ -107,19 +202,36 @@ export const referenceFx: FxRates = {
   },
 }
 
-export const formatMoney = (value: number, currency: Currency) =>
-  new Intl.NumberFormat('en-US', {
+export const formatMoney = (value: number, currency: Currency) => {
+  const safe = Number.isFinite(value) ? value : 0
+  return new Intl.NumberFormat(currencyLocales[currency], {
     style: 'currency',
     currency,
     currencyDisplay: 'narrowSymbol',
-  }).format(value)
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(safe)
+}
 
-export const formatDateTime = (date: string) =>
-  new Intl.DateTimeFormat('en-US', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'UTC',
-  }).format(new Date(date)) + ' UTC'
+export const formatWeight = (value: number, decimals = 4) => {
+  const safe = Number.isFinite(value) ? value : 0
+  return new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: decimals,
+  }).format(safe)
+}
+
+export const formatDateTime = (date: string) => {
+  const parsed = new Date(date)
+  if (!Number.isFinite(parsed.getTime())) return 'Unknown timestamp'
+  return (
+    new Intl.DateTimeFormat('en-US', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      timeZone: 'UTC',
+    }).format(parsed) + ' UTC'
+  )
+}
 
 export const getFeedStatusLabel = (feed: FeedStatus): string => {
   switch (feed) {
@@ -127,6 +239,8 @@ export const getFeedStatusLabel = (feed: FeedStatus): string => {
       return 'Live market rate'
     case 'delayed':
       return 'Delayed market quote'
+    case 'stale':
+      return 'Last live quote · refresh failed'
     case 'checking':
       return 'Reference quote · checking feed'
     default:
@@ -139,7 +253,7 @@ export const calculatePricePerGram = (
   fx: FxRates,
   currency: Currency,
   karat = 24
-) => ((quote.price * fx.rates[currency]) / gramsPerOunce) * (karat / 24)
+) => calculateRatePerGram(quote.price, fx.rates[currency], { mode: 'karat', karat })
 
 export const faqs = [
   {
@@ -343,7 +457,7 @@ export const howItWorksStepsHome = [
     icon: 'diamond',
     title: 'Karat Selection',
     description:
-      'Select the purity stamped on your item — choose from 10K, 14K, 18K, 22K, or 24K.',
+      'Select the purity stamped on your item — choose 12K, 14K, 16K, 18K, 22K, 24K, or enter a custom purity/fineness.',
   },
   {
     step: '03',
@@ -364,43 +478,84 @@ export const howItWorksStepsHome = [
 export const goldPurityGuideRows = [
   {
     karat: '24K',
-    purity: '99.9%',
+    purity: '100% theoretical',
+    fineness: '1000 theoretical',
     ratio: '24 / 24 parts',
     type: 'Pure gold',
-    bestFor: 'Investment bars, coins & bullion',
+    bestFor: 'Theoretical pure gold spot reference',
     barWidth: '100%',
   },
   {
+    karat: '999.9',
+    purity: '99.99%',
+    fineness: '999.9',
+    ratio: 'Actual fineness',
+    type: 'Investment bullion',
+    bestFor: 'American Gold Buffalo & ultra-pure bars',
+    barWidth: '99.99%',
+  },
+  {
+    karat: '999',
+    purity: '99.90%',
+    fineness: '999',
+    ratio: 'Actual fineness',
+    type: 'Investment bullion',
+    bestFor: 'Fine gold bullion bars & rounds',
+    barWidth: '99.9%',
+  },
+  {
     karat: '22K',
-    purity: '91.67%',
+    purity: '91.667%',
+    fineness: '916.67',
     ratio: '22 / 24 parts',
     type: 'Gold alloy',
-    bestFor: 'Traditional fine jewelry & bridal pieces',
+    bestFor: 'Traditional fine jewelry & 22K coins',
     barWidth: '91.67%',
   },
   {
     karat: '18K',
     purity: '75%',
+    fineness: '750',
     ratio: '18 / 24 parts',
     type: 'Gold alloy',
     bestFor: 'Fine everyday jewelry & designer rings',
     barWidth: '75%',
   },
   {
+    karat: '16K',
+    purity: '66.667%',
+    fineness: '667',
+    ratio: '16 / 24 parts',
+    type: 'Gold alloy',
+    bestFor: 'Mid-high karat jewelry & custom pieces',
+    barWidth: '66.67%',
+  },
+  {
+    karat: '14K 585',
+    purity: '58.50%',
+    fineness: '585',
+    ratio: 'Actual fineness',
+    type: 'Gold alloy (stamped 585)',
+    bestFor: 'European/stamped 14K jewelry (exact 0.585)',
+    barWidth: '58.5%',
+  },
+  {
     karat: '14K',
-    purity: '58.33%',
+    purity: '58.333%',
+    fineness: '583.33',
     ratio: '14 / 24 parts',
     type: 'Gold alloy',
-    bestFor: 'Durable daily-wear rings & chains',
+    bestFor: 'Theoretical US 14K karat fraction',
     barWidth: '58.33%',
   },
   {
-    karat: '10K',
-    purity: '41.67%',
-    ratio: '10 / 24 parts',
+    karat: '12K',
+    purity: '50.00%',
+    fineness: '500',
+    ratio: '12 / 24 parts',
     type: 'Gold alloy',
-    bestFor: 'Budget-friendly & scratch-resistant jewelry',
-    barWidth: '41.67%',
+    bestFor: 'Specialty & vintage gold alloys',
+    barWidth: '50%',
   },
 ] as const
 
@@ -429,7 +584,7 @@ export const whyChooseFeatures = [
     icon: 'layers',
     title: 'Multiple Gold Purity Options',
     description:
-      'Switch effortlessly between 10K, 14K, 18K, 22K, and 24K across grams, oz t, dwt, and kg.',
+      'Switch effortlessly between 12K, 14K, 16K, 18K, 22K, 24K, or custom fineness across g, oz t, dwt, gr, and kg.',
   },
   {
     icon: 'calculator',

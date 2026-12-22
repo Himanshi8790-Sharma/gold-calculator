@@ -1,9 +1,10 @@
 'use client'
 
-import { createContext, useContext, type ReactNode } from 'react'
+import { createContext, useContext, useState, type ReactNode } from 'react'
 import { useMarketData } from '@/hooks/useMarketData'
 import {
   getFeedStatusLabel,
+  type Currency,
   type FeedStatus,
   type FxRates,
   type GoldQuote,
@@ -14,17 +15,39 @@ interface MarketContextValue {
   fx: FxRates
   feed: FeedStatus
   fxLive: boolean
+  isStale: boolean
+  isRefreshing: boolean
+  lastCheckedAt: string | null
   statusLabel: string
+  currency: Currency
+  setCurrency: (currency: Currency) => void
+  refresh: () => Promise<void>
 }
 
 const MarketContext = createContext<MarketContextValue | null>(null)
 
 export function MarketProvider({ children }: { children: ReactNode }) {
-  const { quote, fx, feed, fxLive } = useMarketData()
+  const { quote, fx, feed, fxLive, isStale, isRefreshing, lastCheckedAt, refresh } =
+    useMarketData()
+  const [currency, setCurrency] = useState<Currency>('USD')
   const statusLabel = getFeedStatusLabel(feed)
 
   return (
-    <MarketContext.Provider value={{ quote, fx, feed, fxLive, statusLabel }}>
+    <MarketContext.Provider
+      value={{
+        quote,
+        fx,
+        feed,
+        fxLive,
+        isStale,
+        isRefreshing,
+        lastCheckedAt,
+        statusLabel,
+        currency,
+        setCurrency,
+        refresh,
+      }}
+    >
       {children}
     </MarketContext.Provider>
   )

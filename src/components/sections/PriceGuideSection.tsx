@@ -2,6 +2,7 @@ import {
   calculatePricePerGram,
   formatDateTime,
   formatMoney,
+  karatMeta,
   priceGuideKarats,
   type Currency,
   type FxRates,
@@ -59,7 +60,7 @@ export default function PriceGuideSection({
               <div>
                 <h3 className="font-bold text-navy">{karat}K Gold</h3>
                 <p className="text-sm text-muted">
-                  {karat === 24 ? 'Pure gold' : `${((karat / 24) * 100).toFixed(1)}% purity`}
+                  {karatMeta[karat].percentLabel} · {karatMeta[karat].fineness}
                 </p>
               </div>
             </div>

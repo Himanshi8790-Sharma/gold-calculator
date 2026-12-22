@@ -54,9 +54,9 @@ export default function GoldPurityGuideSection() {
                 <h3 className="font-bold text-navy">Pure Gold (24K)</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                Contains 99.9% pure gold with almost no added metal. It has the richest
-                yellow color and highest value per gram, but is soft and easily scratched
-                — making it ideal for bars and investment coins.
+                100% theoretical purity (investment bars are typically stamped 999 or
+                999.9 fine). It has the richest yellow color and highest value per gram,
+                ideal for bullion bars and 24K coins.
               </p>
             </article>
 
@@ -65,7 +65,7 @@ export default function GoldPurityGuideSection() {
                 <span className="grid size-9 place-items-center rounded-lg bg-navy/8 text-navy">
                   <Icon name="layers" className="size-5" />
                 </span>
-                <h3 className="font-bold text-navy">Gold Alloys (10K–22K)</h3>
+                <h3 className="font-bold text-navy">Gold Alloys (12K–22K)</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
                 Blended with stronger metals such as copper, silver, or zinc to improve
@@ -89,37 +89,41 @@ export default function GoldPurityGuideSection() {
               <thead>
                 <tr className="border-b border-line bg-cream text-xs tracking-[0.06em] text-muted uppercase">
                   <th className="px-5 py-3.5 font-bold sm:px-6">Gold Type</th>
-                  <th className="px-5 py-3.5 font-bold sm:px-6">Purity</th>
+                  <th className="px-5 py-3.5 font-bold sm:px-6">Purity &amp; Fineness</th>
                   <th className="px-5 py-3.5 font-bold sm:px-6">Composition &amp; Best For</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {goldPurityGuideRows.map(({ karat, purity, ratio, type, bestFor, barWidth }) => (
-                  <tr key={karat} className="transition-colors hover:bg-cream/65">
-                    <td className="px-5 py-4 align-top sm:px-6">
-                      <span className="inline-flex items-center rounded-lg bg-gold-soft px-2.5 py-1 text-sm font-extrabold text-navy">
-                        {karat}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4 align-top sm:px-6">
-                      <p className="font-extrabold tabular-nums text-navy">{purity}</p>
-                      <div
-                        aria-hidden="true"
-                        className="mt-2 h-1.5 w-24 overflow-hidden rounded-full bg-gold-border/70"
-                      >
+                {goldPurityGuideRows.map(
+                  ({ karat, purity, fineness, ratio, type, bestFor, barWidth }) => (
+                    <tr key={karat} className="transition-colors hover:bg-cream/65">
+                      <td className="px-5 py-4 align-top sm:px-6">
+                        <span className="inline-flex items-center rounded-lg bg-gold-soft px-2.5 py-1 text-sm font-extrabold text-navy">
+                          {karat}
+                        </span>
+                      </td>
+                      <td className="px-5 py-4 align-top sm:px-6">
+                        <p className="font-extrabold tabular-nums text-navy">{purity}</p>
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-gold-dark to-gold"
-                          style={{ width: barWidth }}
-                        />
-                      </div>
-                      <p className="mt-1 text-xs text-muted">{ratio}</p>
-                    </td>
-                    <td className="px-5 py-4 align-top sm:px-6">
-                      <p className="font-semibold text-navy">{type}</p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-muted">{bestFor}</p>
-                    </td>
-                  </tr>
-                ))}
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-24 overflow-hidden rounded-full bg-gold-border/70"
+                        >
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-gold-dark to-gold"
+                            style={{ width: barWidth }}
+                          />
+                        </div>
+                        <p className="mt-1 text-xs text-muted">
+                          {ratio} · Stamp {fineness}
+                        </p>
+                      </td>
+                      <td className="px-5 py-4 align-top sm:px-6">
+                        <p className="font-semibold text-navy">{type}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-muted">{bestFor}</p>
+                      </td>
+                    </tr>
+                  )
+                )}
               </tbody>
             </table>
           </div>

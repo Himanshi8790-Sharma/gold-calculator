@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   currencyNames,
   referenceFx,
@@ -10,26 +10,35 @@ import {
   type GoldQuote,
 } from '@/lib/gold'
 
+const GOLD_POLL_MS = 60_000
+const FX_POLL_MS = 3_600_000
+const LIVE_THRESHOLD_MS = 900_000 // 15 minutes
+const STALE_THRESHOLD_MS = 86_400_000 // 24 hours
+
 export function useMarketData() {
   const [quote, setQuote] = useState<GoldQuote>(referenceQuote)
   const [fx, setFx] = useState<FxRates>(referenceFx)
   const [feed, setFeed] = useState<FeedStatus>('checking')
   const [fxLive, setFxLive] = useState(false)
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  const [isStale, setIsStale] = useState(false)
+  const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null)
+  const hasLiveGoldRef = useRef(false)
+  const controllerRef = useRef<AbortController | null>(null)
 
-  useEffect(() => {
-    const controller = new AbortController()
+  const fetchJson = useCallback(async (url: string, signal: AbortSignal) => {
+    const response = await fetch(url, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
+      cache: 'no-store',
+    })
+    if (!response.ok) throw new Error('Price feed unavailable')
+    return response.json()
+  }, [])
 
-    const fetchData = async (url: string) => {
-      const response = await fetch(url, {
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
-      })
-      if (!response.ok) throw new Error('Price feed unavailable')
-      return response.json()
-    }
-
-    const loadGold = async () => {
+  const loadGold = useCallback(
+    async (signal: AbortSignal) => {
       try {
-        const data = await fetchData('https://api.gold-api.com/price/XAU')
+        const data = await fetchJson('https://api.gold-api.com/price/XAU', signal)
         const timestamp = Date.parse(data.updatedAt)
         if (
           !(
@@ -41,17 +50,29 @@ export function useMarketData() {
         ) {
           throw new Error('Invalid gold quote')
         }
+        hasLiveGoldRef.current = true
         setQuote({ price: data.price, updatedAt: data.updatedAt })
-        setFeed(Math.abs(Date.now() - timestamp) <= 900000 ? 'live' : 'delayed')
+        const ageMs = Math.abs(Date.now() - timestamp)
+        setFeed(ageMs <= LIVE_THRESHOLD_MS ? 'live' : 'delayed')
+        setIsStale(ageMs > STALE_THRESHOLD_MS)
+        setLastCheckedAt(new Date().toISOString())
       } catch {
-        if (!controller.signal.aborted) setFeed('offline')
+        if (!signal.aborted) {
+          setFeed(hasLiveGoldRef.current ? 'stale' : 'offline')
+          setIsStale(!hasLiveGoldRef.current)
+          setLastCheckedAt(new Date().toISOString())
+        }
       }
-    }
+    },
+    [fetchJson]
+  )
 
-    const loadFx = async () => {
+  const loadFx = useCallback(
+    async (signal: AbortSignal) => {
       try {
-        const data = await fetchData(
-          'https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP,CAD,AUD,INR'
+        const data = await fetchJson(
+          'https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP,CAD,AUD,INR',
+          signal
         )
         const rates = { USD: 1, ...data.rates }
         if (
@@ -67,20 +88,44 @@ export function useMarketData() {
         setFx({ date: data.date, rates })
         setFxLive(true)
       } catch {
-        if (!controller.signal.aborted) setFxLive(false)
+        if (!signal.aborted) setFxLive(false)
       }
+    },
+    [fetchJson]
+  )
+
+  const refresh = useCallback(async () => {
+    const controller = controllerRef.current
+    if (!controller || controller.signal.aborted) return
+    setIsRefreshing(true)
+    try {
+      await Promise.all([loadGold(controller.signal), loadFx(controller.signal)])
+    } finally {
+      if (!controller.signal.aborted) setIsRefreshing(false)
     }
+  }, [loadGold, loadFx])
 
-    void loadGold()
-    void loadFx()
+  useEffect(() => {
+    const controller = new AbortController()
+    controllerRef.current = controller
 
-    const timer = window.setInterval(loadGold, 60000)
+    void loadGold(controller.signal)
+    void loadFx(controller.signal)
+
+    const goldTimer = window.setInterval(() => {
+      void loadGold(controller.signal)
+    }, GOLD_POLL_MS)
+
+    const fxTimer = window.setInterval(() => {
+      void loadFx(controller.signal)
+    }, FX_POLL_MS)
 
     return () => {
       controller.abort()
-      window.clearInterval(timer)
+      window.clearInterval(goldTimer)
+      window.clearInterval(fxTimer)
     }
-  }, [])
+  }, [loadGold, loadFx])
 
-  return { quote, fx, feed, fxLive }
+  return { quote, fx, feed, fxLive, isStale, isRefreshing, lastCheckedAt, refresh }
 }

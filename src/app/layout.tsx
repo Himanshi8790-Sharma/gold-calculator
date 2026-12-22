@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: '%s | GoldsCalculator.us.com',
   },
   description:
-    'Calculate the value of 10K, 14K, 18K, 22K, or 24K gold by weight and spot price. Get a free estimate with an itemized breakdown of making charges and tax.',
+    'Calculate the value of 12K, 14K, 16K, 18K, 22K, or 24K gold by weight and live US spot price. Estimate melt value, scrap payout, budgets, multi-item lots, and US Mint gold coins.',
   alternates: {
     canonical: 'https://goldscalculator.us.com/',
   },

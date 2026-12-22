@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
 import {
   calculatePricePerGram,
   currencyNames,
@@ -9,19 +8,19 @@ import {
   formatMoney,
   type Currency,
 } from '@/lib/gold'
+import { calculateSpotPerOzt } from '@/lib/goldMath'
 import { containerClass } from '@/lib/styles'
 import Icon from '@/components/common/Icon'
 import { useMarket } from '@/components/common/MarketProvider'
 
 const featuredPurities = [
-  { karat: 24, label: '24 KARAT', purity: '99.9% pure' },
-  { karat: 22, label: '22 KARAT', purity: '91.67% pure' },
-  { karat: 18, label: '18 KARAT', purity: '75% pure' },
+  { karat: 24 as const, label: '24 KARAT', purity: '100% theoretical' },
+  { karat: 22 as const, label: '22 KARAT', purity: '91.667% pure' },
+  { karat: 18 as const, label: '18 KARAT', purity: '75% pure' },
 ] as const
 
 export default function GoldRateTodaySection() {
-  const [currency, setCurrency] = useState<Currency>('USD')
-  const { quote, fx, feed, fxLive, statusLabel } = useMarket()
+  const { quote, fx, feed, fxLive, statusLabel, currency, setCurrency } = useMarket()
 
   const badgeLabel =
     feed === 'live'
@@ -142,7 +141,7 @@ export default function GoldRateTodaySection() {
                   24K Spot Reference
                 </p>
                 <p className="text-base font-extrabold tabular-nums text-white sm:text-lg">
-                  {formatMoney(quote.price * fx.rates[currency], currency)}{' '}
+                  {formatMoney(calculateSpotPerOzt(quote.price, fx.rates[currency]), currency)}{' '}
                   <span className="text-xs font-medium text-[#d4deee]">/ oz t</span>
                 </p>
               </div>
