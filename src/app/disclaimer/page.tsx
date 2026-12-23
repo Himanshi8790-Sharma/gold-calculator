@@ -16,6 +16,7 @@ export default function DisclaimerPage() {
       title={page.title}
       description={page.description}
       sections={page.sections}
+      activePath="/disclaimer"
     />
   )
 }

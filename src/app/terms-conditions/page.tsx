@@ -16,6 +16,7 @@ export default function TermsConditionsPage() {
       title={page.title}
       description={page.description}
       sections={page.sections}
+      activePath="/terms-conditions"
     />
   )
 }

@@ -16,6 +16,7 @@ export default function PrivacyPolicyPage() {
       title={page.title}
       description={page.description}
       sections={page.sections}
+      activePath="/privacy-policy"
     />
   )
 }
