@@ -7,10 +7,14 @@ import GoldRateTodaySection from '@/components/sections/GoldRateTodaySection'
 import GoldUseCasesSection from '@/components/sections/GoldUseCasesSection'
 import GoldValueFactorsSection from '@/components/sections/GoldValueFactorsSection'
 import HeroSection from '@/components/sections/HeroSection'
+import HomeGuidesCarouselSection from '@/components/sections/HomeGuidesCarouselSection'
 import HowCalculatorWorksSection from '@/components/sections/HowCalculatorWorksSection'
 import WhyChooseSection from '@/components/sections/WhyChooseSection'
+import { getAllBlogPosts } from '@/lib/blog'
 
 export default function HomePageView() {
+  const posts = getAllBlogPosts()
+
   return (
     <>
       {/* Fold 1: Hero + Gold Calculator (untouched existing calculator & UI) */}
@@ -37,6 +41,9 @@ export default function HomePageView() {
 
       {/* Fold 8: Gold Calculator Use Cases */}
       <GoldUseCasesSection />
+
+      {/* Latest Blog Guides Carousel */}
+      {/* <HomeGuidesCarouselSection posts={posts} /> */}
 
       {/* Fold 9: FAQs */}
       <div className="border-t border-line bg-white">
