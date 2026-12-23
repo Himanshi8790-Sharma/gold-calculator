@@ -11,10 +11,17 @@ import Icon from './Icon'
 export default function Header() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeHomeNav, setActiveHomeNav] = useState<'Home' | 'Calculator'>('Home')
 
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/'
+  const isActive = (label: string, href: string) => {
+    if (href === '/') return pathname === '/' && label === activeHomeNav
     return pathname === href || pathname.startsWith(`${href}/`)
+  }
+
+  const handleNavClick = (label: string) => {
+    if (label === 'Home' || label === 'Calculator') {
+      setActiveHomeNav(label)
+    }
   }
 
   return (
@@ -24,11 +31,12 @@ export default function Header() {
 
         <nav aria-label="Main navigation" className="hidden items-center gap-4 xl:flex xl:gap-6">
           {navItems.map(({ label, href }) => {
-            const active = isActive(href)
+            const active = isActive(label, href)
             return (
               <Link
-                key={href}
+                key={label}
                 href={href}
+                onClick={() => handleNavClick(label)}
                 aria-current={active ? 'page' : undefined}
                 className={`relative inline-flex min-h-11 items-center whitespace-nowrap text-sm font-semibold transition-colors hover:text-[#805c17] ${
                   active
@@ -44,7 +52,8 @@ export default function Header() {
 
         <div className="hidden items-center xl:flex">
           <Link
-            href="/gold-calculator"
+            href="/"
+            onClick={() => handleNavClick('Calculator')}
             className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1f326b]"
           >
             <Icon name="calculator" className="size-4 text-gold" />
@@ -72,13 +81,16 @@ export default function Header() {
       >
         <div className="grid gap-1">
           {navItems.map(({ label, href }) => {
-            const active = isActive(href)
+            const active = isActive(label, href)
             return (
               <Link
-                key={href}
+                key={label}
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  handleNavClick(label)
+                  setMenuOpen(false)
+                }}
                 className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold transition-colors ${
                   active
                     ? 'bg-[#fcf2d7] text-[#805c17]'
@@ -90,8 +102,11 @@ export default function Header() {
             )
           })}
           <Link
-            href="/gold-calculator"
-            onClick={() => setMenuOpen(false)}
+            href="/"
+            onClick={() => {
+              handleNavClick('Calculator')
+              setMenuOpen(false)
+            }}
             className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-gold px-4 text-sm font-bold text-[#241c0b] hover:bg-[#e4b951]"
           >
             <Icon name="calculator" className="size-4" />

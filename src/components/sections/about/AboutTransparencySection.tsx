@@ -68,7 +68,7 @@ export default function AboutTransparencySection() {
               </figure>
 
               <Link
-                href="/contact"
+                href="/contact-us"
                 className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-sm font-bold text-navy-deep transition-colors hover:bg-gold-hover"
               >
                 Have Questions? Contact Us
