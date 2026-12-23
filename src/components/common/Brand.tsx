@@ -22,13 +22,13 @@ export default function Brand({ dark = false }: BrandProps) {
       </span>
       <span>
         GoldsCalculator
-        <span
+        {/* <span
           className={`text-[13px] tracking-[-.02em] ${
             dark ? 'text-gold' : 'text-[#805c17]'
           }`}
         >
           .us.com
-        </span>
+        </span> */}
       </span>
     </Link>
   )

@@ -43,7 +43,7 @@ export default function HomePageView() {
       <GoldUseCasesSection />
 
       {/* Latest Blog Guides Carousel */}
-      {/* <HomeGuidesCarouselSection posts={posts} /> */}
+      <HomeGuidesCarouselSection posts={posts} />
 
       {/* Fold 9: FAQs */}
       <div className="border-t border-line bg-white">

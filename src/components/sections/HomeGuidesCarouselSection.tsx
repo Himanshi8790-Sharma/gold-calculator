@@ -1,13 +1,13 @@
-'use client'
+"use client";
 
-import Link from 'next/link'
-import { useMemo, useState } from 'react'
-import { formatBlogDate, type BlogPost } from '@/lib/blog'
-import { containerClass } from '@/lib/styles'
-import Icon from '@/components/common/Icon'
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { formatBlogDate, type BlogPost } from "@/lib/blog";
+import { containerClass } from "@/lib/styles";
+import Icon from "@/components/common/Icon";
 
 interface HomeGuidesCarouselSectionProps {
-  posts: readonly BlogPost[]
+  posts: readonly BlogPost[];
 }
 
 export default function HomeGuidesCarouselSection({
@@ -16,36 +16,38 @@ export default function HomeGuidesCarouselSection({
   // Always display newest posts first (dynamic-ready)
   const sortedPosts = useMemo(
     () =>
-      [...posts].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)),
-    [posts]
-  )
+      [...posts].sort(
+        (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
+      ),
+    [posts],
+  );
 
-  const [startIndex, setStartIndex] = useState(0)
-  const total = sortedPosts.length
-  const visibleDesktop = 3
-  const maxStart = Math.max(0, total - 1)
+  const [startIndex, setStartIndex] = useState(0);
+  const total = sortedPosts.length;
+  const visibleDesktop = 3;
+  const maxStart = Math.max(0, total - 1);
 
-  if (total === 0) return null
+  if (total === 0) return null;
 
   const handlePrev = () => {
-    setStartIndex((prev) => (prev <= 0 ? maxStart : prev - 1))
-  }
+    setStartIndex((prev) => (prev <= 0 ? maxStart : prev - 1));
+  };
 
   const handleNext = () => {
-    setStartIndex((prev) => (prev >= maxStart ? 0 : prev + 1))
-  }
+    setStartIndex((prev) => (prev >= maxStart ? 0 : prev + 1));
+  };
 
   // Show 3 slides from startIndex (wrapping gracefully if fewer than 3 remain)
   const visiblePosts = Array.from(
     { length: Math.min(visibleDesktop, total) },
-    (_, offset) => sortedPosts[(startIndex + offset) % total]
-  )
+    (_, offset) => sortedPosts[(startIndex + offset) % total],
+  );
 
   return (
     <section
       id="helpful-guides"
       aria-labelledby="helpful-guides-title"
-      className="scroll-mt-24 border-t border-line bg-cream py-14 sm:py-18"
+      className="scroll-mt-24 border-t border-line bg-white py-14 sm:py-18"
     >
       <div className={containerClass}>
         {/* Header Row */}
@@ -64,8 +66,8 @@ export default function HomeGuidesCarouselSection({
             </h2>
 
             <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-              Simple step-by-step guides to help you understand gold purity, live spot
-              prices, weight conversions, and fair valuation.
+              Simple step-by-step guides to help you understand gold purity,
+              live spot prices, weight conversions, and fair valuation.
             </p>
           </div>
 
@@ -73,7 +75,8 @@ export default function HomeGuidesCarouselSection({
             href="/blog"
             className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-gold-border bg-white px-4 py-2 text-xs font-bold text-navy shadow-xs transition-colors hover:border-gold hover:text-gold-dark sm:text-sm"
           >
-            View all guides <Icon name="arrow" className="size-3.5 text-gold-dark" />
+            View all guides{" "}
+            <Icon name="arrow" className="size-3.5 text-gold-dark" />
           </Link>
         </div>
 
@@ -95,7 +98,11 @@ export default function HomeGuidesCarouselSection({
               <article
                 key={`${post.slug}-${startIndex}-${idx}`}
                 className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_6px_20px_rgba(23,37,84,0.05)] transition-all hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_14px_30px_rgba(23,37,84,0.09)] ${
-                  idx === 2 ? 'hidden lg:flex' : idx === 1 ? 'hidden md:flex' : 'flex'
+                  idx === 2
+                    ? "hidden lg:flex"
+                    : idx === 1
+                      ? "hidden md:flex"
+                      : "flex"
                 }`}
               >
                 <Link
@@ -132,7 +139,10 @@ export default function HomeGuidesCarouselSection({
                   </div>
 
                   <h3 className="mt-2.5 line-clamp-2 text-[17px] leading-snug font-extrabold tracking-tight text-navy">
-                    <Link href={`/blog/${post.slug}`} className="hover:text-gold-dark">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="hover:text-gold-dark"
+                    >
                       {post.title}
                     </Link>
                   </h3>
@@ -143,7 +153,7 @@ export default function HomeGuidesCarouselSection({
 
                   <div className="mt-5 flex items-center justify-between gap-2 border-t border-line pt-3.5 text-xs">
                     <span className="truncate font-medium text-muted">
-                      By {post.author.replace(' Editorial', '')}
+                      By {post.author.replace(" Editorial", "")}
                     </span>
                     <Link
                       href={`/blog/${post.slug}`}
@@ -183,7 +193,7 @@ export default function HomeGuidesCarouselSection({
 
             <div className="flex items-center gap-1.5">
               {Array.from({ length: maxStart + 1 }, (_, i) => {
-                const active = i === startIndex
+                const active = i === startIndex;
                 return (
                   <button
                     key={i}
@@ -191,10 +201,12 @@ export default function HomeGuidesCarouselSection({
                     aria-label={`Show guide set ${i + 1}`}
                     onClick={() => setStartIndex(i)}
                     className={`h-2 rounded-full transition-all ${
-                      active ? 'w-7 bg-navy' : 'w-2 bg-gold-border hover:bg-gold'
+                      active
+                        ? "w-7 bg-navy"
+                        : "w-2 bg-gold-border hover:bg-gold"
                     }`}
                   />
-                )
+                );
               })}
             </div>
 
@@ -210,5 +222,5 @@ export default function HomeGuidesCarouselSection({
         )}
       </div>
     </section>
-  )
+  );
 }

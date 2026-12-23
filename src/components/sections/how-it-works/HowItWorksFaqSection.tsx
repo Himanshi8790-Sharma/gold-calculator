@@ -35,8 +35,7 @@ export default function HowItWorksFaqSection() {
     <section
       id="faq"
       aria-labelledby="hiw-faq-title"
-    
-       className={`${containerClass} scroll-mt-24 py-14 sm:py-18`}
+      className=" scroll-mt-24 bg-white py-14 sm:py-18"
     >
       <div className={containerClass}>
         <SectionIntro

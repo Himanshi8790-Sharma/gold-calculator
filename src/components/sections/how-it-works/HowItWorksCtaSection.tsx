@@ -6,7 +6,7 @@ export default function HowItWorksCtaSection() {
   return (
     <section
       aria-labelledby="hiw-cta-title"
-       className=" scroll-mt-24 bg-white py-14 sm:py-18"
+      className="bg-cream pt-12 pb-16 sm:pt-14 sm:pb-20"
     >
       <div className={containerClass}>
         <div className="relative isolate overflow-hidden rounded-3xl border border-navy-border bg-navy-deep px-6 py-12 text-center text-white shadow-[0_20px_54px_rgba(11,21,49,0.22)] sm:px-12 sm:py-16">
