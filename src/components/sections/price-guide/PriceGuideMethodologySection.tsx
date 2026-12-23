@@ -1,0 +1,86 @@
+import { containerClass, h2Class, kickerClass } from '@/lib/styles'
+import Icon from '@/components/common/Icon'
+
+const steps = [
+  {
+    num: '01',
+    icon: 'trend',
+    title: 'Global XAU/USD Spot Feed',
+    description:
+      'Live gold spot quotes are requested in US dollars per troy ounce from Gold API and checked every minute.',
+  },
+  {
+    num: '02',
+    icon: 'coins',
+    title: 'Currency Conversion',
+    description:
+      'For non-USD currencies, daily reference exchange rates from Frankfurter convert the USD spot quote.',
+  },
+  {
+    num: '03',
+    icon: 'scale',
+    title: 'Weight Unit Normalization',
+    description:
+      'The troy ounce quote is divided by 31.1034768 grams to establish the exact 24K benchmark per gram.',
+  },
+  {
+    num: '04',
+    icon: 'diamond',
+    title: 'Purity Scaling',
+    description:
+      'Each karat rate multiplies the 24K gram price by (Karat ÷ 24), keeping every purity tier mathematically consistent.',
+  },
+] as const
+
+export default function PriceGuideMethodologySection() {
+  return (
+    <section
+      id="price-methodology"
+      aria-labelledby="pg-methodology-title"
+      className={`${containerClass} scroll-mt-24 py-14 sm:py-18`}
+    >
+      <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.15fr] lg:gap-12">
+        <div className="min-w-0">
+          <p className={kickerClass}>How prices are built</p>
+          <h2 id="pg-methodology-title" className={`mt-2 ${h2Class}`}>
+            Gold Price Calculation Methodology
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-muted">
+            Every rate displayed on GoldsCalculator.us.com follows a transparent,
+            repeatable formula starting from the global spot benchmark.
+          </p>
+
+          <figure className="mt-6 overflow-hidden rounded-2xl border border-gold-border bg-navy-deep shadow-[0_14px_34px_rgba(23,37,84,0.14)]">
+            <img
+              src="/gold-jewelry-scale.jpg"
+              width={1280}
+              height={720}
+              alt="Gold bullion bars and jewelry weighed on a precision digital scale"
+              className="aspect-video w-full object-cover object-center"
+            />
+          </figure>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {steps.map(({ num, icon, title, description }) => (
+            <article
+              key={num}
+              className="rounded-2xl border border-line bg-white p-5 shadow-[0_4px_14px_rgba(23,37,84,0.04)] transition-colors hover:border-gold"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="grid size-10 place-items-center rounded-xl bg-gold-soft text-gold-dark">
+                  <Icon name={icon} className="size-5" />
+                </span>
+                <span className="text-xl font-extrabold text-gold/75 tabular-nums">
+                  {num}
+                </span>
+              </div>
+              <h3 className="mt-4 text-base font-bold text-navy">{title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
