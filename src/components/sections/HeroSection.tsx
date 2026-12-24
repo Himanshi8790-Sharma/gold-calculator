@@ -27,6 +27,7 @@ export default function HeroSection() {
               height={800}
               alt="Stacked fine gold bullion bars on a dark navy surface"
               fetchPriority="high"
+              decoding="async"
               onError={() => setImageFailed(true)}
               className="absolute inset-0 size-full object-cover object-[center_48%] [mask-image:linear-gradient(to_right,transparent,black_29%,black_85%,transparent)]"
             />

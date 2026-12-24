@@ -184,7 +184,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
           {featuredPost && (
             <article className="group mb-8 grid overflow-hidden rounded-3xl border border-gold-border bg-cream/55 shadow-[0_10px_30px_rgba(23,37,84,0.06)] transition-all hover:border-gold md:grid-cols-[1.08fr_1fr]">
               <Link
-                href={`/blog/${featuredPost.slug}`}
+                href={`/blog/${featuredPost.slug}/`}
                 className="relative block overflow-hidden bg-navy-deep"
               >
                 <img
@@ -192,6 +192,8 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   width={1280}
                   height={720}
                   alt={featuredPost.imageAlt}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-video h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
                 />
                 <span className="absolute top-4 left-4 rounded-full bg-gold px-3 py-1 text-[11px] font-bold text-navy-deep">
@@ -211,7 +213,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
                 <h2 className="mt-3 text-2xl leading-snug font-extrabold tracking-tight text-navy sm:text-[28px]">
                   <Link
-                    href={`/blog/${featuredPost.slug}`}
+                    href={`/blog/${featuredPost.slug}/`}
                     className="hover:text-gold-dark"
                   >
                     {featuredPost.title}
@@ -223,7 +225,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 </p>
 
                 <Link
-                  href={`/blog/${featuredPost.slug}`}
+                  href={`/blog/${featuredPost.slug}/`}
                   className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-bold text-navy transition-colors hover:text-gold-dark"
                 >
                   Read Full Article <Icon name="arrow" className="size-4 text-gold-dark" />
@@ -258,7 +260,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_6px_18px_rgba(23,37,84,0.04)] transition-all hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_14px_30px_rgba(23,37,84,0.08)]"
                 >
                   <Link
-                    href={`/blog/${post.slug}`}
+                    href={`/blog/${post.slug}/`}
                     className="block overflow-hidden bg-navy-deep"
                   >
                     <img
@@ -266,6 +268,8 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                       width={1280}
                       height={720}
                       alt={post.imageAlt}
+                      loading="lazy"
+                      decoding="async"
                       className="aspect-video w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </Link>
@@ -280,7 +284,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
                     <h2 className="mt-3 text-lg leading-snug font-bold tracking-tight text-navy">
                       <Link
-                        href={`/blog/${post.slug}`}
+                        href={`/blog/${post.slug}/`}
                         className="hover:text-gold-dark"
                       >
                         {post.title}
@@ -296,7 +300,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                         {formatBlogDate(post.publishedAt)}
                       </time>
                       <Link
-                        href={`/blog/${post.slug}`}
+                        href={`/blog/${post.slug}/`}
                         className="inline-flex items-center gap-1 font-bold text-navy group-hover:text-gold-dark"
                       >
                         Read Article <Icon name="arrow" className="size-3.5" />

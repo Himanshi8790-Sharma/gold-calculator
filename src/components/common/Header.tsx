@@ -14,8 +14,10 @@ export default function Header() {
   const [activeHomeNav, setActiveHomeNav] = useState<'Home' | 'Calculator'>('Home')
 
   const isActive = (label: string, href: string) => {
-    if (href === '/') return pathname === '/' && label === activeHomeNav
-    return pathname === href || pathname.startsWith(`${href}/`)
+    const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
+    const cleanHref = href === '/' ? '/' : href.replace(/\/+$/, '')
+    if (cleanHref === '/') return cleanPath === '/' && label === activeHomeNav
+    return cleanPath === cleanHref || cleanPath.startsWith(`${cleanHref}/`)
   }
 
   const handleNavClick = (label: string) => {

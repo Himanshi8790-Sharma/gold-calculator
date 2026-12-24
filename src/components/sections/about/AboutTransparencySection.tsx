@@ -5,28 +5,28 @@ import Icon from '@/components/common/Icon'
 const transparencyItems = [
   {
     icon: 'trend',
-    title: 'Gold price data sources',
-    text: 'Benchmark 24K spot quotes (XAU/USD) come from Gold API and refresh every minute while the page is open.',
+    title: 'Where Gold Prices Come From',
+    text: 'Our 24K benchmark uses XAU/USD spot quotes from Gold API. While the page stays open, the gold calculator checks for a new quote every minute.',
   },
   {
     icon: 'coins',
-    title: 'Currency exchange rate sources',
-    text: 'Non-USD conversions use daily reference foreign exchange rates supplied by Frankfurter.',
+    title: 'How We Convert Currencies',
+    text: 'For estimates outside US dollars, we apply daily reference exchange rates from Frankfurter.',
   },
   {
     icon: 'clock',
-    title: 'Market quote update timestamp',
-    text: 'Every displayed rate includes a UTC timestamp and a clear Live, Updating, Stale, Reference, or Custom label.',
+    title: 'How Fresh Each Rate Is',
+    text: "Rates carry a UTC timestamp and a status label (Live, Updating, Stale, Reference or Custom), so you know what you're looking at.",
   },
   {
     icon: 'info',
-    title: 'Informational estimates only',
-    text: 'Calculated results are informational estimates — never financial advice, appraisals, or guaranteed dealer offers.',
+    title: 'What an Estimate Means',
+    text: "Results from our gold calculator online are for information only. They aren't financial advice, a professional appraisal or a promised offer.",
   },
   {
     icon: 'scale',
-    title: 'Real-world dealer pricing varies',
-    text: 'Actual buying and selling prices vary depending on dealer margins, fabrication fees, refining charges, taxes, and local market conditions.',
+    title: 'Why Dealer Quotes Differ',
+    text: "A dealer's price may reflect margins, fabrication fees, refining costs, taxes and local demand. Compare more than one quote before you buy or sell.",
   },
 ] as const
 
@@ -47,14 +47,15 @@ export default function AboutTransparencySection() {
           <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.15fr] lg:gap-12">
             <div>
               <p className={`${kickerClass} !text-gold-light`}>
-                Our commitment to transparency
+                HOW WE EARN YOUR TRUST
               </p>
               <h2 id="about-transparency-title" className={`mt-2 ${h2Class} !text-white`}>
-                Our Commitment to Accuracy and Transparency
+                Gold Calculator US: Clear Data, Honest Limits
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#d4deee]">
-                We believe trustworthy tools explain where every number comes from — and
-                make their limitations clear before you make a transaction.
+                A number is only useful if you know what's behind it. Our About Us promise
+                is simple: we show where our gold calculator gets its data and explain what
+                an estimate can't tell you.
               </p>
 
               <figure className="mt-6 overflow-hidden rounded-2xl border border-navy-border bg-navy-panel">
@@ -63,15 +64,17 @@ export default function AboutTransparencySection() {
                   width={1200}
                   height={800}
                   alt="Fine gold bullion bars"
+                  loading="lazy"
+                  decoding="async"
                   className="h-48 w-full object-cover object-center sm:h-56"
                 />
               </figure>
 
               <Link
-                href="/contact-us"
+                href="/contact-us/"
                 className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-sm font-bold text-navy-deep transition-colors hover:bg-gold-hover"
               >
-                Have Questions? Contact Us
+                Questions About Our Calculator? Contact Us
                 <Icon name="arrow" className="size-4" />
               </Link>
             </div>

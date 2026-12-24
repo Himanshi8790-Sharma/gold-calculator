@@ -2,10 +2,10 @@ import { containerClass, h2Class, kickerClass } from '@/lib/styles'
 import Icon from '@/components/common/Icon'
 
 const missionPoints = [
-  'Help users understand gold value before buying or selling',
-  'Make gold price estimation simple and accessible',
-  'Provide transparent pricing breakdowns',
-  'No account or registration required',
+  "Know your gold's metal value before you accept or pay a price",
+  'Use a gold calculator US visitors can understand without technical knowledge',
+  'See how each part of your estimate adds up',
+  'Start right away, with no account to create',
 ] as const
 
 export default function AboutMissionSection() {
@@ -19,23 +19,25 @@ export default function AboutMissionSection() {
         <figure className="overflow-hidden rounded-2xl border border-gold-border bg-navy-deep shadow-[0_14px_34px_rgba(23,37,84,0.14)]">
           <img
             src="/gold-jewelry-scale.jpg"
-            width={1280}
-            height={720}
+            width={1344}
+            height={756}
             alt="Gold jewelry and bullion coins weighed on a digital precision scale"
+            loading="lazy"
+            decoding="async"
             className="aspect-video w-full object-cover object-center"
           />
         </figure>
 
         <div className="min-w-0">
-          <p className={kickerClass}>Why we built this tool</p>
+          <p className={kickerClass}>OUR PURPOSE</p>
           <h2 id="about-mission-title" className={`mt-2 ${h2Class}`}>
-            Why We Created GoldsCalculator
+            Why We Built Our Gold Calculator Online
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted">
-            Checking what a gold item is worth should not require confusing unit math,
-            sign-up walls, or hidden formulas. GoldsCalculator.us.com gives buyers,
-            sellers, and collectors a straightforward starting point grounded in market
-            spot data.
+            Working out gold value by hand means juggling karats, weight units and changing
+            market prices. We created this gold calculator to do that math for you, giving
+            US buyers, sellers and collectors a clear estimate to use before they talk to a
+            jeweler or dealer.
           </p>
 
           <ul className="mt-6 grid gap-3">

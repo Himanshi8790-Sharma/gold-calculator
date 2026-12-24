@@ -41,7 +41,7 @@ export default function BlogDetailPageView({
               </li>
               <li aria-hidden="true">›</li>
               <li>
-                <Link href="/blog" className="hover:text-gold-dark hover:underline">
+                <Link href="/blog/" className="hover:text-gold-dark hover:underline">
                   Blog
                 </Link>
               </li>
@@ -124,6 +124,8 @@ export default function BlogDetailPageView({
                   width={1280}
                   height={720}
                   alt={post.imageAlt}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-video w-full object-cover object-center"
                 />
               </div>
@@ -336,7 +338,7 @@ export default function BlogDetailPageView({
               {/* Footer Action Row: Back to All Articles + Copy Article Link */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
                 <Link
-                  href="/blog"
+                  href="/blog/"
                   className="inline-flex min-h-10 items-center gap-1.5 text-sm font-bold text-navy transition-colors hover:text-gold-dark"
                 >
                   ← Back to All Articles
@@ -366,7 +368,7 @@ export default function BlogDetailPageView({
                 </h2>
               </div>
               <Link
-                href="/blog"
+                href="/blog/"
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-gold-dark hover:underline"
               >
                 View all posts <Icon name="arrow" className="size-4" />
@@ -380,7 +382,7 @@ export default function BlogDetailPageView({
                   className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_6px_18px_rgba(23,37,84,0.04)] transition-all hover:border-gold"
                 >
                   <Link
-                    href={`/blog/${related.slug}`}
+                    href={`/blog/${related.slug}/`}
                     className="block overflow-hidden bg-navy-deep"
                   >
                     <img
@@ -388,6 +390,8 @@ export default function BlogDetailPageView({
                       width={1280}
                       height={720}
                       alt={related.imageAlt}
+                      loading="lazy"
+                      decoding="async"
                       className="aspect-video w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </Link>
@@ -397,7 +401,7 @@ export default function BlogDetailPageView({
                     </span>
                     <h3 className="mt-2.5 text-base font-bold leading-snug text-navy">
                       <Link
-                        href={`/blog/${related.slug}`}
+                        href={`/blog/${related.slug}/`}
                         className="hover:text-gold-dark"
                       >
                         {related.title}
@@ -407,7 +411,7 @@ export default function BlogDetailPageView({
                       {related.excerpt}
                     </p>
                     <Link
-                      href={`/blog/${related.slug}`}
+                      href={`/blog/${related.slug}/`}
                       className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy group-hover:text-gold-dark"
                     >
                       Read Article <Icon name="arrow" className="size-3.5" />
@@ -428,7 +432,7 @@ export default function BlogDetailPageView({
         primaryLabel="Calculate Gold Value"
         primaryHref="/"
         secondaryLabel="Gold Price Guide"
-        secondaryHref="/gold-price-guide"
+        secondaryHref="/gold-price-guide/"
       />
     </>
   )

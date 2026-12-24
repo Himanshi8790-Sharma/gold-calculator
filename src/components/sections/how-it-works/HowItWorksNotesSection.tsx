@@ -95,7 +95,7 @@ export default function HowItWorksNotesSection() {
               </p>
             </div>
             <Link
-              href="/gold-calculator"
+              href="/gold-calculator/"
               className="mt-5 inline-flex min-h-10 w-fit items-center gap-2 rounded-xl bg-gold px-4 py-2 text-sm font-bold text-navy-deep transition-colors hover:bg-gold-hover"
             >
               Open Calculator <Icon name="arrow" className="size-4" />

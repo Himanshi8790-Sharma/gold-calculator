@@ -72,7 +72,7 @@ export default function HomeGuidesCarouselSection({
           </div>
 
           <Link
-            href="/blog"
+            href="/blog/"
             className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-gold-border bg-white px-4 py-2 text-xs font-bold text-navy shadow-xs transition-colors hover:border-gold hover:text-gold-dark sm:text-sm"
           >
             View all guides{" "}
@@ -106,7 +106,7 @@ export default function HomeGuidesCarouselSection({
                 }`}
               >
                 <Link
-                  href={`/blog/${post.slug}`}
+                  href={`/blog/${post.slug}/`}
                   className="relative block overflow-hidden bg-navy-deep"
                 >
                   <img
@@ -114,6 +114,8 @@ export default function HomeGuidesCarouselSection({
                     width={1280}
                     height={720}
                     alt={post.imageAlt}
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-video w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <span className="absolute top-3 left-3 rounded-full bg-navy/90 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
@@ -140,7 +142,7 @@ export default function HomeGuidesCarouselSection({
 
                   <h3 className="mt-2.5 line-clamp-2 text-[17px] leading-snug font-extrabold tracking-tight text-navy">
                     <Link
-                      href={`/blog/${post.slug}`}
+                      href={`/blog/${post.slug}/`}
                       className="hover:text-gold-dark"
                     >
                       {post.title}
@@ -156,7 +158,7 @@ export default function HomeGuidesCarouselSection({
                       By {post.author.replace(" Editorial", "")}
                     </span>
                     <Link
-                      href={`/blog/${post.slug}`}
+                      href={`/blog/${post.slug}/`}
                       className="inline-flex shrink-0 items-center gap-1 font-bold text-navy group-hover:text-gold-dark"
                     >
                       Read guide <Icon name="arrow" className="size-3.5" />

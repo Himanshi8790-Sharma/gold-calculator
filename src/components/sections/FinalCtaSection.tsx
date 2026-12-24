@@ -42,7 +42,7 @@ export default function FinalCtaSection() {
           </a>
 
           {/* <Link
-            href="/gold-price-guide"
+            href="/gold-price-guide/"
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-navy-border bg-navy-surface px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-gold/60 hover:text-gold-light"
           >
             View Gold Price Guide

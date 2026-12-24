@@ -36,24 +36,24 @@ export default function PriceGuideExampleSection() {
         <div>
           <p className={kickerClass}>Live worked example</p>
           <h2 id="pg-example-title" className={`mt-2 ${h2Class}`}>
-            Gold Price Example
+            Gold Price Guide: Worked Example
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted">
-            Using the current 24K rate of{' '}
+            Using the current 24K gold price per gram of{' '}
             <strong className="font-semibold text-navy tabular-nums">
               {formatMoney(perGram24K, currency)} / g
             </strong>
             , here is how a{' '}
             <strong className="font-semibold text-navy">10 g, 18K gold ring</strong>{' '}
-            breaks down from raw metal melt value to an illustrative retail purchase
-            estimate (assuming 10% making charges and 6% example sales tax).
+            goes from melt value to an illustrative retail price, assuming 10% making
+            charges and 6% sales tax.
           </p>
 
           <div className="mt-5 grid gap-2.5 text-sm">
             {[
               `Pure gold content = 10 g × (18 ÷ 24) = 7.5 g`,
               `Melt value = 7.5 g × ${formatMoney(perGram24K, currency)}/g = ${formatMoney(estimate.meltValue, currency)}`,
-              `Retail subtotal = Melt value + 10% making charges`,
+              `Retail subtotal = ${formatMoney(estimate.meltValue, currency)} + ${formatMoney(estimate.makingCharge, currency)} making charges = ${formatMoney(estimate.meltValue + estimate.makingCharge, currency)}`,
             ].map((line) => (
               <div
                 key={line}
@@ -66,10 +66,10 @@ export default function PriceGuideExampleSection() {
           </div>
 
           <Link
-            href="/gold-calculator"
+            href="/gold-calculator/"
             className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-navy-panel"
           >
-            Calculate your own item <Icon name="arrow" className="size-4 text-gold-light" />
+            Calculate Your Own Item <Icon name="arrow" className="size-4 text-gold-light" />
           </Link>
         </div>
 

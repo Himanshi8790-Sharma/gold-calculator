@@ -4,15 +4,15 @@ import SectionIntro from '@/components/common/SectionIntro'
 
 const spotPoints = [
   'Wholesale benchmark price for raw fine gold',
-  'Quoted globally per troy ounce (31.1035 g)',
-  'Excludes fabrication, design labor, and retail markups',
-  'Used as the starting baseline for dealer quotes',
+  'Quoted per troy ounce (31.1035 g), then converted to the gold price per gram',
+  'Excludes fabrication, design labor and retail markups',
+  'Used as the starting baseline for dealer quotes and gold value by purity',
 ] as const
 
 const retailPoints = [
   'Price paid at a jeweler or bullion dealer counter',
-  'Includes making/fabrication charges and store overhead',
-  'Often adds dealer premiums (higher on fractional coins)',
+  'Includes making or fabrication charges and store overhead',
+  'Often adds dealer premiums, usually higher per gram on fractional coins',
   'May include state and local sales tax where applicable',
 ] as const
 
@@ -27,10 +27,10 @@ export default function PriceGuideSpotVsRetailSection() {
         <SectionIntro
           id="spot-vs-retail-title"
           label="Pricing explained"
-          title="Understanding Gold Spot Price vs. Retail Price"
+          title="Gold Price Guide: Spot Price vs. Retail Price"
         >
-          Spot price measures raw gold metal value, while retail prices reflect the
-          finished item, craftsmanship, dealer margins, and applicable tax.
+          The spot price reflects the value of raw gold, while the retail price also
+          covers the finished item, craftsmanship, dealer margins and applicable tax.
         </SectionIntro>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -41,6 +41,8 @@ export default function PriceGuideSpotVsRetailSection() {
                 width={1200}
                 height={800}
                 alt="Investment gold bullion bars representing wholesale spot price"
+                loading="lazy"
+                decoding="async"
                 className="size-full object-cover object-center"
               />
               <span className="absolute top-4 left-4 rounded-full bg-navy/90 px-3 py-1 text-xs font-bold text-gold-light backdrop-blur-sm">
@@ -50,7 +52,8 @@ export default function PriceGuideSpotVsRetailSection() {
             <div className="p-6">
               <h3 className="text-xl font-bold text-navy">Gold Spot Price</h3>
               <p className="mt-1.5 text-sm text-muted">
-                The live global market value of pure unfabricated gold.
+                The live global market price of pure, unfabricated gold, and the starting
+                point for the gold price today per gram.
               </p>
               <ul className="mt-4 grid gap-2.5 text-sm text-navy">
                 {spotPoints.map((point) => (
@@ -69,9 +72,11 @@ export default function PriceGuideSpotVsRetailSection() {
             <div className="relative h-52 overflow-hidden bg-navy-deep sm:h-60">
               <img
                 src="/gold-jewelry-scale.jpg"
-                width={1280}
-                height={720}
+                width={1344}
+                height={756}
                 alt="Finished gold jewelry and bullion representing retail pricing"
+                loading="lazy"
+                decoding="async"
                 className="size-full object-cover object-center"
               />
               <span className="absolute top-4 left-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-navy-deep">
@@ -81,7 +86,8 @@ export default function PriceGuideSpotVsRetailSection() {
             <div className="p-6">
               <h3 className="text-xl font-bold text-navy">Retail &amp; Jewelry Price</h3>
               <p className="mt-1.5 text-sm text-muted">
-                What you actually pay when buying finished jewelry or coins.
+                What you actually pay for finished jewelry or coins, which is usually
+                more than the gold value by purity alone.
               </p>
               <ul className="mt-4 grid gap-2.5 text-sm text-navy">
                 {retailPoints.map((point) => (

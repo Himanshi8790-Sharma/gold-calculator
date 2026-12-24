@@ -21,7 +21,7 @@ export default function Brand({ dark = false }: BrandProps) {
         <Icon name="gold" className="size-6" />
       </span>
       <span>
-        GoldsCalculator
+        GoldCalculator
         {/* <span
           className={`text-[13px] tracking-[-.02em] ${
             dark ? 'text-gold' : 'text-[#805c17]'

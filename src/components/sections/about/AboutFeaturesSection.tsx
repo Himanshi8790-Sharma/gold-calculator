@@ -5,27 +5,27 @@ import SectionIntro from '@/components/common/SectionIntro'
 const offerCards = [
   {
     icon: 'scale',
-    title: 'Gold Weight & Purity',
+    title: 'Weight and Karat Options',
     description:
-      'Switch between grams, troy ounces, kilograms, and pennyweight (DWT) with clickable 12K, 14K, 16K, 18K, 22K, and 24K purity cards.',
+      "Enter your weight in grams, troy ounces, kilograms or pennyweight (DWT). Then tap 12K, 14K, 16K, 18K, 22K or 24K to match your item's purity.",
   },
   {
     icon: 'trend',
-    title: 'Live Gold Prices',
+    title: 'Current Spot Rates',
     description:
-      'Market reference spot rates in USD per troy ounce with visible update timestamps, freshness badges, and custom spot override.',
+      'See market reference prices in USD per troy ounce, with an update time and freshness badge. You can also enter your own spot price to test a different rate.',
   },
   {
     icon: 'coins',
-    title: 'Multiple Currencies',
+    title: 'Currency Choices',
     description:
-      'View estimates in USD (default) or convert instantly into EUR, GBP, CAD, AUD, and INR using daily reference FX rates.',
+      "Our gold calculator's US default is USD. Estimates can also be shown in EUR, GBP, CAD, AUD or INR using daily reference exchange rates.",
   },
   {
     icon: 'calculator',
-    title: 'Price Breakdown',
+    title: 'Itemized Estimate',
     description:
-      'Clearly separate raw gold melt value from making charges, dealer deductions, additional fees, and optional sales tax.',
+      'View melt value separately from making charges, dealer deductions, extra fees and optional sales tax, so you can see what changes the total.',
   },
 ] as const
 
@@ -39,11 +39,11 @@ export default function AboutFeaturesSection() {
       <div className={containerClass}>
         <SectionIntro
           id="about-offers-title"
-          label="What our calculator offers"
-          title="What You Can Do With Our Gold Calculator"
+          label="CALCULATOR FEATURES"
+          title="What Our Gold Calculator Online Can Do"
         >
-          Practical tools built to help you estimate and compare gold values clearly from
-          any desktop or mobile device.
+          Each feature is designed to help you estimate and compare gold values with less
+          guesswork, whether you're on a phone or a computer.
         </SectionIntro>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">

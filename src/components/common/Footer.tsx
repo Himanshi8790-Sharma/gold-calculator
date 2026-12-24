@@ -1,7 +1,7 @@
-import Link from 'next/link'
-import { footerLinks } from '@/lib/gold'
-import { containerClass } from '@/lib/styles'
-import Brand from './Brand'
+import Link from "next/link";
+import { footerLinks } from "@/lib/gold";
+import { containerClass } from "@/lib/styles";
+import Brand from "./Brand";
 
 export default function Footer() {
   return (
@@ -12,15 +12,10 @@ export default function Footer() {
         <div>
           <Brand dark />
           <p className="mt-4 max-w-[320px] text-sm leading-relaxed text-[#d4deee]">
-            A free, easy-to-use tool for estimating the value of gold jewelry, coins, and
-            bullion using live market rates.
+            A free, easy-to-use tool for estimating the value of gold jewelry,
+            coins, and bullion using live market rates.
           </p>
-          <a
-            className="mt-4 inline-flex min-h-10 max-w-full items-center break-all text-sm font-medium text-[#efca75] hover:underline"
-            href="mailto:contact@goldscalculator.us.com"
-          >
-            contact@goldscalculator.us.com
-          </a>
+          
         </div>
 
         <div>
@@ -82,9 +77,12 @@ export default function Footer() {
         <div
           className={`${containerClass} flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-[#b9c6df]`}
         >
-          <p>© {new Date().getFullYear()} GoldsCalculator.us.com. All rights reserved.</p>
           <p>
-            Market data from{' '}
+            © {new Date().getFullYear()} GoldsCalculator.us.com. All rights
+            reserved.
+          </p>
+          <p>
+            Market data from{" "}
             <a
               href="https://gold-api.com/"
               target="_blank"
@@ -92,8 +90,8 @@ export default function Footer() {
               className="text-[#efca75] underline underline-offset-2"
             >
               Gold API
-            </a>{' '}
-            &amp;{' '}
+            </a>{" "}
+            &amp;{" "}
             <a
               href="https://frankfurter.dev/"
               target="_blank"
@@ -107,5 +105,5 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

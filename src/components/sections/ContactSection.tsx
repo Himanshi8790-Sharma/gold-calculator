@@ -102,7 +102,7 @@ export default function ContactSection() {
           </div>
 
           <div className="mt-auto pt-8">
-            <div className="rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur-sm sm:p-5">
+            {/* <div className="rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur-sm sm:p-5">
               <p className="flex items-center gap-2 text-xs font-semibold text-[#ced8ec]">
                 <Icon name="send" className="size-3.5 text-gold-light" />
                 Email Us Directly
@@ -123,7 +123,7 @@ export default function ContactSection() {
                   {copied ? 'Copied' : 'Copy'}
                 </button>
               </div>
-            </div>
+            </div> */}
 
             <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#ced8ec]">
               <span className="size-2 rounded-full bg-gold-light" />

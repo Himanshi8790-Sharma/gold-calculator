@@ -28,7 +28,7 @@ export default function PolicyPageView({
 
       <section className={`${containerClass} py-12 sm:py-16`}>
         <div className="mx-auto max-w-3xl rounded-2xl border border-line bg-white p-6 shadow-[0_6px_24px_rgba(23,37,84,0.05)] sm:p-10">
-          <p className="mb-6 text-xs font-semibold text-muted">
+          <p className="mb-6 text-xs font-bold text-muted">
             Last updated: {lastUpdated}
           </p>
 
@@ -51,7 +51,7 @@ export default function PolicyPageView({
               Back to Gold Calculator <Icon name="arrow" className="size-4" />
             </Link>
             <Link
-              href="/contact-us"
+              href="/contact-us/"
               className="inline-flex min-h-10 items-center font-semibold text-navy hover:text-gold-dark hover:underline"
             >
               Contact Us

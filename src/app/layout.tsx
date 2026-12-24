@@ -3,8 +3,20 @@ import { Inter } from 'next/font/google'
 import type { ReactNode } from 'react'
 import Footer from '@/components/common/Footer'
 import Header from '@/components/common/Header'
+import JsonLd from '@/components/common/JsonLd'
 import { MarketProvider } from '@/components/common/MarketProvider'
 import SpotPriceTicker from '@/components/common/SpotPriceTicker'
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrlImage,
+  jsonLdGraph,
+  organizationSchema,
+  webApplicationSchema,
+  websiteSchema,
+} from '@/lib/seo'
 import './globals.css'
 
 const inter = Inter({
@@ -14,39 +26,64 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Gold Calculator – Estimate Your Gold Value | GoldsCalculator.us.com',
-    template: '%s | GoldsCalculator.us.com',
+    default: `Gold Calculator – Estimate Your Gold Value | ${SITE_NAME}`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
-    'Calculate the value of 12K, 14K, 16K, 18K, 22K, or 24K gold by weight and live US spot price. Estimate melt value, scrap payout, budgets, multi-item lots, and US Mint gold coins.',
-  alternates: {
-    canonical: 'https://goldscalculator.us.com/',
+    'Calculate the value of 12K, 14K, 16K, 18K, 22K, or 24K gold by weight and live US spot price. Estimate melt value, scrap payout, and retail buying costs.',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: 'en_US',
+    type: 'website',
+    images: [
+      {
+        url: absoluteUrlImage(DEFAULT_OG_IMAGE),
+        alt: DEFAULT_OG_IMAGE_ALT,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [absoluteUrlImage(DEFAULT_OG_IMAGE)],
   },
   icons: {
     icon: [
       { url: '/gold-mark.svg', type: 'image/svg+xml' },
       { url: '/favicon.png', type: 'image/png' },
     ],
+    apple: [{ url: '/favicon.png', type: 'image/png' }],
+  },
+  formatDetection: {
+    telephone: false,
+    address: false,
+    email: false,
   },
 }
 
 export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
   themeColor: '#172554',
 }
 
-const webAppJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'GoldsCalculator.us.com',
-  url: 'https://goldscalculator.us.com/',
-  applicationCategory: 'FinanceApplication',
-  operatingSystem: 'Any',
-  browserRequirements: 'Requires JavaScript',
-  description:
-    'Estimate gold value by weight, purity, and spot price, with optional making charges and tax.',
-  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
-}
+const siteGraph = jsonLdGraph([
+  organizationSchema(),
+  websiteSchema(),
+  webApplicationSchema(),
+])
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -66,10 +103,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <Footer />
         </MarketProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
-        />
+        <JsonLd data={siteGraph} />
       </body>
     </html>
   )

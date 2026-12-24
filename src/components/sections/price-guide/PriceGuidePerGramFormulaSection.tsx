@@ -34,8 +34,8 @@ export default function PriceGuidePerGramFormulaSection() {
           label="Conversion formula"
           title="How to Calculate Gold Price Per Gram"
         >
-          Convert the quoted gold spot price from troy ounces into grams, then adjust by
-          karat purity.
+          Convert the gold spot price from troy ounces into grams, then adjust it by
+          karat to find the gold value by purity.
         </SectionIntro>
 
         <div className="mx-auto max-w-4xl rounded-3xl border border-gold-border bg-cream/80 p-5 shadow-[0_10px_30px_rgba(23,37,84,0.06)] sm:p-8">
@@ -44,8 +44,8 @@ export default function PriceGuidePerGramFormulaSection() {
               24K Price / Gram = Spot Price / Troy Ounce ÷ 31.1034768
             </p>
             <p className="mt-2 text-xs text-muted sm:text-sm">
-              1 troy ounce = {GRAMS_PER_TROY_OUNCE} grams · Gives the pure 24K rate per
-              gram before karat, fees, or dealer adjustments.
+              1 troy ounce = {GRAMS_PER_TROY_OUNCE} grams. This gives the 24K gold price
+              per gram before karat adjustments, fees or dealer margins.
             </p>
           </div>
 

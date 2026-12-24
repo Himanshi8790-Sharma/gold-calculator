@@ -32,11 +32,12 @@ export default function PriceGuideHeroSection() {
           <div className="max-w-2xl">
             <p className={`${kickerClass} !text-gold-light`}>Market snapshot</p>
             <h1 className="mt-2 text-[clamp(2.1rem,4.2vw,3.35rem)] leading-[1.06] font-extrabold tracking-[-0.04em]">
-              Gold Price Guide
+              Gold Price Guide: Gold Price Per Gram by Karat
             </h1>
             <p className="mt-3 text-base leading-relaxed text-[#d4deee]">
-              Compare live gold spot prices across 12K, 14K, 16K, 18K, 22K, and 24K
-              purities and weight units in USD and major global currencies.
+              Check today&apos;s gold price per gram for 12K, 14K, 16K, 18K, 22K, and
+              24K gold. Compare gold value by purity and weight unit in USD and other
+              major currencies.
             </p>
           </div>
 

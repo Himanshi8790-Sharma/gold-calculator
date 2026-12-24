@@ -5,43 +5,47 @@ const usPurityCards = [
   {
     karat: '24K',
     purity: '100% theoretical',
-    stamp: '1000 / 999 / 999.9',
-    usUse: 'Bullion bars and investment coins such as the American Gold Buffalo.',
+    stamp: '999 / 999.9',
+    usUse:
+      'Bullion bars and investment coins such as the American Gold Buffalo. The 24K gold price per gram is the base for all other karats.',
     width: '100%',
   },
   {
     karat: '22K',
     purity: '91.67%',
-    stamp: '916.67',
-    usUse: 'Fine heritage jewelry and official US Mint American Gold Eagle coins.',
+    stamp: '22K / 916',
+    usUse:
+      'Fine heritage jewelry and US Mint American Gold Eagle coins. Check the 22K gold price per gram before comparing quotes.',
     width: '91.67%',
   },
   {
     karat: '18K',
     purity: '75%',
-    stamp: '750',
-    usUse: 'Luxury fine jewelry, designer rings, and high-end watches.',
+    stamp: '18K / 750',
+    usUse:
+      'Luxury jewelry, designer rings and high-end watches. The 18K gold price per gram reflects three-quarters pure gold.',
     width: '75%',
   },
   {
     karat: '16K',
     purity: '66.67%',
-    stamp: '667',
-    usUse: 'Mid-high karat specialty pieces balancing rich color and strength.',
+    stamp: '16K / 667',
+    usUse: 'Specialty pieces that balance rich color and strength.',
     width: '66.67%',
   },
   {
     karat: '14K',
     purity: '58.33%',
-    stamp: '583.33',
-    usUse: 'Most popular US everyday jewelry — durable rings, chains, and bracelets.',
+    stamp: '14K / 583.33',
+    usUse:
+      'Popular US everyday jewelry, including rings, chains and bracelets. Use the 14K gold price per gram to estimate metal value.',
     width: '58.33%',
   },
   {
     karat: '12K',
     purity: '50.00%',
-    stamp: '500',
-    usUse: 'Vintage and specialty durable gold alloy items.',
+    stamp: '12K / 500',
+    usUse: 'Vintage and specialty items made from durable gold alloy.',
     width: '50%',
   },
 ] as const
@@ -56,19 +60,22 @@ export default function PriceGuideUsPuritySection() {
       <SectionIntro
         id="us-purity-title"
         label="Gold purity guide for US buyers"
-        title="Understanding Gold Karats and Purity"
+        title="Understanding Gold Karats and Gold Value by Purity"
       >
-        Know which karat stamps are most common across US jewelry counters, bullion
-        dealers, and mint coins before you compare prices.
+        Know the karat stamps you&apos;re likely to see at US jewelry counters, bullion
+        dealers and on mint coins. Comparing the gold price by karat helps you judge
+        each item&apos;s metal value before you buy or sell.
       </SectionIntro>
 
       <div className="mb-8 overflow-hidden rounded-2xl border border-gold-border bg-navy-deep shadow-[0_14px_34px_rgba(23,37,84,0.12)]">
         <div className="relative">
           <img
             src="/gold-purity-rings.jpg"
-            width={1280}
-            height={720}
-            alt="Four yellow gold rings arranged from 14K to 24K showing progressively richer gold tones"
+            width={1344}
+            height={756}
+            alt="14K, 18K, 22K and 24K gold rings showing gold value by purity"
+            loading="lazy"
+            decoding="async"
             className="h-56 w-full object-cover object-center sm:h-72"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/40 to-transparent pt-10 pb-4">

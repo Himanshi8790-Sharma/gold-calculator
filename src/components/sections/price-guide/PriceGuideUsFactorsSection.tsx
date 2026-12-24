@@ -6,25 +6,25 @@ const usFactors = [
     icon: 'shield',
     title: 'Federal Reserve Policy',
     description:
-      'Interest-rate expectations and Treasury yields influence the opportunity cost of holding non-yielding gold.',
+      'Interest-rate expectations and Treasury yields affect the opportunity cost of holding gold, which pays no income. Higher real yields often put pressure on the gold price.',
   },
   {
     icon: 'coins',
     title: 'US Dollar Strength',
     description:
-      'Because global gold is priced in USD, shifts in the dollar index directly affect dollar-denominated gold prices.',
+      'Gold is priced globally in US dollars. A stronger dollar often weighs on the gold price per gram in USD, while a weaker dollar can support it.',
   },
   {
     icon: 'trend',
     title: 'Inflation and Economy',
     description:
-      'Economic uncertainty, inflation expectations, and recession concerns can increase demand for gold as a store of value.',
+      'Inflation expectations, economic uncertainty and recession concerns can raise demand for gold as a store of value.',
   },
   {
     icon: 'layers',
     title: 'Global Demand',
     description:
-      'Central bank reserves, ETF inflows, jewelry demand, and mining supply all shape global spot pricing.',
+      'Central bank buying, ETF flows, jewelry demand and mining supply all shape the spot price. That price then sets the gold price by karat, from 12K to 24K.',
   },
 ] as const
 
@@ -42,8 +42,9 @@ export default function PriceGuideUsFactorsSection() {
             What Factors Affect Gold Prices in the United States?
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#d4deee]">
-            Gold spot prices move continuously during global trading hours in response to
-            macroeconomic trends and physical demand.
+            Gold spot prices move continuously during global trading hours with economic
+            trends and physical demand, so the gold price today per gram can change
+            within a day.
           </p>
         </div>
 

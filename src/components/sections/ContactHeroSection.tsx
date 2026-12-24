@@ -98,7 +98,7 @@ export default function ContactHeroSection() {
               <Icon name="shield" className="size-5 shrink-0 text-gold" />
             </div>
 
-            <div className="mt-5 grid gap-3">
+            {/* <div className="mt-5 grid gap-3">
               <a
                 href="mailto:contact@goldscalculator.us.com"
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-[#fcfcfe] px-4 py-3.5 transition-all hover:border-gold hover:bg-gold-tint/50"
@@ -123,7 +123,7 @@ export default function ContactHeroSection() {
               </a>
 
               <Link
-                href="/faq"
+                href="/faq/"
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-[#fcfcfe] px-4 py-3.5 transition-all hover:border-gold hover:bg-gold-tint/50"
               >
                 <span className="flex items-center gap-3">
@@ -144,7 +144,7 @@ export default function ContactHeroSection() {
                   className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-gold-dark"
                 />
               </Link>
-            </div>
+            </div> */}
 
             <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-gold-border bg-gold-tint px-4 py-3 text-xs font-semibold text-navy">
               <Icon name="check" className="size-4 shrink-0 text-gold-dark" />

@@ -16,7 +16,7 @@ export default function CalculationGuideSection() {
             purchase price, not the amount of gold in the ring.
           </p>
           <Link
-            href="/gold-calculator"
+            href="/gold-calculator/"
             className="mt-4 inline-flex min-h-11 items-center gap-2 rounded text-sm font-bold text-[#efca75] hover:underline"
           >
             Try your own calculation <Icon name="arrow" className="size-4" />

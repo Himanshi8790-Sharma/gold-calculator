@@ -26,9 +26,9 @@ export default function FaqPageView() {
         highlight="Reach Out"
         description="Try our free gold calculator now or contact us directly if you need help with anything."
         primaryLabel="Calculate Gold Value"
-        primaryHref="/gold-calculator"
+        primaryHref="/gold-calculator/"
         secondaryLabel="Contact Us"
-        secondaryHref="/contact-us"
+        secondaryHref="/contact-us/"
       />
     </>
   )

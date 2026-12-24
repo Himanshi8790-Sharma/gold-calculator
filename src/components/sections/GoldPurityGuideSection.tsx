@@ -26,9 +26,11 @@ export default function GoldPurityGuideSection() {
           <figure className="relative overflow-hidden rounded-2xl border border-navy-border bg-navy-deep shadow-[0_14px_34px_rgba(23,37,84,0.14)]">
             <img
               src="/gold-purity-rings.jpg"
-              width={1280}
-              height={720}
+              width={1344}
+              height={756}
               alt="Four yellow gold rings arranged side by side showing progressive warmth from 14K to 24K gold"
+              loading="lazy"
+              decoding="async"
               className="aspect-video w-full object-cover object-center"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/45 to-transparent pt-10 pb-3.5">

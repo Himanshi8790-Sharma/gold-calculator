@@ -2,31 +2,31 @@ import { containerClass } from '@/lib/styles'
 import Icon from '@/components/common/Icon'
 import SectionIntro from '@/components/common/SectionIntro'
 
-const priceGuideFaqs = [
+export const priceGuideFaqs = [
   {
     question: 'Why are gold spot prices quoted per troy ounce instead of a regular ounce?',
     answer:
-      'Precious metals globally trade in troy ounces (31.1034768 grams), which are heavier than regular avoirdupois ounces (28.3495 grams). Always divide the spot price per troy ounce by 31.1034768 to calculate the 24K price per gram.',
+      'The troy ounce is the traditional standard for precious metals. It weighs about 31.10 grams, compared with 28.35 grams for a regular ounce. Divide the spot price by 31.1034768 to get the 24K gold price per gram.',
   },
   {
     question: 'How often does the Gold Price Guide update?',
     answer:
-      'The page checks Gold API for a fresh USD/oz t spot quote every 60 seconds and shows the provider timestamp. Currency conversions use Frankfurter daily reference FX rates. You can also click Refresh anytime.',
+      'Spot quotes from Gold API are checked every minute. Exchange rates from Frankfurter are daily reference rates, so the gold price today per gram in other currencies reflects both. Check the timestamp for the latest update.',
   },
   {
     question: 'Why is a jeweler’s price higher than the spot rates shown here?',
     answer:
-      'Spot rates represent wholesale unfabricated gold metal. Retail prices add labor/making charges, dealer premiums, store overhead, hallmarking, and any applicable state or local sales tax.',
+      'Spot rates cover only the metal. Jewelers also charge for craftsmanship, making charges, overhead and profit margin, and sales tax may apply.',
   },
   {
     question: 'Why is 22K priced lower per gram than 24K?',
     answer:
-      '22K gold contains 22 parts pure gold out of 24 (91.67%), with the remainder consisting of stronger alloy metals like silver and copper. The per-gram rate scales proportionally from the 24K spot rate.',
+      '22K is 91.67% gold, with other metals making up the rest. So the 22K gold price per gram is 22/24 of the 24K rate. The same gold-price-by-karat method applies to 18K, 16K, 14K, and 12K.',
   },
   {
     question: 'Does the guide show US sales tax?',
     answer:
-      'No universal US sales tax is added to spot rates because US tax rules vary by state, locality, and product type — bullion is exempt in many states while jewelry is commonly taxed. Use our calculator to enter a manual tax rate.',
+      'No. The listed rates exclude sales tax, which varies by state, locality and product type. Check with your seller for the rate that applies.',
   },
 ] as const
 

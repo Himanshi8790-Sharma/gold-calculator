@@ -106,7 +106,7 @@ export default function GoldRateTodaySection({
               </label>
 
               <Link
-                href="/gold-price-guide"
+                href="/gold-price-guide/"
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-gold/40 bg-gold/12 px-4 py-2 text-sm font-bold text-gold-light transition-colors hover:bg-gold hover:text-navy-deep"
               >
                 {homepageCopy ? 'Full Price Table' : 'Full price table'}{' '}
@@ -151,6 +151,8 @@ export default function GoldRateTodaySection({
                 width={1200}
                 height={800}
                 alt="Fine gold bullion bars"
+                loading="lazy"
+                decoding="async"
                 className="h-36 w-full object-cover object-center opacity-85 sm:h-44"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/25 to-transparent" />

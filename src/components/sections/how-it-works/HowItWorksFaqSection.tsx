@@ -2,7 +2,7 @@ import { containerClass } from '@/lib/styles'
 import Icon from '@/components/common/Icon'
 import SectionIntro from '@/components/common/SectionIntro'
 
-const howItWorksFaqs = [
+export const howItWorksFaqs = [
   {
     question: 'Does changing the weight unit automatically convert my entered weight?',
     answer:

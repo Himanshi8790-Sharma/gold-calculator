@@ -101,7 +101,7 @@ export default function FaqHeroSection() {
 
             <div className="mt-5 grid gap-3">
               <Link
-                href="/how-it-works"
+                href="/how-it-works/"
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-[#fcfcfe] px-4 py-3.5 transition-all hover:border-gold hover:bg-gold-tint/50"
               >
                 <span className="flex items-center gap-3">
@@ -124,7 +124,7 @@ export default function FaqHeroSection() {
               </Link>
 
               <Link
-                href="/gold-price-guide"
+                href="/gold-price-guide/"
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-[#fcfcfe] px-4 py-3.5 transition-all hover:border-gold hover:bg-gold-tint/50"
               >
                 <span className="flex items-center gap-3">

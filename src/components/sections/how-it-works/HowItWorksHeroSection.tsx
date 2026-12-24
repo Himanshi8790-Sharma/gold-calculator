@@ -36,7 +36,7 @@ export default function HowItWorksHeroSection() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
-              href="/gold-calculator"
+              href="/gold-calculator/"
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gold px-5 py-2.5 text-sm font-bold text-navy-deep transition-colors hover:bg-gold-hover"
             >
               <Icon name="calculator" className="size-4" />
@@ -44,7 +44,7 @@ export default function HowItWorksHeroSection() {
               <Icon name="arrow" className="size-4" />
             </Link>
             <Link
-              href="/gold-price-guide"
+              href="/gold-price-guide/"
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-navy-border bg-navy-surface px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-gold/60 hover:text-gold-light"
             >
               View Gold Price Guide
@@ -55,9 +55,11 @@ export default function HowItWorksHeroSection() {
         <figure className="overflow-hidden rounded-2xl border border-navy-border bg-navy-panel shadow-[0_18px_46px_rgba(0,0,0,0.28)]">
           <img
             src="/gold-jewelry-scale.jpg"
-            width={1280}
-            height={720}
+            width={1344}
+            height={756}
             alt="Gold jewelry, coins, and bullion bars resting next to a precision digital scale"
+            fetchPriority="high"
+            decoding="async"
             className="aspect-video w-full object-cover object-center"
           />
         </figure>

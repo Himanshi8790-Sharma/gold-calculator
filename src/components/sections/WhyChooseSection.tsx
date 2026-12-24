@@ -24,9 +24,11 @@ export default function WhyChooseSection() {
           <figure className="mt-6 overflow-hidden rounded-2xl border border-gold-border bg-navy-deep shadow-[0_14px_34px_rgba(23,37,84,0.14)]">
             <img
               src="/gold-jewelry-scale.jpg"
-              width={1280}
-              height={720}
+              width={1344}
+              height={756}
               alt="Gold necklace, earrings, bangles, rings, coins, and bullion bars next to a digital precision scale"
+              loading="lazy"
+              decoding="async"
               className="aspect-video w-full object-cover object-center"
             />
           </figure>

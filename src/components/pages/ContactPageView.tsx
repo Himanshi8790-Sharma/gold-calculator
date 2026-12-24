@@ -18,9 +18,9 @@ export default function ContactPageView() {
         highlight="in Seconds"
         description="Use live market spot rates with Buy Gold and Sell Gold modes to get a clear, itemized estimate."
         primaryLabel="Calculate Gold Value"
-        primaryHref="/gold-calculator"
+        primaryHref="/gold-calculator/"
         secondaryLabel="Read FAQs"
-        secondaryHref="/faq"
+        secondaryHref="/faq/"
       />
     </>
   )

@@ -30,7 +30,7 @@ export default function HowItWorksCtaSection() {
 
           <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Link
-              href="/gold-calculator"
+              href="/gold-calculator/"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-7 py-3 text-sm font-bold text-navy-deep transition-colors hover:bg-gold-hover"
             >
               Calculate Gold Value <Icon name="arrow" className="size-4" />

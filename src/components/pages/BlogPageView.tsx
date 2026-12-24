@@ -17,7 +17,7 @@ export default function BlogPageView() {
         primaryLabel="Calculate Gold Value"
         primaryHref="/"
         secondaryLabel="Gold Price Guide"
-        secondaryHref="/gold-price-guide"
+        secondaryHref="/gold-price-guide/"
       />
     </>
   )

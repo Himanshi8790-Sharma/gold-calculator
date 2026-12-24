@@ -43,7 +43,7 @@ export default function PriceGuideCtaSection() {
 
           <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Link
-              href="/gold-calculator"
+              href="/gold-calculator/"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-sm font-bold text-navy-deep transition-colors hover:bg-gold-hover"
             >
               <Icon name="calculator" className="size-4" />
@@ -52,7 +52,7 @@ export default function PriceGuideCtaSection() {
             </Link>
 
             <Link
-              href="/how-it-works"
+              href="/how-it-works/"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-navy-border bg-navy-surface px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-gold/60 hover:text-gold-light"
             >
               How It Works

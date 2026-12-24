@@ -34,10 +34,11 @@ export default function PriceGuidePurityComparisonSection() {
       <SectionIntro
         id="purity-comparison-title"
         label="Purity comparison"
-        title="Gold Price by Purity Comparison"
+        title="Gold Price by Karat: Purity Comparison"
       >
-        Compare live gold rates and approximate alloy color tones across 12K, 14K, 16K,
-        18K, 22K, and 24K gold in {currency}.
+        Compare gold value by purity with the gold price today per gram in {currency},
+        from 12K to 24K. Color tones are approximate and vary with the metals in the
+        alloy.
       </SectionIntro>
 
       {/* Visual Karat Cards */}
@@ -61,7 +62,11 @@ export default function PriceGuidePurityComparisonSection() {
               <p className="mt-2 text-lg font-extrabold text-gold-dark tabular-nums">
                 {formatMoney(perGram, currency)}
               </p>
-              <p className="text-[11px] text-muted">per gram · {meta.percentLabel}</p>
+              <p className="text-[11px] text-muted">
+                {karat === 24
+                  ? '24K gold price per gram · 100% basis'
+                  : `${meta.label} gold price per gram · ${meta.percentLabel}`}
+              </p>
             </article>
           )
         })}

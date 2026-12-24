@@ -7,28 +7,28 @@ const steps = [
     icon: 'trend',
     title: 'Global XAU/USD Spot Feed',
     description:
-      'Live gold spot quotes are requested in US dollars per troy ounce from Gold API and checked every minute.',
+      'Live gold spot quotes in US dollars per troy ounce are requested from Gold API and checked every minute, forming the base for the gold price today.',
   },
   {
     num: '02',
     icon: 'coins',
     title: 'Currency Conversion',
     description:
-      'For non-USD currencies, daily reference exchange rates from Frankfurter convert the USD spot quote.',
+      'For non-USD currencies, daily reference exchange rates from Frankfurter convert the USD spot quote into your selected currency.',
   },
   {
     num: '03',
     icon: 'scale',
     title: 'Weight Unit Normalization',
     description:
-      'The troy ounce quote is divided by 31.1034768 grams to establish the exact 24K benchmark per gram.',
+      'The troy ounce quote is divided by 31.1034768 to find the 24K gold price per gram.',
   },
   {
     num: '04',
     icon: 'diamond',
     title: 'Purity Scaling',
     description:
-      'Each karat rate multiplies the 24K gram price by (Karat ÷ 24), keeping every purity tier mathematically consistent.',
+      'Each rate multiplies the 24K gram price by (Karat ÷ 24). This gives the gold price by karat, including the 12K, 14K, 16K, 18K, and 22K gold price per gram.',
   },
 ] as const
 
@@ -43,19 +43,22 @@ export default function PriceGuideMethodologySection() {
         <div className="min-w-0">
           <p className={kickerClass}>How prices are built</p>
           <h2 id="pg-methodology-title" className={`mt-2 ${h2Class}`}>
-            Gold Price Calculation Methodology
+            Gold Price Guide: Calculation Method
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted">
-            Every rate displayed on GoldsCalculator.us.com follows a transparent,
-            repeatable formula starting from the global spot benchmark.
+            Every rate on GoldsCalculator.us.com starts from the global gold spot price
+            and follows a transparent, repeatable formula to show the gold price per
+            gram.
           </p>
 
           <figure className="mt-6 overflow-hidden rounded-2xl border border-gold-border bg-navy-deep shadow-[0_14px_34px_rgba(23,37,84,0.14)]">
             <img
               src="/gold-jewelry-scale.jpg"
-              width={1280}
-              height={720}
+              width={1344}
+              height={756}
               alt="Gold bullion bars and jewelry weighed on a precision digital scale"
+              loading="lazy"
+              decoding="async"
               className="aspect-video w-full object-cover object-center"
             />
           </figure>

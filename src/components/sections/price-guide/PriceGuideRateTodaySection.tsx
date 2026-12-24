@@ -46,19 +46,21 @@ export default function PriceGuideRateTodaySection() {
               id="pg-rate-today-title"
               className="mt-4 text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.06] font-extrabold tracking-[-0.04em]"
             >
-              Gold Rate
-              <span className="block text-gold-light">Today</span>
+              Gold Price Today
+              <span className="block text-gold-light">Per Gram</span>
             </h2>
 
             <p className="mt-3 max-w-md text-base leading-relaxed text-[#d4deee]">
-              Indicative 24K, 22K, and 18K gold price per gram in{' '}
-              <strong className="font-semibold text-white">{currency}</strong>, derived
-              directly from the global spot price feed.
+              Check the indicative 24K gold price per gram, 22K gold price per gram and
+              18K gold price per gram in{' '}
+              <strong className="font-semibold text-white">{currency}</strong>. These
+              rates come directly from the global spot price feed and exclude sales tax
+              and making charges.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
-                href="/gold-calculator"
+                href="/gold-calculator/"
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gold px-5 py-2.5 text-sm font-bold text-navy-deep transition-colors hover:bg-gold-hover"
               >
                 <Icon name="calculator" className="size-4" />
@@ -97,6 +99,8 @@ export default function PriceGuideRateTodaySection() {
                 width={1200}
                 height={800}
                 alt="Fine gold bullion bars"
+                loading="lazy"
+                decoding="async"
                 className="h-36 w-full object-cover object-center opacity-85 sm:h-40"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/20 to-transparent" />

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import JsonLd from '@/components/common/JsonLd'
 import BlogDetailPageView from '@/components/pages/BlogDetailPageView'
 import {
   getAdjacentBlogPosts,
@@ -7,6 +8,17 @@ import {
   getBlogPostBySlug,
   getRelatedBlogPosts,
 } from '@/lib/blog'
+import {
+  ORGANIZATION_ID,
+  SITE_NAME,
+  WEBSITE_ID,
+  absoluteUrl,
+  absoluteUrlImage,
+  breadcrumbSchema,
+  buildPageMetadata,
+  faqSchema,
+  jsonLdGraph,
+} from '@/lib/seo'
 
 interface BlogSlugPageProps {
   params: Promise<{ slug: string }>
@@ -22,21 +34,21 @@ export async function generateMetadata({
   const { slug } = await params
   const post = getBlogPostBySlug(slug)
   if (!post) {
-    return { title: 'Article Not Found' }
+    return {
+      title: 'Article Not Found',
+      robots: { index: false, follow: true },
+    }
   }
-  return {
+  return buildPageMetadata({
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `https://goldscalculator.us.com/blog/${post.slug}/` },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt,
-      images: [{ url: post.image, alt: post.imageAlt }],
-    },
-  }
+    path: `/blog/${post.slug}/`,
+    ogType: 'article',
+    image: post.image,
+    imageAlt: post.imageAlt,
+    publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt,
+  })
 }
 
 export default async function BlogDetailPage({ params }: BlogSlugPageProps) {
@@ -46,68 +58,58 @@ export default async function BlogDetailPage({ params }: BlogSlugPageProps) {
 
   const relatedPosts = getRelatedBlogPosts(post.slug, 3)
   const { prev, next } = getAdjacentBlogPosts(post.slug)
-  const canonicalUrl = `https://goldscalculator.us.com/blog/${post.slug}/`
+  const canonicalUrl = absoluteUrl(`/blog/${post.slug}/`)
 
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'BlogPosting',
-        headline: post.title,
-        description: post.excerpt,
-        image: `https://goldscalculator.us.com${post.image}`,
-        datePublished: post.publishedAt,
-        dateModified: post.updatedAt,
-        author: {
-          '@type': 'Organization',
-          name: post.author,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'GoldsCalculator.us.com',
-        },
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': canonicalUrl,
+  const structuredData = jsonLdGraph([
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: post.title,
+      description: post.excerpt,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': WEBSITE_ID },
+    },
+    {
+      '@type': 'BlogPosting',
+      '@id': `${canonicalUrl}#article`,
+      headline: post.title,
+      description: post.excerpt,
+      url: canonicalUrl,
+      inLanguage: 'en-US',
+      articleSection: post.category,
+      keywords: post.tags.join(', '),
+      image: [absoluteUrlImage(post.image)],
+      datePublished: post.publishedAt,
+      dateModified: post.updatedAt,
+      author: {
+        '@type': 'Organization',
+        name: post.author,
+        url: absoluteUrl('/about/'),
+      },
+      publisher: {
+        '@type': 'Organization',
+        '@id': ORGANIZATION_ID,
+        name: SITE_NAME,
+        logo: {
+          '@type': 'ImageObject',
+          url: absoluteUrlImage('/favicon.png'),
+          width: 96,
+          height: 96,
         },
       },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: 'https://goldscalculator.us.com/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Blog',
-            item: 'https://goldscalculator.us.com/blog/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: post.title,
-            item: canonicalUrl,
-          },
-        ],
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
       },
-      ...(post.faqs.length > 0
-        ? [
-            {
-              '@type': 'FAQPage',
-              mainEntity: post.faqs.map(({ question, answer }) => ({
-                '@type': 'Question',
-                name: question,
-                acceptedAnswer: { '@type': 'Answer', text: answer },
-              })),
-            },
-          ]
-        : []),
-    ],
-  }
+    },
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog/' },
+      { name: post.title, path: `/blog/${post.slug}/` },
+    ]),
+    ...(post.faqs.length > 0 ? [faqSchema(post.faqs)] : []),
+  ])
 
   return (
     <>
@@ -117,10 +119,7 @@ export default async function BlogDetailPage({ params }: BlogSlugPageProps) {
         prevPost={prev}
         nextPost={next}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
     </>
   )
 }

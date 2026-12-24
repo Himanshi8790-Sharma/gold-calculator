@@ -10,31 +10,31 @@ import {
 export const navItems = [
   { label: "Home", href: "/" },
   { label: "Calculator", href: "/" },
-  { label: "Gold Price Guide", href: "/gold-price-guide" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "About Us", href: "/about" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/contact-us" },
+  { label: "Gold Price Guide", href: "/gold-price-guide/" },
+  { label: "How It Works", href: "/how-it-works/" },
+  { label: "About Us", href: "/about/" },
+  { label: "FAQ", href: "/faq/" },
+  { label: "Blog", href: "/blog/" },
+  { label: "Contact Us", href: "/contact-us/" },
 ] as const;
 
 export const footerLinks = {
   tools: [
     { label: "Home", href: "/" },
-    { label: "Calculator", href: "/gold-calculator" },
-    { label: "Price Guide", href: "/gold-price-guide" },
-    { label: "Blog", href: "/blog" },
-    { label: "How It Works", href: "/how-it-works" },
+    { label: "Calculator", href: "/gold-calculator/" },
+    { label: "Price Guide", href: "/gold-price-guide/" },
+    { label: "Blog", href: "/blog/" },
+    { label: "How It Works", href: "/how-it-works/" },
   ],
   company: [
-    { label: "About Us", href: "/about" },
-    { label: "Contact", href: "/contact-us" },
-    { label: "FAQs", href: "/faq" },
+    { label: "About Us", href: "/about/" },
+    { label: "Contact", href: "/contact-us/" },
+    { label: "FAQs", href: "/faq/" },
   ],
   legal: [
-    { label: "Privacy Policy", href: "/privacy-policy" },
-    { label: "Terms & Condition", href: "/terms-conditions" },
-    { label: "Disclaimer", href: "/disclaimer" },
+    { label: "Privacy Policy", href: "/privacy-policy/" },
+    { label: "Terms & Condition", href: "/terms-conditions/" },
+    { label: "Disclaimer", href: "/disclaimer/" },
   ],
 } as const;
 
