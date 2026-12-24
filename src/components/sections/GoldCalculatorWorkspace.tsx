@@ -43,11 +43,13 @@ function formatConvertedWeight(value: number): string {
 interface GoldCalculatorWorkspaceProps {
   overlapHero?: boolean
   showPriceGuide?: boolean
+  homepageCopy?: boolean
 }
 
 export default function GoldCalculatorWorkspace({
   overlapHero = false,
   showPriceGuide = true,
+  homepageCopy = false,
 }: GoldCalculatorWorkspaceProps) {
   const [mode, setMode] = useState<TradeMode>('buy')
   const [inputs, setInputs] = useState<BuySellFormState>(defaultBuySellState)
@@ -254,6 +256,7 @@ export default function GoldCalculatorWorkspace({
           />
           <BuySellEstimateCard
             mode={mode}
+            homepageCopy={homepageCopy}
             onModeChange={handleModeChange}
             currency={currency}
             grossWeight={submitted.weight}

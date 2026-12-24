@@ -289,6 +289,34 @@ export const faqs = [
   },
 ] as const;
 
+export const homeFaqs = [
+  {
+    question: "What is gold purity and how is it measured?",
+    answer:
+      "Gold purity is the share of pure gold in an item, measured in karats out of 24. For example, 18K is 75% gold and 14K is 58.33%. It can also be shown as fineness, such as 750 or 585.",
+  },
+  {
+    question: "How do I weigh gold for an accurate estimate?",
+    answer:
+      "Use a digital scale that reads to at least 0.01 g. Weigh only the gold, leaving out stones and non-gold parts, and weigh items of different karats separately. If stones can't be removed, ask a jeweler for the net gold weight.",
+  },
+  {
+    question: "What is the difference between a troy ounce and a regular ounce?",
+    answer:
+      "A troy ounce is about 31.10 grams, while a regular (avoirdupois) ounce is about 28.35 grams. Gold is priced in troy ounces, so select the correct unit in the gold calculator.",
+  },
+  {
+    question: "Where does the gold price come from?",
+    answer:
+      "Spot quotes come from Gold API, and currency exchange rates come from Frankfurter. The gold price today is an indicative market rate, so local retail prices may differ.",
+  },
+  {
+    question: "Is the estimate what a jeweler or dealer will pay me?",
+    answer:
+      "Not usually. The estimate reflects the value of the gold content. Buyers typically offer less to cover testing, refining and their margin, so compare a few quotes before selling.",
+  },
+] as const;
+
 export const faqPageItems = [
   ...faqs,
   {
@@ -461,85 +489,71 @@ export const howItWorksStepsHome = [
     icon: "scale",
     title: "Weight Input",
     description:
-      "Enter how much your gold weighs in grams, troy ounces, pennyweight, or kilograms.",
+      "Enter your gold's weight in grams, troy ounces, pennyweight or kilograms.",
   },
   {
     step: "02",
     icon: "diamond",
     title: "Karat Selection",
     description:
-      "Select the purity stamped on your item — choose 12K, 14K, 16K, 18K, 22K, 24K, or enter a custom purity/fineness.",
+      "Choose the purity stamped on your item. The tool works as a 10K, 14K, 18K or 24K gold calculator, with a 22K option too.",
   },
   {
     step: "03",
     icon: "trend",
     title: "Live Gold Price Feed",
     description:
-      "The calculator applies the current 24K spot price per gram from a live market feed.",
+      "The calculator applies the current 24K spot price per gram, so your estimate reflects the gold rate today.",
   },
   {
     step: "04",
     icon: "calculator",
     title: "Calculation",
     description:
-      "Multiplies weight × purity fraction × spot rate, then adds optional making charges and tax.",
+      "It multiplies weight by purity and spot price, then adds any making charges and tax you enter.",
   },
 ] as const;
 
 export const goldPurityGuideRows = [
   {
     karat: "24K",
-    purity: "100% theoretical",
-    fineness: "1000",
-    ratio: "24 / 24 parts",
+    purity: "99.9%",
+    ratio: "24/24",
     type: "Pure gold",
-    bestFor: "Investment bars, bullion & 24K coins",
+    bestFor: "Investment bars, coins and bullion",
     barWidth: "100%",
   },
   {
     karat: "22K",
     purity: "91.67%",
-    fineness: "916.67",
-    ratio: "22 / 24 parts",
+    ratio: "22/24",
     type: "Gold alloy",
-    bestFor: "Traditional fine jewelry & 22K coins",
+    bestFor: "Traditional fine jewelry and bridal pieces",
     barWidth: "91.67%",
   },
   {
     karat: "18K",
     purity: "75%",
-    fineness: "750",
-    ratio: "18 / 24 parts",
+    ratio: "18/24",
     type: "Gold alloy",
-    bestFor: "Fine everyday jewelry & designer rings",
+    bestFor: "Fine everyday jewelry and designer rings",
     barWidth: "75%",
-  },
-  {
-    karat: "16K",
-    purity: "66.67%",
-    fineness: "667",
-    ratio: "16 / 24 parts",
-    type: "Gold alloy",
-    bestFor: "Mid-high karat jewelry & custom pieces",
-    barWidth: "66.67%",
   },
   {
     karat: "14K",
     purity: "58.33%",
-    fineness: "583.33",
-    ratio: "14 / 24 parts",
+    ratio: "14/24",
     type: "Gold alloy",
-    bestFor: "Durable daily-wear rings & chains",
+    bestFor: "Durable daily-wear rings and chains",
     barWidth: "58.33%",
   },
   {
-    karat: "12K",
-    purity: "50.00%",
-    fineness: "500",
-    ratio: "12 / 24 parts",
+    karat: "10K",
+    purity: "41.67%",
+    ratio: "10/24",
     type: "Gold alloy",
-    bestFor: "Specialty & vintage gold alloys",
-    barWidth: "50%",
+    bestFor: "Budget-friendly, more scratch-resistant jewelry",
+    barWidth: "41.67%",
   },
 ] as const;
 
@@ -556,19 +570,19 @@ export const whyChooseFeatures = [
     icon: "shield",
     title: "Free Gold Value Calculation",
     description:
-      "Estimate the metal value of jewelry, coins, and bars at no cost with unlimited calculations.",
+      "Estimate the metal value of jewelry, coins and bars for free, with unlimited calculations.",
   },
   {
     icon: "bolt",
     title: "Simple and User-Friendly Interface",
     description:
-      "Clean inputs and clear labels make it easy to check an estimate on desktop or mobile.",
+      "Clean inputs and clear labels make our gold calculator easy to use on desktop or mobile.",
   },
   {
     icon: "layers",
     title: "Multiple Gold Purity Options",
     description:
-      "Switch effortlessly between 12K, 14K, 16K, 18K, 22K, 24K, or custom fineness across g, oz t, dwt, gr, and kg.",
+      "Switch between 10K, 14K, 18K, 22K and 24K, and enter weight in grams, troy ounces, pennyweight or kilograms.",
   },
   {
     icon: "calculator",
@@ -580,13 +594,13 @@ export const whyChooseFeatures = [
     icon: "clock",
     title: "Updated Gold Market Reference",
     description:
-      "Uses market spot quotes with a visible timestamp and clearly labels reference data when a feed is unavailable.",
+      "Check the gold price today using market spot quotes with a visible timestamp. Reference data is clearly labeled when the live feed is unavailable.",
   },
   {
     icon: "userCheck",
     title: "No Registration Required",
     description:
-      "Start calculating right away — no sign-up forms, passwords, or personal accounts needed.",
+      "Start calculating right away, with no sign-up forms, passwords or personal accounts.",
   },
 ] as const;
 
@@ -596,28 +610,28 @@ export const goldValueFactors = [
     icon: "scale",
     title: "Gold Weight",
     description:
-      "Heavier items contain more metal and carry a higher base value. Always weigh only the gold alloy without stones, clasps, or non-gold parts.",
+      "Heavier items contain more metal and have a higher base value. Weigh only the gold alloy, leaving out stones and non-gold parts.",
   },
   {
     number: "02",
     icon: "diamond",
     title: "Gold Purity",
     description:
-      "Purity is measured in karats out of 24. Higher-karat gold holds a larger share of pure gold per gram, directly increasing the calculated melt value.",
+      "Purity is measured in karats out of 24. At the same weight, 18K holds more pure gold than 14K or 10K, so its melt value is higher.",
   },
   {
     number: "03",
     icon: "trend",
     title: "Current Gold Market Price",
     description:
-      "Gold spot rates move throughout the trading day based on global demand and currency shifts. The calculator uses the latest available 24K spot rate.",
+      "Gold spot rates move throughout the trading day with global demand and currency shifts. Our gold price calculator uses the latest available 24K spot rate to reflect the gold price today.",
   },
   {
     number: "04",
     icon: "percent",
     title: "Making Charges and Taxes",
     description:
-      "When buying jewelry, making charges and applicable tax raise the final total above the metal value, though they do not increase the weight of pure gold inside.",
+      "When buying jewelry, making charges and applicable taxes raise the final total above the metal value. They don't increase the amount of pure gold inside.",
   },
 ] as const;
 
@@ -626,21 +640,21 @@ export const goldUseCases = [
     icon: "sparkles",
     title: "Gold Jewelry",
     description:
-      "Estimate the gold content value of rings, necklaces, bangles, and bracelets before buying, insuring, or comparing quotes.",
+      "Estimate the gold value of rings, necklaces, bangles and bracelets before buying, insuring or comparing quotes. Use the 14K or 18K option to match your item's stamp.",
     tag: "Rings · Necklaces · Bracelets",
   },
   {
     icon: "coins",
     title: "Gold Coins",
     description:
-      "Calculate the approximate melt value of gold coins based on their exact weight and karat purity.",
+      "Calculate the approximate melt value of gold coins from their weight and karat purity. Collector coins may sell for more than their metal value.",
     tag: "Bullion & Collector Coins",
   },
   {
     icon: "gold",
     title: "Gold Bars",
     description:
-      "Estimate the metal value of investment gold bars using their stamped weight, unit, and fineness.",
+      "Estimate the metal value of investment bars from their stamped weight and fineness. For 999 or 999.9 bars, select 24K to check their value at the gold price today.",
     tag: "Bullion Bars & Ingots",
   },
 ] as const;

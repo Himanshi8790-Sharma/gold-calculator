@@ -16,8 +16,9 @@ export default function WhyChooseSection() {
             Why Choose Our Gold Calculator?
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted">
-            Built for quick, transparent estimates before you buy, sell, compare jeweler
-            quotes, or review insurance values.
+            Get quick, transparent estimates before you buy, sell or compare jeweler quotes.
+            Our gold price calculator shows what your gold&apos;s metal content is worth, so
+            you can review insurance values with more confidence.
           </p>
 
           <figure className="mt-6 overflow-hidden rounded-2xl border border-gold-border bg-navy-deep shadow-[0_14px_34px_rgba(23,37,84,0.14)]">

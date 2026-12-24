@@ -15,8 +15,8 @@ export default function GoldUseCasesSection() {
         label="Gold calculator use cases"
         title="What You Can Calculate"
       >
-        Use one simple calculator to check the approximate gold content value across
-        everyday jewelry and bullion.
+        Use one simple gold calculator to check the approximate gold content value of
+        everyday jewelry, coins and bullion.
       </SectionIntro>
 
       <div className="grid gap-5 md:grid-cols-3">

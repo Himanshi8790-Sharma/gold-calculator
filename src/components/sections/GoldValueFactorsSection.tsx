@@ -16,8 +16,8 @@ export default function GoldValueFactorsSection() {
           label="Factors that affect gold value"
           title="What Determines the Value of Gold?"
         >
-          Every gold estimate depends on four key variables. Understanding each helps you
-          compare quotes with confidence.
+          Four key factors shape every gold estimate. Understanding them helps you use a
+          gold calculator correctly and compare quotes with confidence.
         </SectionIntro>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">

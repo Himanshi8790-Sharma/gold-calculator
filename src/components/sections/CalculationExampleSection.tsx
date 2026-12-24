@@ -4,9 +4,9 @@ import { containerClass, h2Class, kickerClass } from '@/lib/styles'
 import Icon from '@/components/common/Icon'
 
 const mathSteps = [
-  { label: 'Step 1', text: 'Find purity fraction: 18K ÷ 24 = 0.75 (75% pure gold)' },
-  { label: 'Step 2', text: 'Find pure gold weight: 10 g × 0.75 = 7.5 g' },
-  { label: 'Step 3', text: 'Multiply by 24K rate: 7.5 g × $100/g = $750 base gold value' },
+  { label: 'Step 1', text: 'Find the purity fraction: 18K ÷ 24 = 0.75 (75% pure gold)' },
+  { label: 'Step 2', text: 'Find the pure gold weight: 10 g × 0.75 = 7.5 g' },
+  { label: 'Step 3', text: 'Multiply by the 24K rate: 7.5 g × $100/g = $750 base gold value' },
 ] as const
 
 export default function CalculationExampleSection() {
@@ -23,9 +23,8 @@ export default function CalculationExampleSection() {
             Gold Value Calculation Example
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#d4deee]">
-            Example: <strong className="font-semibold text-white">10 grams of 18K gold</strong>{' '}
-            at an illustrative rate of{' '}
-            <strong className="font-semibold text-white">$100 per gram</strong> for 24K gold.
+            See how an 18K gold calculator values 10 grams of 18K gold at an illustrative 24K
+            rate of $100 per gram.
           </p>
 
           <ol className="mt-6 grid gap-3">
@@ -43,15 +42,16 @@ export default function CalculationExampleSection() {
           </ol>
 
           <p className="mt-4 text-sm leading-relaxed text-[#b9c6df]">
-            Optional making charges and tax are added after calculating the base gold
-            value to estimate a final purchase total.
+            Making charges and tax, if any, are added to the base value to estimate a final
+            purchase total. For a current estimate, enter the gold rate today in our gold
+            calculator.
           </p>
 
           <Link
             href="#calculator"
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-gold px-5 py-2.5 text-sm font-bold text-navy-deep transition-colors hover:bg-gold-hover"
           >
-            Try your own calculation <Icon name="arrow" className="size-4" />
+            Try Your Own Calculation <Icon name="arrow" className="size-4" />
           </Link>
         </div>
 

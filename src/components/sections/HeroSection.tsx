@@ -41,14 +41,16 @@ export default function HeroSection() {
 
         <div className="max-w-[610px] md:max-w-[57%]">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#786745] bg-[#d4a843]/10 px-3.5 py-1.5 text-xs font-bold tracking-[.12em] text-[#f2d589] uppercase">
-            <Icon name="diamond" className="size-4" /> Free online gold calculator
+            <Icon name="diamond" className="size-4" /> FREE ONLINE TOOL · GOLD CALCULATOR
           </span>
           <h1 className="mt-5 text-[clamp(2.45rem,5.1vw,4.5rem)] leading-[1.04] font-bold tracking-[-.061em]">
-            Calculate Your Gold <span className="block text-[#ebc56c]">Value Instantly</span>
+            Gold Calculator: Find Your Gold&apos;s{' '}
+            <span className="block text-[#ebc56c]">Value Instantly</span>
           </h1>
           <p className="mt-5 max-w-[505px] text-base leading-relaxed text-[#d4deee] sm:text-[17px]">
-            Find out what your gold is worth. Get an instant estimate based on weight, purity,
-            and the current gold spot price.
+            Use our free gold price calculator to estimate what your gold is worth. Enter the
+            weight, choose 10K, 14K, 18K or 24K purity, and get an instant value based on the
+            current gold spot price.
           </p>
           <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-[#e2e8f4]">
             {highlights.map(({ icon, label }) => (

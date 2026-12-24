@@ -14,10 +14,10 @@ export default function HowCalculatorWorksSection() {
         <SectionIntro
           id="how-works-title"
           label="Step-by-step process"
-          title="How Gold Calculator Works"
+          title="How the Gold Calculator Works"
         >
-          Four simple steps turn your item&apos;s weight and purity into a transparent,
-          market-based gold value estimate.
+          Our gold price calculator turns your item&apos;s weight and karat into a clear,
+          market-based estimate in four simple steps.
         </SectionIntro>
 
         <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
@@ -49,7 +49,8 @@ export default function HowCalculatorWorksSection() {
         <div className="mt-7 rounded-2xl border border-gold-border bg-gold-tint px-5 py-4 text-center text-sm leading-relaxed text-navy sm:px-6 sm:text-base">
           <span className="font-bold text-gold-dark">Formula:</span>{' '}
           <strong className="font-bold">Base Gold Value</strong> = Weight (g) × (Karat ÷
-          24) × 24K Spot Price per Gram
+          24) × 24K Spot Price per Gram. Example: 10 g of 22K gold at $115.58 per gram = 10
+          × (22 ÷ 24) × 115.58 = $1,059.48
         </div>
       </div>
     </section>

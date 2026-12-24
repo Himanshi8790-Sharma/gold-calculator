@@ -19,7 +19,11 @@ const featuredPurities = [
   { karat: 18 as const, label: '18 KARAT', purity: '75% pure' },
 ] as const
 
-export default function GoldRateTodaySection() {
+export default function GoldRateTodaySection({
+  homepageCopy = false,
+}: {
+  homepageCopy?: boolean
+}) {
   const { quote, fx, feed, fxLive, statusLabel, currency, setCurrency } = useMarket()
 
   const badgeLabel =
@@ -53,7 +57,7 @@ export default function GoldRateTodaySection() {
                   feed === 'live' ? 'bg-success' : 'bg-gold-light'
                 }`}
               />
-              {statusLabel}
+              {homepageCopy ? 'LIVE MARKET RATE' : statusLabel}
             </span>
 
             <h2
@@ -65,9 +69,20 @@ export default function GoldRateTodaySection() {
             </h2>
 
             <p className="mt-4 max-w-lg text-base leading-relaxed text-[#d4deee]">
-              Indicative 24K, 22K, and 18K gold price per gram in{' '}
-              <strong className="font-semibold text-white">{currency}</strong>, derived
-              from global market spot pricing.
+              {homepageCopy ? (
+                <>
+                  Check the gold price today for 24K, 22K and 18K gold per gram in{' '}
+                  <strong className="font-semibold text-white">{currency}</strong>. These
+                  indicative rates are based on global market spot pricing and exclude tax
+                  and making charges.
+                </>
+              ) : (
+                <>
+                  Indicative 24K, 22K, and 18K gold price per gram in{' '}
+                  <strong className="font-semibold text-white">{currency}</strong>, derived
+                  from global market spot pricing.
+                </>
+              )}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -94,7 +109,8 @@ export default function GoldRateTodaySection() {
                 href="/gold-price-guide"
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-gold/40 bg-gold/12 px-4 py-2 text-sm font-bold text-gold-light transition-colors hover:bg-gold hover:text-navy-deep"
               >
-                Full price table <Icon name="arrow" className="size-4" />
+                {homepageCopy ? 'Full Price Table' : 'Full price table'}{' '}
+                <Icon name="arrow" className="size-4" />
               </Link>
             </div>
 
@@ -118,7 +134,9 @@ export default function GoldRateTodaySection() {
                   <Icon name="sparkles" className="size-4" />
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-white">Live gold price</p>
+                  <p className="text-sm font-bold text-white">
+                    {homepageCopy ? 'Live Gold Price' : 'Live gold price'}
+                  </p>
                   <p className="text-xs text-[#b9c6df]">Excl. tax and making charges</p>
                 </div>
               </div>
@@ -162,7 +180,12 @@ export default function GoldRateTodaySection() {
                       {formatMoney(perGram, currency)}
                     </p>
                     <p className="mt-0.5 text-xs text-[#b9c6df]">
-                      per gram · {purity}
+                      per gram ·{' '}
+                      {homepageCopy && karat === 24
+                        ? '99.9% pure'
+                        : homepageCopy && karat === 22
+                          ? '91.67% pure'
+                          : purity}
                     </p>
                   </article>
                 )

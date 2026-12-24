@@ -11,6 +11,7 @@ import type { UnifiedUnit } from './CalculatorForm'
 
 interface BuySellEstimateCardProps {
   mode: TradeMode
+  homepageCopy: boolean
   onModeChange: (mode: TradeMode) => void
   currency: Currency
   grossWeight: string
@@ -26,6 +27,7 @@ interface BuySellEstimateCardProps {
 
 export default function BuySellEstimateCard({
   mode,
+  homepageCopy,
   onModeChange,
   currency,
   grossWeight,
@@ -52,18 +54,24 @@ export default function BuySellEstimateCard({
         `Dealer Deduction${sellResult.deductionMode === 'percent' ? ` (${sellResult.deductionValue}%)` : ''}: -${formatMoney(sellResult.dealerDeduction, currency)}`,
         `Additional Fees: -${formatMoney(sellResult.additionalFees, currency)}`,
         `Estimated Payout: ${formatMoney(sellResult.estimatedPayout, currency)} ${currency}`,
+        ...(homepageCopy
+          ? ['Estimates are for guidance only. Actual dealer prices may vary.']
+          : []),
       ].join('\n')
     : [
-        'Estimated Gold Value (Buy)',
+        homepageCopy ? 'Your Gold Price Estimate' : 'Estimated Gold Value (Buy)',
         `Item: ${grossWeight} ${unit} of ${purityLabel} (${formatPurityPercent(buyResult.purityPercent)} pure)`,
         `Price source: ${priceSourceLabel}`,
         `Pure gold content: ${formatWeight(buyResult.fineGoldGrams, 4)} g (${formatWeight(buyResult.fineGoldOzt, 4)} oz t)`,
         `24K spot rate: ${formatMoney(buyResult.spotPerOzt, currency)} / oz t`,
-        `Gold Value: ${formatMoney(buyResult.meltValue, currency)} ${currency}`,
+        `${homepageCopy ? 'Base Gold Value' : 'Gold Value'}: ${formatMoney(buyResult.meltValue, currency)} ${currency}`,
         `Making Charges: ${formatMoney(buyResult.makingCharge, currency)}`,
         `Additional Fees: ${formatMoney(buyResult.additionalFees, currency)}`,
-        `Sales Tax (${buyResult.taxPercent}%): ${formatMoney(buyResult.taxAmount, currency)}`,
-        `Final Estimate (Purchase): ${formatMoney(buyResult.finalTotal, currency)} ${currency}`,
+        `${homepageCopy ? 'Tax' : 'Sales Tax'} (${buyResult.taxPercent}%): ${formatMoney(buyResult.taxAmount, currency)}`,
+        `${homepageCopy ? 'Final Total' : 'Final Estimate (Purchase)'}: ${formatMoney(buyResult.finalTotal, currency)} ${currency}`,
+        ...(homepageCopy
+          ? ['Estimates are for guidance only. Actual dealer prices may vary.']
+          : []),
       ].join('\n')
 
   return (
@@ -90,7 +98,9 @@ export default function BuySellEstimateCard({
                 id="buysell-estimate-title"
                 className="text-xs font-semibold text-[#e0e7f5]"
               >
-                Estimated Gold Value
+                {homepageCopy && !isSell
+                  ? 'Your Gold Price Estimate'
+                  : 'Estimated Gold Value'}
               </h2>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold ${
@@ -115,6 +125,7 @@ export default function BuySellEstimateCard({
               </span>
             </p>
             <p className="mt-1 text-xs text-[#ced8ec] tabular-nums">
+              {homepageCopy && !isSell ? 'Estimated Gold Value · ' : ''}
               {grossWeight} {unit} of {purityLabel} gold ·{' '}
               {formatPurityPercent(activeResult.purityPercent)} pure
             </p>
@@ -147,7 +158,9 @@ export default function BuySellEstimateCard({
           {!isSell ? (
             <dl className="mt-4 grid gap-0 text-sm tabular-nums">
               <div className="flex justify-between gap-3 py-1.5">
-                <dt className="text-[#d4ddf0]">Gold Value</dt>
+                <dt className="text-[#d4ddf0]">
+                  {homepageCopy ? 'Base Gold Value' : 'Gold Value'}
+                </dt>
                 <dd className="text-right font-semibold text-white">
                   {formatMoney(buyResult.meltValue, currency)}
                 </dd>
@@ -167,13 +180,15 @@ export default function BuySellEstimateCard({
                 </dd>
               </div>
               <div className="flex justify-between gap-3 py-1.5">
-                <dt className="text-[#d4ddf0]">Sales Tax ({buyResult.taxPercent}%)</dt>
+                <dt className="text-[#d4ddf0]">
+                  {homepageCopy ? 'Tax' : 'Sales Tax'} ({buyResult.taxPercent}%)
+                </dt>
                 <dd className="text-right font-semibold">
                   {formatMoney(buyResult.taxAmount, currency)}
                 </dd>
               </div>
               <div className="mt-2 flex items-center justify-between gap-3 border-t border-[#435172] pt-3 font-bold">
-                <dt>Final Estimate (Purchase)</dt>
+                <dt>{homepageCopy ? 'Final Total' : 'Final Estimate (Purchase)'}</dt>
                 <dd className="text-right text-[21px] tracking-[-.03em] text-gold-light">
                   {formatMoney(buyResult.finalTotal, currency)}
                 </dd>

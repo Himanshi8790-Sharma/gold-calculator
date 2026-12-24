@@ -15,10 +15,10 @@ export default function GoldPurityGuideSection() {
       <SectionIntro
         id="purity-guide-title"
         label="Gold purity guide"
-        title="Understand Different Gold Purity Levels"
+        title="Understand Gold Purity: 10K to 24K"
       >
-        Compare common karat stamps to see how much pure gold is inside each piece and
-        why alloys are used for everyday jewelry.
+        Compare common karat stamps to see how much pure gold each piece contains and why
+        alloys are used in everyday jewelry.
       </SectionIntro>
 
       <div className="grid items-start gap-7 lg:grid-cols-[1.02fr_1.18fr] lg:gap-9">
@@ -54,9 +54,9 @@ export default function GoldPurityGuideSection() {
                 <h3 className="font-bold text-navy">Pure Gold (24K)</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                100% theoretical purity (investment bars are typically stamped 999 or
-                999.9 fine). It has the richest yellow color and highest value per gram,
-                ideal for bullion bars and 24K coins.
+                24K gold is about 99.9% pure. It has a rich yellow colour and the highest
+                value per gram, but it&apos;s soft and scratches easily, so it&apos;s commonly
+                used for bars and coins. Use our 24K gold calculator to estimate its value.
               </p>
             </article>
 
@@ -65,12 +65,12 @@ export default function GoldPurityGuideSection() {
                 <span className="grid size-9 place-items-center rounded-lg bg-navy/8 text-navy">
                   <Icon name="layers" className="size-5" />
                 </span>
-                <h3 className="font-bold text-navy">Gold Alloys (12K–22K)</h3>
+                <h3 className="font-bold text-navy">Gold Alloys (10K–22K)</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                Blended with stronger metals such as copper, silver, or zinc to improve
-                hardness and wear resistance. Lower karats are more durable for daily
-                rings and chains while reducing pure gold content.
+                Gold alloys are blended with metals such as copper, silver or zinc for added
+                strength. Lower karats contain less gold but usually wear better. Choose 10K,
+                14K or 18K in our gold calculator to see how purity affects value.
               </p>
             </article>
           </div>
@@ -89,13 +89,13 @@ export default function GoldPurityGuideSection() {
               <thead>
                 <tr className="border-b border-line bg-cream text-xs tracking-[0.06em] text-muted uppercase">
                   <th className="px-5 py-3.5 font-bold sm:px-6">Gold Type</th>
-                  <th className="px-5 py-3.5 font-bold sm:px-6">Purity &amp; Fineness</th>
+                  <th className="px-5 py-3.5 font-bold sm:px-6">Purity &amp; Parts</th>
                   <th className="px-5 py-3.5 font-bold sm:px-6">Composition &amp; Best For</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {goldPurityGuideRows.map(
-                  ({ karat, purity, fineness, ratio, type, bestFor, barWidth }) => (
+                  ({ karat, purity, ratio, type, bestFor, barWidth }) => (
                     <tr key={karat} className="transition-colors hover:bg-cream/65">
                       <td className="px-5 py-4 align-top sm:px-6">
                         <span className="inline-flex items-center rounded-lg bg-gold-soft px-2.5 py-1 text-sm font-extrabold text-navy">
@@ -114,7 +114,7 @@ export default function GoldPurityGuideSection() {
                           />
                         </div>
                         <p className="mt-1 text-xs text-muted">
-                          {ratio} · Stamp {fineness}
+                          {ratio}
                         </p>
                       </td>
                       <td className="px-5 py-4 align-top sm:px-6">

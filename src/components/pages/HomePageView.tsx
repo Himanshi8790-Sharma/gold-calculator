@@ -11,6 +11,7 @@ import HomeGuidesCarouselSection from '@/components/sections/HomeGuidesCarouselS
 import HowCalculatorWorksSection from '@/components/sections/HowCalculatorWorksSection'
 import WhyChooseSection from '@/components/sections/WhyChooseSection'
 import { getAllBlogPosts } from '@/lib/blog'
+import { homeFaqs } from '@/lib/gold'
 
 export default function HomePageView() {
   const posts = getAllBlogPosts()
@@ -19,10 +20,10 @@ export default function HomePageView() {
     <>
       {/* Fold 1: Hero + Gold Calculator (untouched existing calculator & UI) */}
       <HeroSection />
-      <GoldCalculatorWorkspace overlapHero showPriceGuide={false} />
+      <GoldCalculatorWorkspace overlapHero showPriceGuide={false} homepageCopy />
 
       {/* Fold 2: Gold Rate Today */}
-      <GoldRateTodaySection />
+      <GoldRateTodaySection homepageCopy />
 
       {/* Fold 3: How Gold Calculator Works */}
       <HowCalculatorWorksSection />
@@ -47,7 +48,11 @@ export default function HomePageView() {
 
       {/* Fold 9: FAQs */}
       <div className="border-t border-line bg-white">
-        <FaqSection />
+        <FaqSection
+          items={homeFaqs}
+          title="Gold Calculator FAQs"
+          description="Answers to common questions about gold purity, weight and pricing."
+        />
       </div>
 
       {/* Fold 10: Final CTA */}

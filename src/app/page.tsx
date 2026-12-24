@@ -1,10 +1,10 @@
 import HomePageView from '@/components/pages/HomePageView'
-import { faqs } from '@/lib/gold'
+import { homeFaqs } from '@/lib/gold'
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faqs.map(({ question, answer }) => ({
+  mainEntity: homeFaqs.map(({ question, answer }) => ({
     '@type': 'Question',
     name: question,
     acceptedAnswer: { '@type': 'Answer', text: answer },
