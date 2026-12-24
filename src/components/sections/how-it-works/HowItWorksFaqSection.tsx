@@ -6,27 +6,27 @@ export const howItWorksFaqs = [
   {
     question: 'Does changing the weight unit automatically convert my entered weight?',
     answer:
-      'Yes. Switching between grams, troy ounces, kilograms, and pennyweight (DWT) converts your entered numeric weight into the equivalent amount in the newly selected unit.',
+      'Yes. The figure is converted so it still represents the same amount of gold. For example, 10 g becomes about 0.3215 troy ounces.',
   },
   {
-    question: 'What is the difference between Buy Gold and Sell Gold mode?',
+    question: 'What is the difference between Buy Gold and Sell Gold modes?',
     answer:
-      'Buy Gold adds optional making charges, additional fees, and sales tax to melt value to estimate a purchase price. Sell Gold subtracts dealer deductions (% or fixed amount) and additional fees from melt value to estimate a payout.',
+      'Buy Gold adds making charges, extra fees and sales tax to the melt value. Sell Gold subtracts the dealer deduction and fees to estimate your payout.',
   },
   {
     question: 'Are making charges and taxes included in the melt value?',
     answer:
-      'Never. Melt value reflects only the raw pure gold content multiplied by the 24K spot price per gram. Fees, deductions, and taxes are always shown separately.',
+      'No. Under the gold value calculation formula, melt value is pure gold weight multiplied by the 24K price per gram. Other costs appear separately.',
   },
   {
     question: 'What happens if the live gold API is temporarily unavailable?',
     answer:
-      'The calculator retains the last fetched quote (labeled Stale Price) or uses a built-in fallback quote (labeled Reference Quote) — it never labels a fallback or custom price as a Live Price.',
+      'The calculator falls back to a reference or earlier quote and labels its status. Check the label and timestamp, or enter your own spot price.',
   },
   {
     question: 'Can I enter my own dealer spot price?',
     answer:
-      'Yes. Click "+ Custom spot price" inside the 24K Spot Price panel to override the live API rate with any positive price per troy ounce in your selected currency.',
+      'Yes. Enter the dealer’s 24K price per troy ounce, and your calculator results will be labeled Custom Price. Deductions and fees still need to be entered separately.',
   },
 ] as const
 
@@ -43,7 +43,8 @@ export default function HowItWorksFaqSection() {
           label="Frequently asked questions"
           title="Methodology & Calculator FAQs"
         >
-          Clear answers about formulas, Buy/Sell modes, live quotes, and purity scaling.
+          Clear answers about how our gold calculator works, including formulas, Buy and
+          Sell modes, live quotes and karat purity.
         </SectionIntro>
 
         <div className="mx-auto grid max-w-3xl gap-2.5">

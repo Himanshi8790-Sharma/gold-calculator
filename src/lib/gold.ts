@@ -319,46 +319,70 @@ export const homeFaqs = [
 ] as const;
 
 export const faqPageItems = [
-  ...faqs,
+  {
+    question: "What is gold purity and how is it measured?",
+    answer:
+      "Purity is the amount of pure gold in an item compared with its total weight. In the US it's usually shown in karats out of 24, so 12K is half gold.",
+  },
+  {
+    question: "How do I weigh gold for an accurate estimate?",
+    answer:
+      "Use a digital scale, set it to zero and check which unit it shows. Leave out stones and non-gold parts, and weigh each karat group separately.",
+  },
+  {
+    question: "What is the difference between a troy ounce and a regular ounce?",
+    answer:
+      "A troy ounce weighs about 31.10 grams and is used for precious metals. A regular ounce weighs about 28.35 grams.",
+  },
+  {
+    question: "Where does the gold price come from?",
+    answer:
+      "The spot quote comes from Gold API. Frankfurter supplies the daily exchange rates used for other currencies.",
+  },
+  {
+    question: "Is the estimate what a jeweler or dealer will pay me?",
+    answer:
+      "Usually not. Buyers may deduct testing and refining costs and their margin. Use Sell Gold mode to see how a deduction changes your payout.",
+  },
   {
     question: "What does the Gold Calculator estimate?",
     answer:
-      "It estimates the metal value of gold from the weight and karat you enter using the available market quote. You can also add making charges and tax for an estimate of those costs. It is not an appraisal or an offer to buy or sell.",
+      "It estimates the value of the gold in your item. It doesn't value gemstones, brand, craftsmanship or collector appeal.",
   },
   {
     question: "How do 24K, 22K, and 18K gold affect the estimate?",
     answer:
-      "The calculator uses 24K as its pure-gold reference. 22K is 22 parts gold out of 24 (about 91.7%), and 18K is 18 parts out of 24 (75%). The selected karat scales the 24K price accordingly.",
+      "Higher karats contain more gold. At an example 24K rate of $100 per gram, 10 g is worth $1,000 at 24K, about $916.67 at 22K and $750 at 18K.",
   },
   {
     question: "How is the gold price calculated?",
     answer:
-      "The 24K spot quote is converted from its USD-per-troy-ounce basis to a price per gram, then converted to your selected currency if needed. The calculator adjusts that price for karat and weight, adds any making charge, and applies the entered tax percentage to the subtotal.",
+      "The spot price per troy ounce is divided by 31.1034768 to get the 24K gram rate. That rate is then multiplied by your karat ÷ 24.",
   },
   {
     question: "Which weight units can I enter?",
     answer:
-      "You can enter grams, kilograms, troy ounces, or pennyweight (dwt). Gold prices are commonly quoted per troy ounce. If your scale measures regular ounces, convert that measurement to a supported unit before entering it.",
+      "You can use grams, troy ounces, kilograms or pennyweight (DWT). One pennyweight is about 1.555 grams.",
   },
   {
     question: "What are making charges?",
     answer:
-      "Making charges are an optional amount you can add to account for the cost of crafting an item. Enter the amount in the selected currency. The calculator adds it to the gold value before applying the tax percentage.",
+      "They cover the labor and craftsmanship involved in making jewelry. They raise the purchase price but don't add to the melt value.",
   },
   {
-    question: "Does the calculator store my entries?",
+    question: "Can I use the calculator for gold coins and bars?",
     answer:
-      "Your calculator entries are handled in your browser and are not sent to the market-data providers. No account is required. To retrieve rates, your browser contacts Gold API and Frankfurter; those services may receive standard network request information. See our Privacy Policy for details.",
+      "Yes. Enter the pure or total gold weight with the matching purity. For pure gold weight, select 24K; collector premiums aren't included.",
   },
 ] as const;
 
 export const policies = {
   "Privacy Policy":
-    "Your calculator entries stay in this page and are not sent to the pricing providers. Your browser contacts Gold API and Frankfurter for market data and Google Fonts for typography; those services may receive standard request information such as your IP address.",
+    "The figures you enter are processed on this page and aren't sent to our pricing providers. To load market data and fonts, your browser connects to Gold API, Frankfurter and Google Fonts, which may receive standard request details such as your IP address and browser type.",
   Terms:
-    "This calculator is free to use for informational purposes. Prices, exchange rates, and calculated estimates may change and are provided without a guarantee of accuracy or availability.",
+    "Our gold calculator is free to use and is meant for general information only. Gold prices, exchange rates and results can change at any time, and we don't guarantee their accuracy. An estimate isn't an appraisal, a purchase offer or financial advice.",
   Disclaimer:
-    "This is an estimate, not financial advice, an appraisal, or an offer to buy or sell gold. Confirm current rates, purity, fees, and applicable tax with your jeweler or dealer before making a transaction.",
+    "Results from our gold calculator are estimates for general information. They aren't financial or tax advice, a professional appraisal or an offer to buy or sell. Before any transaction, check your item's karat and weight, the current price, fees and tax with a jeweler or dealer.",
 } as const;
 
 export type PolicyKey = keyof typeof policies;
@@ -376,18 +400,22 @@ export const policyDetails = {
       },
       {
         heading: "Cookies and accounts",
-        body: "We do not require account registration, passwords, or payment details to use the calculator. No personal calculator entries are stored on our servers.",
+        body: "You can use the calculator without creating an account, setting a password or giving payment details. We don't store your calculator entries on our servers. This site does not currently use tracking cookies, browser storage, analytics scripts, or advertising.",
       },
       {
         heading: "Third-party services",
-        body: "Market quotes are requested directly from Gold API and currency exchange rates from Frankfurter. Please review their respective privacy policies for information on how they handle network request metadata.",
+        body: "Spot quotes come from Gold API and exchange rates from Frankfurter, while Google Fonts supplies our typefaces. Each service handles request data under its own privacy policy, so please review those for details.",
+      },
+      {
+        heading: "Contact messages",
+        body: "If you use our contact form, we receive your name, email address, topic and message, and use them to respond to you.",
       },
     ],
   },
   terms: {
     key: "Terms" as PolicyKey,
-    title: "Terms & Condition",
-    description: "Terms and conditions for using GoldCalculator.us.com.",
+    title: "Terms & Conditions",
+    description: "The rules for using GoldCalculator.us.com.",
     sections: [
       {
         heading: "Informational use",
@@ -395,11 +423,11 @@ export const policyDetails = {
       },
       {
         heading: "Accuracy and availability",
-        body: "We make reasonable efforts to keep the site functional and connected to live market feeds. However, feed interruptions, network delays, or rounding differences may occur.",
+        body: "We try to keep the site working and connected to current market data. Feed outages, network delays and rounding can still cause errors or differences, so confirm prices with your dealer before you buy or sell. To the extent the law allows, we aren't liable for losses from relying on the results.",
       },
       {
         heading: "Permitted usage",
-        body: "You may use the calculator freely for personal research, price comparisons, and educational estimates. Automated scraping or abusive requests against upstream price APIs are not permitted.",
+        body: "You're welcome to use the calculator for personal research, price comparisons and learning. You may not scrape the site, send abusive or excessive automated requests, or interfere with the price services it relies on.",
       },
     ],
   },
@@ -407,7 +435,7 @@ export const policyDetails = {
     key: "Disclaimer" as PolicyKey,
     title: "Disclaimer",
     description:
-      "Important pricing and financial disclaimer for gold value estimates.",
+      "Please read this before relying on any gold value estimate or pricing information.",
     sections: [
       {
         heading: "Not financial advice",
@@ -415,11 +443,11 @@ export const policyDetails = {
       },
       {
         heading: "Dealer pricing differences",
-        body: "Spot prices reflect benchmark wholesale bullion rates. Local jewelers and dealers typically factor in refining costs, buy-back spreads, hallmarking fees, wastage, making charges, and regional taxes.",
+        body: "The spot price is a wholesale benchmark for pure gold, so a shop's quote will usually differ. It may reflect refining costs, the gap between buying and selling prices, testing or hallmarking fees, wastage, making charges and local taxes. Ask for an itemized quote and compare more than one.",
       },
       {
         heading: "Currency conversions",
-        body: "Non-USD calculations use daily reference exchange rates from Frankfurter. Bank or card conversion rates used in an actual transaction may differ.",
+        body: "Estimates in currencies other than US dollars use daily reference rates from Frankfurter. Your bank or card provider may apply a different rate or add conversion fees, so the final amount you pay or receive can differ.",
       },
     ],
   },

@@ -12,8 +12,7 @@ export default function Footer() {
         <div>
           <Brand dark />
           <p className="mt-4 max-w-[320px] text-sm leading-relaxed text-[#d4deee]">
-            A free, easy-to-use tool for estimating the value of gold jewelry,
-            coins, and bullion using live market rates.
+            Your free online gold calculator for quick estimates on jewelry, coins and bars, based on weight, karat and current market rates.
           </p>
         </div>
 

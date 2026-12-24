@@ -62,13 +62,12 @@ export default function ContactSection() {
           </span>
 
           <h2 className="mt-6 text-[clamp(1.85rem,3.1vw,2.45rem)] leading-[1.08] font-extrabold tracking-[-0.035em] text-white">
-            Let&apos;s Start a
-            <span className="block italic text-gold-light">Conversation.</span>
+             Let's Talk About 
+            <span className="block italic text-gold-light">Gold</span>
           </h2>
 
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#d4deee] sm:text-[15px]">
-            Have a question about our gold calculator or something to share?
-            We&apos;re here to listen, help, and make your experience better.
+            Do you have a question about our gold calculator, or a thought on how we can improve it? Tell us what's on your mind and we'll do our best to help.
           </p>
 
           <div className="mt-7 grid gap-4">
@@ -81,7 +80,7 @@ export default function ContactSection() {
                   Questions &amp; Support
                 </h3>
                 <p className="mt-0.5 text-xs text-[#b9c6df] sm:text-sm">
-                  Get help with any gold calculator question
+                 Ask about results, karat options or weight units
                 </p>
               </div>
             </div>
@@ -95,39 +94,18 @@ export default function ContactSection() {
                   Ideas &amp; Feedback
                 </h3>
                 <p className="mt-0.5 text-xs text-[#b9c6df] sm:text-sm">
-                  Your ideas help us improve
+                 Suggest a feature or report something that isn't working
                 </p>
               </div>
             </div>
           </div>
 
           <div className="mt-auto pt-8">
-            {/* <div className="rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur-sm sm:p-5">
-              <p className="flex items-center gap-2 text-xs font-semibold text-[#ced8ec]">
-                <Icon name="send" className="size-3.5 text-gold-light" />
-                Email Us Directly
-              </p>
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2.5">
-                <a
-                  href={`mailto:${SUPPORT_EMAIL}`}
-                  className="min-w-0 break-all text-sm font-bold text-white hover:text-gold-light hover:underline sm:text-[15px]"
-                >
-                  {SUPPORT_EMAIL}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyEmail()}
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-bold text-white transition-colors hover:border-gold/60 hover:bg-gold hover:text-navy-deep"
-                >
-                  <Icon name={copied ? 'check' : 'copy'} className="size-3.5" />
-                  {copied ? 'Copied' : 'Copy'}
-                </button>
-              </div>
-            </div> */}
+           
 
             <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#ced8ec]">
               <span className="size-2 rounded-full bg-gold-light" />
-              We&apos;re always happy to hear from you.
+              Every message helps us make the tool better.
             </p>
           </div>
         </aside>

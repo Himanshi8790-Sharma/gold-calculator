@@ -9,7 +9,7 @@ const fourSteps = [
     title: 'Weight',
     badge: 'e.g. 10.00 g',
     description:
-      'Enter the weight of your gold item in grams, troy ounces, kilograms, or pennyweight (DWT). Switching units auto-converts the value.',
+      'Weigh your gold and enter the figure in grams, troy ounces, kilograms or pennyweight (DWT). If you change units, the value converts automatically.',
   },
   {
     num: '2',
@@ -17,7 +17,7 @@ const fourSteps = [
     title: 'Purity',
     badge: '12K – 24K',
     description:
-      'Select your item’s stamped karat purity card (12K, 14K, 16K, 18K, 22K, or 24K) to determine its pure gold share.',
+      'Find the karat stamp on your item and tap the matching card: 12K, 14K, 16K, 18K, 22K or 24K. This sets how much of its weight is pure gold.',
   },
   {
     num: '3',
@@ -25,7 +25,7 @@ const fourSteps = [
     title: 'Live Gold Rate',
     badge: 'USD / oz t',
     description:
-      'The calculator pulls the current 24K spot rate per troy ounce from Gold API — or lets you enter a custom spot price.',
+      'We fetch the current 24K spot price per troy ounce from Gold API. You can also type in your own spot price.',
   },
   {
     num: '4',
@@ -33,7 +33,7 @@ const fourSteps = [
     title: 'Formula & Result',
     badge: 'Melt · Buy · Sell',
     description:
-      'Multiplies pure gold weight by the 24K price per gram, then separates making charges, dealer deductions, fees, and sales tax.',
+      'Your pure gold weight is multiplied by the 24K price per gram. Making charges, dealer deductions, fees and sales tax are then listed separately where they apply.',
   },
 ] as const
 
@@ -50,8 +50,8 @@ export default function HowItWorksFourStepsSection() {
           label="Simple inputs, clear math"
           title="Four Steps to Calculate Gold Value"
         >
-          Every estimate follows the same four transparent steps for both Buy Gold and
-          Sell Gold calculations.
+          Whether you&apos;re checking a Buy Gold or Sell Gold price, our gold
+          calculator takes you through the same four steps.
         </SectionIntro>
 
         <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">

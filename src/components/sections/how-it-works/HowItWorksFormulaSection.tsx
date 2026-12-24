@@ -7,19 +7,19 @@ const pillars = [
     icon: 'diamond',
     title: 'Gold Purity (Karat)',
     description:
-      'The share of pure gold inside an item versus alloy metals such as silver, copper, or zinc (Karat ÷ 24).',
+      'Karat tells you how much of an item is pure gold, with the rest made up of metals such as silver, copper or zinc. Divide the karat by 24 to get the pure share.',
   },
   {
     icon: 'scale',
     title: 'Weight',
     description:
-      'The exact mass of the gold alloy — normalized internally to grams from grams, troy ounces, kilograms, or DWT.',
+      'This is the weight of the gold alloy itself. Grams, troy ounces, kilograms and DWT are all converted to grams before the math begins.',
   },
   {
     icon: 'trend',
     title: 'Live Spot Price',
     description:
-      'The benchmark global market price of 24K gold quoted per troy ounce (31.1034768 grams).',
+      'This is the global market benchmark for pure gold, quoted per troy ounce (31.1034768 grams).',
   },
 ] as const
 
@@ -58,8 +58,8 @@ export default function HowItWorksFormulaSection() {
         label="Core pricing formula"
         title="Gold Value Calculation Formula"
       >
-        Deconstructing gold value into the three pillars used across precious metals
-        markets worldwide.
+        Three inputs decide what your gold&apos;s metal content is worth: karat, weight
+        and spot price. Here&apos;s how our gold calculator puts them together.
       </SectionIntro>
 
       <div className="grid gap-5 md:grid-cols-3">
@@ -79,7 +79,7 @@ export default function HowItWorksFormulaSection() {
 
       <div className="mt-7 overflow-hidden rounded-2xl border border-navy-border bg-navy-deep p-5 text-white shadow-[0_14px_36px_rgba(11,21,49,0.2)] sm:p-7">
         <p className="mb-4 text-center text-xs font-bold tracking-[0.12em] text-gold-light uppercase">
-          Exact Formulas Used by Our Calculator
+          The Formulas Behind Our Calculator
         </p>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {formulas.map(({ label, equation }) => (
@@ -93,8 +93,8 @@ export default function HowItWorksFormulaSection() {
           ))}
         </div>
         <p className="mt-4 text-center text-xs text-[#b9c6df]">
-          Every reputable buyer and dealer starts from this same metal-value baseline,
-          making it easier to compare quotes transparently.
+          Melt value is a common starting point for gold quotes, so use it as your
+          baseline when comparing buyers and dealers.
         </p>
       </div>
     </section>

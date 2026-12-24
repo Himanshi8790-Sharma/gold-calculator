@@ -11,9 +11,9 @@ export default function BlogPageView() {
 
       <PageCtaSection
         badge="Try the tool"
-        title="Check Your Gold Value"
-        highlight="in Seconds"
-        description="Put these guides into practice using live spot rates, Buy Gold mode, and Sell Gold payout estimates."
+        title="Put Our Gold Calculator"
+        highlight=" to Work"
+        description="Turn what you've read into an estimate. Enter your weight and karat, then use live spot rates to see a Buy Gold price or a Sell Gold payout in seconds."
         primaryLabel="Calculate Gold Value"
         primaryHref="/"
         secondaryLabel="Gold Price Guide"

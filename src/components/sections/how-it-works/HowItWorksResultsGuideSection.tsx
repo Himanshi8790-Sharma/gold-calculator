@@ -7,37 +7,37 @@ const resultItems = [
     icon: 'trend',
     title: 'Estimated Gold Value (Melt)',
     description:
-      'The theoretical raw metal value based solely on pure gold weight and the 24K spot rate. Charges and taxes are never mixed into this figure.',
+      'This is the value of the pure gold alone, worked out from its weight and the 24K spot rate. No charges or taxes are included.',
   },
   {
     icon: 'scale',
     title: 'Pure Gold Content (g & oz t)',
     description:
-      'Shows exactly how many grams and troy ounces of pure gold exist inside your alloy item after accounting for karat purity.',
+      'See how much pure gold your item holds, in both grams and troy ounces, once karat is taken into account.',
   },
   {
     icon: 'coins',
     title: '24K Spot Rate (/ oz t & / g)',
     description:
-      'Displays the active 24K benchmark quote used in your calculation along with its status (Live Price, Updating, Stale Price, or Custom Price).',
+      'Check the 24K rate behind your result and its status: Live Price, Updating, Stale Price or Custom Price.',
   },
   {
     icon: 'percent',
     title: 'Making Charges & Sales Tax (Buy)',
     description:
-      'Added on top of melt value in Buy Gold mode to estimate what a retail jeweler or dealer may charge at checkout.',
+      'In Buy Gold mode, these are added to melt value to show what a jeweler or dealer might charge at checkout.',
   },
   {
     icon: 'tag',
     title: 'Dealer Deduction & Fees (Sell)',
     description:
-      'Subtracted from melt value in Sell Gold mode (percentage or fixed currency amount) to estimate a realistic buyer payout.',
+      'In Sell Gold mode, these come off the melt value. Enter the deduction as a percentage or a fixed amount to estimate your payout.',
   },
   {
     icon: 'check',
     title: 'Final Estimate vs. Estimated Payout',
     description:
-      'Buy Gold shows your Final Estimate (Purchase), while Sell Gold shows your Estimated Payout — never negative (clamped cleanly at zero).',
+      'Buying shows a Final Estimate (Purchase), while selling shows an Estimated Payout. If deductions exceed the gold’s value, the payout stops at zero.',
   },
 ] as const
 
@@ -51,10 +51,11 @@ export default function HowItWorksResultsGuideSection() {
       <SectionIntro
         id="hiw-results-title"
         label="Reading your breakdown"
-        title="Understanding the Gold Calculator Results"
+        title="Understanding Calculator Results"
       >
-        Every line item in the right-side estimate card is separated clearly so you can
-        tell metal value apart from fees, deductions, and taxes.
+        Our gold calculator lists each part of your estimate on its own line in the
+        right-side card, so you can see what the metal is worth and what has been added
+        or taken away.
       </SectionIntro>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

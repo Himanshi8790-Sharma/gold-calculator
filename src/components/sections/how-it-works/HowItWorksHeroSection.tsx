@@ -29,9 +29,9 @@ export default function HowItWorksHeroSection() {
             <span className="text-gold-light">Calculator Works</span>
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#d4deee]">
-            Understand the exact formula behind every Buy Gold and Sell Gold estimate —
-            from weighing your item and selecting karat purity to live spot rates, fees,
-            and taxes.
+            See what goes into every Buy Gold and Sell Gold result. We start with your
+            item&apos;s weight and karat, apply the current spot rate, then account for
+            any fees and taxes, so you can follow the math from start to finish.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">

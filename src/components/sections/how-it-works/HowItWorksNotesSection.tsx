@@ -7,32 +7,32 @@ const notes = [
   {
     icon: 'diamond',
     tag: 'Weighing',
-    title: 'Exclude stones and non-gold parts',
-    text: 'Gemstones, pearls, steel springs, and non-gold clasps add weight that does not count toward gold melt value.',
+    title: 'Count only the gold',
+    text: 'Gemstones, pearls, steel springs and non-gold clasps add weight but no gold value. Remove or subtract them before you calculate.',
   },
   {
     icon: 'scale',
     tag: 'Units',
-    title: 'Troy ounces differ from regular ounces',
-    text: 'Precious metals use troy ounces (31.1035 g), not kitchen ounces (28.3495 g). Convert regular ounces to grams first.',
+    title: 'Know which ounce you’re using',
+    text: 'A troy ounce is 31.1035 g, while a regular ounce is 28.3495 g. If your scale shows regular ounces, convert them to grams first.',
   },
   {
     icon: 'info',
     tag: 'Pricing',
-    title: 'Estimates are not guaranteed offers',
-    text: 'Real-world buy and sell prices vary by dealer margins, refining costs, numismatic premiums, and local demand.',
+    title: 'An estimate isn’t an offer',
+    text: 'Dealer margins, refining costs, collector premiums and local demand all affect real buy and sell prices.',
   },
   {
     icon: 'percent',
     tag: 'US Tax',
-    title: 'Sales tax varies by state and product',
-    text: 'Investment bullion is exempt in many US states while jewelry is commonly taxed. Enter a manual tax rate if applicable.',
+    title: 'Check your sales tax rate',
+    text: 'Many US states exempt investment bullion, while jewelry is commonly taxed. Enter your own rate if tax applies.',
   },
   {
     icon: 'shield',
     tag: 'Privacy',
-    title: 'Private browser-based calculations',
-    text: 'No account is needed, and your weight, purity, fees, and estimate inputs stay locally inside your browser.',
+    title: 'Your inputs stay in your browser',
+    text: 'No account is needed. The weight, purity and fees you enter are processed locally on your device.',
   },
 ] as const
 
@@ -49,8 +49,8 @@ export default function HowItWorksNotesSection() {
           label="Before you buy or sell"
           title="Important Things to Know About Gold Estimates"
         >
-          Keep these five practical checks in mind when comparing our spot-based
-          estimate with a quote from a jeweler, pawn shop, or bullion dealer.
+          Before you set our spot-based estimate against a quote from a jeweler, pawn
+          shop or bullion dealer, run through these five checks.
         </SectionIntro>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
@@ -90,8 +90,8 @@ export default function HowItWorksNotesSection() {
                 Compare Before You Decide
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#d4deee]">
-                Test your exact weight, purity, and dealer fees side by side in Buy Gold
-                and Sell Gold modes.
+                Try your weight, karat and dealer fees in both Buy Gold and Sell Gold
+                modes to understand your calculator results.
               </p>
             </div>
             <Link

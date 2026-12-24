@@ -46,15 +46,15 @@ export default function ContactHeroSection() {
           </span>
 
           <h1 className="mt-5 text-[clamp(2.15rem,4.4vw,3.55rem)] leading-[1.06] font-extrabold tracking-[-0.04em] text-white">
-            We&apos;re Here to Help With Your{" "}
+            Contact Us About Your Gold {" "}
             <span className="font-bold italic text-gold-light">
-              Gold Questions
+             Calculator Questions
             </span>
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#d4deee]">
-            Have a question about a gold calculation, spotted a bug, or want to
-            suggest a new feature? Reach out to GoldCalculator.us.com anytime.
+           Not sure how a result was worked out, found something that isn't working or have an idea for a new feature? Send the GoldCalculator.us.com team a message.
+
           </p>
 
           <div className="mt-7">
@@ -97,7 +97,7 @@ export default function ContactHeroSection() {
                   <h2 className="text-lg font-extrabold tracking-tight text-navy">
                     Direct Support
                   </h2>
-                  <p className="text-xs text-muted">Fastest ways to get help</p>
+                  <p className="text-xs text-muted"> The quickest ways to reach us</p>
                 </div>
               </div>
               <Icon name="shield" className="size-5 shrink-0 text-gold" />
@@ -154,7 +154,7 @@ export default function ContactHeroSection() {
             <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-gold-border bg-gold-tint px-4 py-3 text-xs font-semibold text-navy">
               <Icon name="check" className="size-4 shrink-0 text-gold-dark" />
               <span>
-                Your feedback helps keep our gold tools accurate &amp; simple.
+                 Your feedback helps us keep our gold tools accurate and easy to use.
               </span>
             </div>
           </div>

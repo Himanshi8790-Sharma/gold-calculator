@@ -54,14 +54,16 @@ export default function FaqHeroSection() {
           </span>
 
           <h1 className="mt-5 text-[clamp(2.15rem,4.4vw,3.55rem)] leading-[1.06] font-extrabold tracking-[-0.04em] text-white">
-            Everything You Need to Know About{" "}
-            <span className="font-bold italic text-gold-light">Gold Value</span>
+            Gold Calculator FAQ: Your{" "}
+            <span className="font-bold italic text-gold-light">
+              Gold Value Questions Answered
+            </span>
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#d4deee]">
-            Find quick, clear answers about how GoldCalculator works — from
-            weight conversions and karat purity to live spot prices, Buy/Sell
-            modes, and browser privacy.
+            Get straight answers about using GoldCalculator, including how
+            weight and karat affect your result, where spot prices come from,
+            how Buy and Sell modes differ and how your inputs are handled.
           </p>
 
           <div className="mt-7">
@@ -105,7 +107,7 @@ export default function FaqHeroSection() {
                     How Can We Help?
                   </h2>
                   <p className="text-xs text-muted">
-                    Explore helpful guides &amp; answers
+                    Browse guides and answers
                   </p>
                 </div>
               </div>
@@ -123,10 +125,10 @@ export default function FaqHeroSection() {
                   </span>
                   <span>
                     <span className="block text-sm font-bold text-navy">
-                      Understanding Gold Math
+                      Gold Math Explained
                     </span>
                     <span className="block text-xs text-muted">
-                      See exact Buy, Sell &amp; melt formulas
+                      See the melt value, Buy and Sell formulas
                     </span>
                   </span>
                 </span>
@@ -149,7 +151,7 @@ export default function FaqHeroSection() {
                       Live Rates &amp; Purity Guide
                     </span>
                     <span className="block text-xs text-muted">
-                      Compare 12K–24K rates in real time
+                      Compare current rates from 12K to 24K
                     </span>
                   </span>
                 </span>
@@ -166,7 +168,7 @@ export default function FaqHeroSection() {
                 className="size-4 shrink-0 text-gold-dark"
               />
               <span>
-                Clear, honest answers — free with no account required.
+                Plain answers, free to read, with no account needed.
               </span>
             </div>
           </div>

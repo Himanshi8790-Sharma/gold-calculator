@@ -77,16 +77,14 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
           {/* Centered Title with Gold Italic Accent */}
           <h1 className="mx-auto max-w-3xl text-[clamp(2.2rem,4.8vw,3.6rem)] leading-[1.08] font-extrabold tracking-[-0.04em] text-navy">
-            GoldCalculator{" "}
+            Gold Calculator {" "}
             <span className="italic text-gold-dark">
-              Blog &amp; Practical Guides
+              Blog &amp;  Practical Gold Guides
             </span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[17px]">
-            Explore clear guides, honest explanations, and worked examples
-            covering karat purity, live spot vs. retail prices, troy ounce
-            conversions, and US bullion coins.
+             Learn how karat affects value, why spot and retail prices differ, how troy ounces convert and what to know about US gold coins. Each guide uses plain language and worked examples to help you buy or sell with more confidence.
           </p>
 
           {/* Big Rounded-Full Pill Search Bar */}
@@ -107,14 +105,14 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
             </span>
 
             <label htmlFor="blog-search-input" className="sr-only">
-              Search guides by title, topic, or author
+              Search guides by title, topic or author…
             </label>
             <input
               id="blog-search-input"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search guides by title, topic, or author..."
+              placeholder="Search guides by title, topic or author…..."
               className="h-10 min-w-0 flex-1 bg-transparent text-sm font-medium text-navy placeholder-[#7d889c] focus:outline-none sm:text-[15px]"
             />
 

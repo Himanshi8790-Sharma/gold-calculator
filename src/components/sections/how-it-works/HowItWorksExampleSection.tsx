@@ -45,9 +45,9 @@ export default function HowItWorksExampleSection() {
           label="Live worked example"
           title="Gold Calculation Example"
         >
-          See how a <strong className="text-navy">10 g, 18K gold item</strong> (7.5 g pure
-          gold at {formatMoney(perGram24K, currency)}/g 24K) calculates in both{' '}
-          <strong className="text-navy">Buy Gold</strong> and{' '}
+          Follow a <strong className="text-navy">10 g, 18K gold item</strong> with 7.5 g
+          of pure gold, priced at a 24K rate of {formatMoney(perGram24K, currency)} per
+          gram, through both <strong className="text-navy">Buy Gold</strong> and{' '}
           <strong className="text-navy">Sell Gold</strong> modes.
         </SectionIntro>
 

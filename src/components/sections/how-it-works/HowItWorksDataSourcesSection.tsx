@@ -8,7 +8,7 @@ const sources = [
     title: 'Gold API (XAU/USD Spot)',
     meta: 'Checked every 60 seconds',
     description:
-      'Supplies the benchmark 24K gold spot quote in US dollars per troy ounce, complete with a provider UTC timestamp.',
+      'Gold API provides the 24K benchmark in US dollars per troy ounce, along with its own UTC timestamp. This is the rate our gold calculator builds on.',
     href: 'https://gold-api.com/',
     linkLabel: 'Visit Gold API',
   },
@@ -17,16 +17,16 @@ const sources = [
     title: 'Frankfurter Exchange Rates',
     meta: 'Daily reference FX rates',
     description:
-      'Converts USD gold quotes into EUR, GBP, CAD, AUD, and INR using published daily reference exchange rates.',
+      'Frankfurter’s published daily rates convert the USD quote into EUR, GBP, CAD, AUD or INR.',
     href: 'https://frankfurter.dev/',
     linkLabel: 'Visit Frankfurter',
   },
   {
     icon: 'clock',
-    title: 'Transparent Quote Status Labels',
+    title: 'Quote Status Labels',
     meta: 'Live · Updating · Stale · Reference',
     description:
-      'We clearly distinguish live quotes, delayed/stale quotes, offline fallback reference quotes, and custom spot overrides.',
+      'Labels show whether a quote is live, refreshing, delayed or an offline fallback. A price you enter yourself is marked separately, so check the label before relying on your calculator results.',
     href: null,
     linkLabel: null,
   },
@@ -35,7 +35,7 @@ const sources = [
     title: 'Custom Spot Price Override',
     meta: 'Optional user input',
     description:
-      'Have a locked quote from a dealer or refiner? Enter your own 24K price per troy ounce and the calculator labels it as Custom Price.',
+      'Holding a locked quote from a dealer or refiner? Enter it as your 24K price per troy ounce, and the result will be labeled Custom Price.',
     href: null,
     linkLabel: null,
   },
@@ -53,8 +53,8 @@ export default function HowItWorksDataSourcesSection() {
         label="Market data transparency"
         title="Gold Spot Price and Data Sources"
       >
-        We pull benchmark spot quotes and exchange rates directly from public market
-        data providers and clearly display quote freshness.
+        Every gold value calculation depends on good data. We take spot quotes and
+        exchange rates from public providers and show you how current each figure is.
       </SectionIntro>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:gap-5">

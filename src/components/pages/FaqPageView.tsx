@@ -14,7 +14,7 @@ export default function FaqPageView() {
         <FaqSection
           items={faqPageItems}
           title="Gold Calculator FAQs"
-          description="Quick answers to the most common questions about using GoldCalculator.us.com."
+          description="Quick answers to common questions about using GoldCalculator.us.com."
         />
       </div>
 
