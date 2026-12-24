@@ -1,36 +1,36 @@
-import { containerClass, h2Class, kickerClass } from '@/lib/styles'
-import Icon from '@/components/common/Icon'
+import { containerClass, h2Class, kickerClass } from "@/lib/styles";
+import Icon from "@/components/common/Icon";
 
 const steps = [
   {
-    num: '01',
-    icon: 'trend',
-    title: 'Global XAU/USD Spot Feed',
+    num: "01",
+    icon: "trend",
+    title: "Global XAU/USD Spot Feed",
     description:
-      'Live gold spot quotes in US dollars per troy ounce are requested from Gold API and checked every minute, forming the base for the gold price today.',
+      "Live gold spot quotes in US dollars per troy ounce are requested from Gold API and checked every minute, forming the base for the gold price today.",
   },
   {
-    num: '02',
-    icon: 'coins',
-    title: 'Currency Conversion',
+    num: "02",
+    icon: "coins",
+    title: "Currency Conversion",
     description:
-      'For non-USD currencies, daily reference exchange rates from Frankfurter convert the USD spot quote into your selected currency.',
+      "For non-USD currencies, daily reference exchange rates from Frankfurter convert the USD spot quote into your selected currency.",
   },
   {
-    num: '03',
-    icon: 'scale',
-    title: 'Weight Unit Normalization',
+    num: "03",
+    icon: "scale",
+    title: "Weight Unit Normalization",
     description:
-      'The troy ounce quote is divided by 31.1034768 to find the 24K gold price per gram.',
+      "The troy ounce quote is divided by 31.1034768 to find the 24K gold price per gram.",
   },
   {
-    num: '04',
-    icon: 'diamond',
-    title: 'Purity Scaling',
+    num: "04",
+    icon: "diamond",
+    title: "Purity Scaling",
     description:
-      'Each rate multiplies the 24K gram price by (Karat ÷ 24). This gives the gold price by karat, including the 12K, 14K, 16K, 18K, and 22K gold price per gram.',
+      "Each rate multiplies the 24K gram price by (Karat ÷ 24). This gives the gold price by karat, including the 12K, 14K, 16K, 18K, and 22K gold price per gram.",
   },
-] as const
+] as const;
 
 export default function PriceGuideMethodologySection() {
   return (
@@ -46,9 +46,9 @@ export default function PriceGuideMethodologySection() {
             Gold Price Guide: Calculation Method
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted">
-            Every rate on GoldsCalculator.us.com starts from the global gold spot price
-            and follows a transparent, repeatable formula to show the gold price per
-            gram.
+            Every rate on GoldCalculator.us.com starts from the global gold spot
+            price and follows a transparent, repeatable formula to show the gold
+            price per gram.
           </p>
 
           <figure className="mt-6 overflow-hidden rounded-2xl border border-gold-border bg-navy-deep shadow-[0_14px_34px_rgba(23,37,84,0.14)]">
@@ -79,11 +79,13 @@ export default function PriceGuideMethodologySection() {
                 </span>
               </div>
               <h3 className="mt-4 text-base font-bold text-navy">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{description}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                {description}
+              </p>
             </article>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

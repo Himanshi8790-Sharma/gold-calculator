@@ -1,12 +1,20 @@
-import Link from 'next/link'
-import { containerClass } from '@/lib/styles'
-import Icon from '@/components/common/Icon'
+import Link from "next/link";
+import { containerClass } from "@/lib/styles";
+import Icon from "@/components/common/Icon";
 
 const helpTopics = [
-  { num: '01', label: 'Gold Purity', href: '/gold-price-guide#us-purity-guide' },
-  { num: '02', label: 'Calculation Math', href: '/how-it-works#calculation-formula' },
-  { num: '03', label: 'Live Spot Rates', href: '#faq' },
-] as const
+  {
+    num: "01",
+    label: "Gold Purity",
+    href: "/gold-price-guide#us-purity-guide",
+  },
+  {
+    num: "02",
+    label: "Calculation Math",
+    href: "/how-it-works#calculation-formula",
+  },
+  { num: "03", label: "Live Spot Rates", href: "#faq" },
+] as const;
 
 export default function FaqHeroSection() {
   return (
@@ -28,7 +36,10 @@ export default function FaqHeroSection() {
           <nav aria-label="Breadcrumb" className="mb-5 text-sm text-[#b9c6df]">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-gold-light hover:underline">
+                <Link
+                  href="/"
+                  className="hover:text-gold-light hover:underline"
+                >
                   Home
                 </Link>
               </li>
@@ -43,14 +54,14 @@ export default function FaqHeroSection() {
           </span>
 
           <h1 className="mt-5 text-[clamp(2.15rem,4.4vw,3.55rem)] leading-[1.06] font-extrabold tracking-[-0.04em] text-white">
-            Everything You Need to Know About{' '}
+            Everything You Need to Know About{" "}
             <span className="font-bold italic text-gold-light">Gold Value</span>
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#d4deee]">
-            Find quick, clear answers about how GoldsCalculator works — from weight
-            conversions and karat purity to live spot prices, Buy/Sell modes, and
-            browser privacy.
+            Find quick, clear answers about how GoldCalculator works — from
+            weight conversions and karat purity to live spot prices, Buy/Sell
+            modes, and browser privacy.
           </p>
 
           <div className="mt-7">
@@ -93,7 +104,9 @@ export default function FaqHeroSection() {
                   <h2 className="text-lg font-extrabold tracking-tight text-navy">
                     How Can We Help?
                   </h2>
-                  <p className="text-xs text-muted">Explore helpful guides &amp; answers</p>
+                  <p className="text-xs text-muted">
+                    Explore helpful guides &amp; answers
+                  </p>
                 </div>
               </div>
               <Icon name="sparkles" className="size-5 shrink-0 text-gold" />
@@ -148,12 +161,17 @@ export default function FaqHeroSection() {
             </div>
 
             <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-gold-border bg-gold-tint px-4 py-3 text-xs font-semibold text-navy">
-              <Icon name="sparkles" className="size-4 shrink-0 text-gold-dark" />
-              <span>Clear, honest answers — free with no account required.</span>
+              <Icon
+                name="sparkles"
+                className="size-4 shrink-0 text-gold-dark"
+              />
+              <span>
+                Clear, honest answers — free with no account required.
+              </span>
             </div>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

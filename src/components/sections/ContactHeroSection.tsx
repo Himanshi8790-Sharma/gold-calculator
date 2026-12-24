@@ -1,12 +1,12 @@
-import Link from 'next/link'
-import { containerClass } from '@/lib/styles'
-import Icon from '@/components/common/Icon'
+import Link from "next/link";
+import { containerClass } from "@/lib/styles";
+import Icon from "@/components/common/Icon";
 
 const supportTopics = [
-  { num: '01', label: 'Calculations', href: '#contact-form' },
-  { num: '02', label: 'Bug Reports', href: '#contact-form' },
-  { num: '03', label: 'Feature Ideas', href: '#contact-form' },
-] as const
+  { num: "01", label: "Calculations", href: "#contact-form" },
+  { num: "02", label: "Bug Reports", href: "#contact-form" },
+  { num: "03", label: "Feature Ideas", href: "#contact-form" },
+] as const;
 
 export default function ContactHeroSection() {
   return (
@@ -28,7 +28,10 @@ export default function ContactHeroSection() {
           <nav aria-label="Breadcrumb" className="mb-5 text-sm text-[#b9c6df]">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-gold-light hover:underline">
+                <Link
+                  href="/"
+                  className="hover:text-gold-light hover:underline"
+                >
                   Home
                 </Link>
               </li>
@@ -43,13 +46,15 @@ export default function ContactHeroSection() {
           </span>
 
           <h1 className="mt-5 text-[clamp(2.15rem,4.4vw,3.55rem)] leading-[1.06] font-extrabold tracking-[-0.04em] text-white">
-            We&apos;re Here to Help With Your{' '}
-            <span className="font-bold italic text-gold-light">Gold Questions</span>
+            We&apos;re Here to Help With Your{" "}
+            <span className="font-bold italic text-gold-light">
+              Gold Questions
+            </span>
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#d4deee]">
-            Have a question about a gold calculation, spotted a bug, or want to suggest
-            a new feature? Reach out to GoldsCalculator.us.com anytime.
+            Have a question about a gold calculation, spotted a bug, or want to
+            suggest a new feature? Reach out to GoldCalculator.us.com anytime.
           </p>
 
           <div className="mt-7">
@@ -100,7 +105,7 @@ export default function ContactHeroSection() {
 
             {/* <div className="mt-5 grid gap-3">
               <a
-                href="mailto:contact@goldscalculator.us.com"
+                href="mailto:contact@GoldCalculator.us.com"
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-[#fcfcfe] px-4 py-3.5 transition-all hover:border-gold hover:bg-gold-tint/50"
               >
                 <span className="flex min-w-0 items-center gap-3">
@@ -112,7 +117,7 @@ export default function ContactHeroSection() {
                       Email Support Directly
                     </span>
                     <span className="block truncate text-xs text-muted">
-                      contact@goldscalculator.us.com
+                      contact@GoldCalculator.us.com
                     </span>
                   </span>
                 </span>
@@ -148,11 +153,13 @@ export default function ContactHeroSection() {
 
             <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-gold-border bg-gold-tint px-4 py-3 text-xs font-semibold text-navy">
               <Icon name="check" className="size-4 shrink-0 text-gold-dark" />
-              <span>Your feedback helps keep our gold tools accurate &amp; simple.</span>
+              <span>
+                Your feedback helps keep our gold tools accurate &amp; simple.
+              </span>
             </div>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

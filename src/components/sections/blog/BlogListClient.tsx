@@ -1,52 +1,56 @@
-'use client'
+"use client";
 
-import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import {
   blogCategories,
   formatBlogDate,
   type BlogCategory,
   type BlogPost,
-} from '@/lib/blog'
-import { containerClass } from '@/lib/styles'
-import Icon from '@/components/common/Icon'
+} from "@/lib/blog";
+import { containerClass } from "@/lib/styles";
+import Icon from "@/components/common/Icon";
 
 interface BlogListClientProps {
-  posts: readonly BlogPost[]
+  posts: readonly BlogPost[];
 }
 
 export default function BlogListClient({ posts }: BlogListClientProps) {
-  const [selectedCategory, setSelectedCategory] = useState<'All' | BlogCategory>('All')
-  const [query, setQuery] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState<
+    "All" | BlogCategory
+  >("All");
+  const [query, setQuery] = useState("");
 
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { All: posts.length }
+    const counts: Record<string, number> = { All: posts.length };
     for (const category of blogCategories) {
-      if (category === 'All') continue
-      counts[category] = posts.filter((post) => post.category === category).length
+      if (category === "All") continue;
+      counts[category] = posts.filter(
+        (post) => post.category === category,
+      ).length;
     }
-    return counts
-  }, [posts])
+    return counts;
+  }, [posts]);
 
   const filteredPosts = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = query.trim().toLowerCase();
     return posts.filter((post) => {
       const matchesCat =
-        selectedCategory === 'All' || post.category === selectedCategory
+        selectedCategory === "All" || post.category === selectedCategory;
       const matchesQuery =
         !q ||
         post.title.toLowerCase().includes(q) ||
         post.excerpt.toLowerCase().includes(q) ||
         post.category.toLowerCase().includes(q) ||
-        post.author.toLowerCase().includes(q)
-      return matchesCat && matchesQuery
-    })
-  }, [posts, selectedCategory, query])
+        post.author.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    });
+  }, [posts, selectedCategory, query]);
 
   const showFeatured =
-    selectedCategory === 'All' && !query.trim() && filteredPosts.length > 0
-  const featuredPost = showFeatured ? filteredPosts[0] : null
-  const gridPosts = showFeatured ? filteredPosts.slice(1) : filteredPosts
+    selectedCategory === "All" && !query.trim() && filteredPosts.length > 0;
+  const featuredPost = showFeatured ? filteredPosts[0] : null;
+  const gridPosts = showFeatured ? filteredPosts.slice(1) : filteredPosts;
 
   return (
     <>
@@ -73,23 +77,25 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
           {/* Centered Title with Gold Italic Accent */}
           <h1 className="mx-auto max-w-3xl text-[clamp(2.2rem,4.8vw,3.6rem)] leading-[1.08] font-extrabold tracking-[-0.04em] text-navy">
-            GoldsCalculator{' '}
-            <span className="italic text-gold-dark">Blog &amp; Practical Guides</span>
+            GoldCalculator{" "}
+            <span className="italic text-gold-dark">
+              Blog &amp; Practical Guides
+            </span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[17px]">
-            Explore clear guides, honest explanations, and worked examples covering karat
-            purity, live spot vs. retail prices, troy ounce conversions, and US bullion
-            coins.
+            Explore clear guides, honest explanations, and worked examples
+            covering karat purity, live spot vs. retail prices, troy ounce
+            conversions, and US bullion coins.
           </p>
 
           {/* Big Rounded-Full Pill Search Bar */}
           <form
             onSubmit={(e) => {
-              e.preventDefault()
+              e.preventDefault();
               document
-                .getElementById('blog-articles')
-                ?.scrollIntoView({ behavior: 'smooth' })
+                .getElementById("blog-articles")
+                ?.scrollIntoView({ behavior: "smooth" });
             }}
             className="mx-auto mt-8 flex max-w-xl items-center gap-3 rounded-full border border-gold-border bg-white p-2 shadow-[0_10px_28px_rgba(23,37,84,0.08)] focus-within:border-gold"
           >
@@ -113,7 +119,8 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
             />
 
             <span className="hidden shrink-0 rounded-full bg-gold-soft px-3.5 py-1.5 text-xs font-bold text-gold-dark tabular-nums sm:inline-flex">
-              {filteredPosts.length} Guide{filteredPosts.length === 1 ? '' : 's'}
+              {filteredPosts.length} Guide
+              {filteredPosts.length === 1 ? "" : "s"}
             </span>
           </form>
 
@@ -126,7 +133,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {blogCategories.map((category) => {
-                const active = selectedCategory === category
+                const active = selectedCategory === category;
                 return (
                   <button
                     key={category}
@@ -134,22 +141,22 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                     onClick={() => setSelectedCategory(category)}
                     className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold transition-all sm:text-sm ${
                       active
-                        ? 'border-navy bg-navy text-white shadow-[0_4px_12px_rgba(23,37,84,0.18)]'
-                        : 'border-gold-border bg-white text-navy hover:border-gold hover:text-gold-dark'
+                        ? "border-navy bg-navy text-white shadow-[0_4px_12px_rgba(23,37,84,0.18)]"
+                        : "border-gold-border bg-white text-navy hover:border-gold hover:text-gold-dark"
                     }`}
                   >
                     <span>{category}</span>
                     <span
                       className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums ${
                         active
-                          ? 'bg-white/20 text-gold-light'
-                          : 'bg-gold-soft text-gold-dark'
+                          ? "bg-white/20 text-gold-light"
+                          : "bg-gold-soft text-gold-dark"
                       }`}
                     >
                       {categoryCounts[category] ?? 0}
                     </span>
                   </button>
-                )
+                );
               })}
             </div>
           </div>
@@ -162,7 +169,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
         className="scroll-mt-24 border-b border-line bg-white py-12 sm:py-16"
       >
         <div className={containerClass}>
-          {(selectedCategory !== 'All' || query.trim()) && (
+          {(selectedCategory !== "All" || query.trim()) && (
             <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-muted">
               <span className="tabular-nums">
                 Showing {filteredPosts.length} of {posts.length} guides
@@ -170,8 +177,8 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCategory('All')
-                  setQuery('')
+                  setSelectedCategory("All");
+                  setQuery("");
                 }}
                 className="font-bold text-gold-dark hover:underline"
               >
@@ -207,7 +214,8 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                     {featuredPost.category}
                   </span>
                   <span className="text-muted">
-                    {formatBlogDate(featuredPost.publishedAt)} · {featuredPost.readTime}
+                    {formatBlogDate(featuredPost.publishedAt)} ·{" "}
+                    {featuredPost.readTime}
                   </span>
                 </div>
 
@@ -228,7 +236,8 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   href={`/blog/${featuredPost.slug}/`}
                   className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-bold text-navy transition-colors hover:text-gold-dark"
                 >
-                  Read Full Article <Icon name="arrow" className="size-4 text-gold-dark" />
+                  Read Full Article{" "}
+                  <Icon name="arrow" className="size-4 text-gold-dark" />
                 </Link>
               </div>
             </article>
@@ -237,15 +246,17 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
           {/* Articles Grid */}
           {filteredPosts.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-gold-border bg-cream/60 p-10 text-center">
-              <p className="text-base font-bold text-navy">No guides match your search</p>
+              <p className="text-base font-bold text-navy">
+                No guides match your search
+              </p>
               <p className="mt-1 text-sm text-muted">
                 Try another keyword or reset your topic filter.
               </p>
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCategory('All')
-                  setQuery('')
+                  setSelectedCategory("All");
+                  setQuery("");
                 }}
                 className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-navy px-4 text-xs font-bold text-white hover:bg-navy-panel"
               >
@@ -314,5 +325,5 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
         </div>
       </section>
     </>
-  )
+  );
 }

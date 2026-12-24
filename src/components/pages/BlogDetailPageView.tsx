@@ -1,27 +1,23 @@
-import Link from 'next/link'
-import { formatBlogDate, type BlogPost } from '@/lib/blog'
-import { containerClass } from '@/lib/styles'
-import Icon from '@/components/common/Icon'
-import PageCtaSection from '@/components/common/PageCtaSection'
-import CopyArticleLink from '@/components/sections/blog/CopyArticleLink'
-import {
-   Calendar,
-   RefreshCw,
-  User,
-} from "lucide-react";
+import Link from "next/link";
+import { formatBlogDate, type BlogPost } from "@/lib/blog";
+import { containerClass } from "@/lib/styles";
+import Icon from "@/components/common/Icon";
+import PageCtaSection from "@/components/common/PageCtaSection";
+import CopyArticleLink from "@/components/sections/blog/CopyArticleLink";
+import { Calendar, RefreshCw, User } from "lucide-react";
 
 interface BlogDetailPageViewProps {
-  post: BlogPost
-  relatedPosts: readonly BlogPost[]
-  prevPost?: BlogPost | null
-  nextPost?: BlogPost | null
+  post: BlogPost;
+  relatedPosts: readonly BlogPost[];
+  prevPost?: BlogPost | null;
+  nextPost?: BlogPost | null;
 }
 
 export default function BlogDetailPageView({
   post,
   relatedPosts,
 }: BlogDetailPageViewProps) {
-  const canonicalUrl = `https://goldscalculator.us.com/blog/${post.slug}/`
+  const canonicalUrl = `https://GoldCalculator.us.com/blog/${post.slug}/`;
 
   return (
     <>
@@ -41,7 +37,10 @@ export default function BlogDetailPageView({
               </li>
               <li aria-hidden="true">›</li>
               <li>
-                <Link href="/blog/" className="hover:text-gold-dark hover:underline">
+                <Link
+                  href="/blog/"
+                  className="hover:text-gold-dark hover:underline"
+                >
                   Blog
                 </Link>
               </li>
@@ -70,13 +69,15 @@ export default function BlogDetailPageView({
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-muted">
                 <span className="inline-flex items-center gap-2.5">
                   <span className="grid size-9 shrink-0 place-items-center text-gold-dark">
-      <User className="size-4" aria-hidden="true" />
-    </span>
+                    <User className="size-4" aria-hidden="true" />
+                  </span>
                   <span>
                     <strong className="block text-sm font-bold text-navy leading-tight">
                       {post.author}
                     </strong>
-                    <span className="text-[11px] text-muted">{post.authorRole}</span>
+                    <span className="text-[11px] text-muted">
+                      {post.authorRole}
+                    </span>
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium">
@@ -90,20 +91,23 @@ export default function BlogDetailPageView({
                   </time>
                 </span> */}
 
-
-                 <span className="inline-flex items-center gap-1.5 font-medium ">
-                  <Calendar className="size-3.5 text-brand  text-gold-dark" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 font-medium ">
+                  <Calendar
+                    className="size-3.5 text-brand  text-gold-dark"
+                    aria-hidden="true"
+                  />
                   Published: {post.publishedAt}
                 </span>
                 {/* <span className="inline-flex items-center gap-1.5 font-medium">
                   Updated: {formatBlogDate(post.updatedAt)}
                 </span> */}
 
-
-                
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <RefreshCw className="size-3.5 text-brand text-gold-dark" aria-hidden="true" />
-                 Updated: {formatBlogDate(post.updatedAt)}
+                  <RefreshCw
+                    className="size-3.5 text-brand text-gold-dark"
+                    aria-hidden="true"
+                  />
+                  Updated: {formatBlogDate(post.updatedAt)}
                 </span>
               </div>
 
@@ -175,13 +179,15 @@ export default function BlogDetailPageView({
                       <span className="mt-0.5 text-[11px] font-extrabold text-gold-dark tabular-nums">
                         0{post.sections.length + 1}
                       </span>
-                      <span className="leading-snug">Frequently Asked Questions</span>
+                      <span className="leading-snug">
+                        Frequently Asked Questions
+                      </span>
                     </a>
                   </li>
                 )}
               </ol>
             </nav>
-{/* 
+            {/* 
             <div className="rounded-2xl border border-navy-border bg-navy-deep p-5 text-white shadow-[0_12px_28px_rgba(11,21,49,0.16)]">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.08em] text-gold-light uppercase">
                 <Icon name="calculator" className="size-3.5" /> Live Tool
@@ -229,7 +235,7 @@ export default function BlogDetailPageView({
                 <section
                   key={section.id}
                   id={section.id}
-                  className={`scroll-mt-28 ${idx === 0 ? 'pb-8' : 'py-8'}`}
+                  className={`scroll-mt-28 ${idx === 0 ? "pb-8" : "py-8"}`}
                 >
                   <h2 className="text-2xl font-bold tracking-tight text-navy">
                     {section.heading}
@@ -258,7 +264,10 @@ export default function BlogDetailPageView({
 
                   {section.tip && (
                     <div className="mt-5 flex items-start gap-3 rounded-2xl border border-gold/35 bg-gold-tint p-4 text-sm text-navy">
-                      <Icon name="info" className="mt-0.5 size-5 shrink-0 text-gold-dark" />
+                      <Icon
+                        name="info"
+                        className="mt-0.5 size-5 shrink-0 text-gold-dark"
+                      />
                       <p className="leading-relaxed">
                         <strong>Pro tip:</strong> {section.tip}
                       </p>
@@ -328,7 +337,9 @@ export default function BlogDetailPageView({
                   <h3 className="mt-0.5 text-base font-extrabold text-navy sm:text-lg">
                     {post.author}
                   </h3>
-                  <p className="text-xs font-semibold text-muted">{post.authorRole}</p>
+                  <p className="text-xs font-semibold text-muted">
+                    {post.authorRole}
+                  </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">
                     {post.authorBio}
                   </p>
@@ -435,5 +446,5 @@ export default function BlogDetailPageView({
         secondaryHref="/gold-price-guide/"
       />
     </>
-  )
+  );
 }

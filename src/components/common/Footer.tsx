@@ -15,7 +15,6 @@ export default function Footer() {
             A free, easy-to-use tool for estimating the value of gold jewelry,
             coins, and bullion using live market rates.
           </p>
-          
         </div>
 
         <div>
@@ -78,7 +77,7 @@ export default function Footer() {
           className={`${containerClass} flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-[#b9c6df]`}
         >
           <p>
-            © {new Date().getFullYear()} GoldsCalculator.us.com. All rights
+            © {new Date().getFullYear()} GoldCalculator.us.com. All rights
             reserved.
           </p>
           <p>

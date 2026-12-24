@@ -1,45 +1,45 @@
-'use client'
+"use client";
 
-import { useState, type FormEvent } from 'react'
-import { containerClass, inputClass } from '@/lib/styles'
-import { Select } from '@/components/common/FormFields'
-import Icon from '@/components/common/Icon'
+import { useState, type FormEvent } from "react";
+import { containerClass, inputClass } from "@/lib/styles";
+import { Select } from "@/components/common/FormFields";
+import Icon from "@/components/common/Icon";
 
-const SUPPORT_EMAIL = 'contact@goldscalculator.us.com'
+const SUPPORT_EMAIL = "contact@GoldCalculator.us.com";
 
 function RequiredLabel({ children }: { children: string }) {
   return (
     <span className="text-sm font-semibold text-navy">
       {children} <span className="text-[#b91c1c]">*</span>
     </span>
-  )
+  );
 }
 
 export default function ContactSection() {
-  const [firstName, setFirstName] = useState('')
-  const [lastName, setLastName] = useState('')
-  const [email, setEmail] = useState('')
-  const [topic, setTopic] = useState('General Question')
-  const [message, setMessage] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [topic, setTopic] = useState("General Question");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const fullName = `${firstName} ${lastName}`.trim()
+  const fullName = `${firstName} ${lastName}`.trim();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setSubmitted(true)
-  }
+    event.preventDefault();
+    setSubmitted(true);
+  };
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(SUPPORT_EMAIL)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCopied(false)
+      setCopied(false);
     }
-  }
+  };
 
   return (
     <section className="border-b border-line bg-white py-12 sm:py-16">
@@ -67,8 +67,8 @@ export default function ContactSection() {
           </h2>
 
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#d4deee] sm:text-[15px]">
-            Have a question about our gold calculator or something to share? We&apos;re
-            here to listen, help, and make your experience better.
+            Have a question about our gold calculator or something to share?
+            We&apos;re here to listen, help, and make your experience better.
           </p>
 
           <div className="mt-7 grid gap-4">
@@ -148,18 +148,19 @@ export default function ContactSection() {
             <div className="mt-6 rounded-2xl border border-[#cfe5d7] bg-[#f2fbf5] p-6 text-sm text-[#1e4d33]">
               <p className="flex items-center gap-2 font-bold">
                 <Icon name="check" className="size-4" />
-                Thank you, {fullName || 'there'}!
+                Thank you, {fullName || "there"}!
               </p>
               <p className="mt-2 leading-relaxed">
-                This static form preview has drafted your message locally (no backend
-                email was sent). To send it directly, open your email client below:
+                This static form preview has drafted your message locally (no
+                backend email was sent). To send it directly, open your email
+                client below:
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <a
                   href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-                    `[${topic}] Inquiry from ${fullName || 'Website Visitor'}`
+                    `[${topic}] Inquiry from ${fullName || "Website Visitor"}`,
                   )}&body=${encodeURIComponent(
-                    `First Name: ${firstName}\nLast Name: ${lastName}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`
+                    `First Name: ${firstName}\nLast Name: ${lastName}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`,
                   )}`}
                   className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-gold px-4 text-sm font-bold text-navy-deep hover:bg-gold-hover"
                 >
@@ -168,12 +169,12 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={() => {
-                    setFirstName('')
-                    setLastName('')
-                    setEmail('')
-                    setTopic('General Question')
-                    setMessage('')
-                    setSubmitted(false)
+                    setFirstName("");
+                    setLastName("");
+                    setEmail("");
+                    setTopic("General Question");
+                    setMessage("");
+                    setSubmitted(false);
                   }}
                   className="inline-flex min-h-10 items-center rounded-lg border border-navy/20 bg-white px-4 text-sm font-semibold text-navy hover:bg-cream"
                 >
@@ -225,7 +226,9 @@ export default function ContactSection() {
                 What Can We Help You With?
                 <Select value={topic} onChange={setTopic}>
                   <option value="General Question">General Question</option>
-                  <option value="Calculation Feedback">Calculation Feedback</option>
+                  <option value="Calculation Feedback">
+                    Calculation Feedback
+                  </option>
                   <option value="Bug Report">Bug Report</option>
                   <option value="Feature Suggestion">Feature Suggestion</option>
                 </Select>
@@ -256,5 +259,5 @@ export default function ContactSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

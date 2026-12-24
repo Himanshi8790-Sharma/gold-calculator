@@ -1,7 +1,7 @@
-import PageCtaSection from '@/components/common/PageCtaSection'
-import FaqHeroSection from '@/components/sections/FaqHeroSection'
-import FaqSection from '@/components/sections/FaqSection'
-import { faqPageItems } from '@/lib/gold'
+import PageCtaSection from "@/components/common/PageCtaSection";
+import FaqHeroSection from "@/components/sections/FaqHeroSection";
+import FaqSection from "@/components/sections/FaqSection";
+import { faqPageItems } from "@/lib/gold";
 
 export default function FaqPageView() {
   return (
@@ -14,7 +14,7 @@ export default function FaqPageView() {
         <FaqSection
           items={faqPageItems}
           title="Gold Calculator FAQs"
-          description="Quick answers to the most common questions about using GoldsCalculator.us.com."
+          description="Quick answers to the most common questions about using GoldCalculator.us.com."
         />
       </div>
 
@@ -31,5 +31,5 @@ export default function FaqPageView() {
         secondaryHref="/contact-us/"
       />
     </>
-  )
+  );
 }

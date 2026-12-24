@@ -301,7 +301,8 @@ export const homeFaqs = [
       "Use a digital scale that reads to at least 0.01 g. Weigh only the gold, leaving out stones and non-gold parts, and weigh items of different karats separately. If stones can't be removed, ask a jeweler for the net gold weight.",
   },
   {
-    question: "What is the difference between a troy ounce and a regular ounce?",
+    question:
+      "What is the difference between a troy ounce and a regular ounce?",
     answer:
       "A troy ounce is about 31.10 grams, while a regular (avoirdupois) ounce is about 28.35 grams. Gold is priced in troy ounces, so select the correct unit in the gold calculator.",
   },
@@ -367,7 +368,7 @@ export const policyDetails = {
     key: "Privacy Policy" as PolicyKey,
     title: "Privacy Policy",
     description:
-      "How GoldsCalculator.us.com handles your calculator inputs and market data requests.",
+      "How GoldCalculator.us.com handles your calculator inputs and market data requests.",
     sections: [
       {
         heading: "Local calculation only",
@@ -386,7 +387,7 @@ export const policyDetails = {
   terms: {
     key: "Terms" as PolicyKey,
     title: "Terms & Condition",
-    description: "Terms and conditions for using GoldsCalculator.us.com.",
+    description: "Terms and conditions for using GoldCalculator.us.com.",
     sections: [
       {
         heading: "Informational use",
