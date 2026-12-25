@@ -452,10 +452,29 @@ export function getBlogCategorySlug(category: BlogCategory): string {
     .replace(/^-+|-+$/g, "");
 }
 
+export function getAllBlogCategories(): readonly BlogCategory[] {
+  return blogCategories.filter(
+    (category): category is BlogCategory => category !== "All",
+  );
+}
+
+export function getBlogCategoryBySlug(
+  categorySlug: string,
+): BlogCategory | undefined {
+  return getAllBlogCategories().find(
+    (category) => getBlogCategorySlug(category) === categorySlug,
+  );
+}
+
+export function getBlogCategoryPath(category: "All" | BlogCategory): string {
+  if (category === "All") return "/blog/";
+  return `/blog/category/${getBlogCategorySlug(category)}/`;
+}
+
 export function getBlogPostPath(
   post: Pick<BlogPost, "category" | "slug">,
 ): string {
-  return `/blog/${getBlogCategorySlug(post.category)}/${post.slug}/`;
+  return `/blog/category/${post.slug}/`;
 }
 
 export function getAllBlogPosts(): readonly BlogPost[] {

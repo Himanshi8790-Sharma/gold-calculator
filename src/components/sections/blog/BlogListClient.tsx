@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import {
   blogCategories,
   formatBlogDate,
+  getBlogCategoryPath,
   getBlogPostPath,
   type BlogCategory,
   type BlogPost,
@@ -14,12 +15,14 @@ import Icon from "@/components/common/Icon";
 
 interface BlogListClientProps {
   posts: readonly BlogPost[];
+  initialCategory?: "All" | BlogCategory;
 }
 
-export default function BlogListClient({ posts }: BlogListClientProps) {
-  const [selectedCategory, setSelectedCategory] = useState<
-    "All" | BlogCategory
-  >("All");
+export default function BlogListClient({
+  posts,
+  initialCategory = "All",
+}: BlogListClientProps) {
+  const selectedCategory = initialCategory;
   const [query, setQuery] = useState("");
 
   const categoryCounts = useMemo(() => {
@@ -72,7 +75,24 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 </Link>
               </li>
               <li aria-hidden="true">›</li>
-              <li className="font-semibold text-navy">Blog</li>
+              {selectedCategory === "All" ? (
+                <li className="font-semibold text-navy">Blog</li>
+              ) : (
+                <>
+                  <li>
+                    <Link
+                      href="/blog/"
+                      className="hover:text-gold-dark hover:underline"
+                    >
+                      Blog
+                    </Link>
+                  </li>
+                  <li aria-hidden="true">›</li>
+                  <li className="font-semibold text-navy">
+                    {selectedCategory}
+                  </li>
+                </>
+              )}
             </ol>
           </nav>
 
@@ -134,10 +154,10 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               {blogCategories.map((category) => {
                 const active = selectedCategory === category;
                 return (
-                  <button
+                  <Link
                     key={category}
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
+                    href={getBlogCategoryPath(category)}
+                    aria-current={active ? "page" : undefined}
                     className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold transition-all sm:text-sm ${
                       active
                         ? "border-navy bg-navy text-white shadow-[0_4px_12px_rgba(23,37,84,0.18)]"
@@ -154,7 +174,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                     >
                       {categoryCounts[category] ?? 0}
                     </span>
-                  </button>
+                  </Link>
                 );
               })}
             </div>
@@ -173,16 +193,23 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               <span className="tabular-nums">
                 Showing {filteredPosts.length} of {posts.length} guides
               </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("All");
-                  setQuery("");
-                }}
-                className="font-bold text-gold-dark hover:underline"
-              >
-                Clear filters
-              </button>
+              {selectedCategory !== "All" ? (
+                <Link
+                  href="/blog/"
+                  onClick={() => setQuery("")}
+                  className="font-bold text-gold-dark hover:underline"
+                >
+                  Clear filters
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="font-bold text-gold-dark hover:underline"
+                >
+                  Clear filters
+                </button>
+              )}
             </div>
           )}
 
@@ -251,16 +278,23 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               <p className="mt-1 text-sm text-muted">
                 Try another keyword or reset your topic filter.
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("All");
-                  setQuery("");
-                }}
-                className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-navy px-4 text-xs font-bold text-white hover:bg-navy-panel"
-              >
-                Show All Guides
-              </button>
+              {selectedCategory !== "All" ? (
+                <Link
+                  href="/blog/"
+                  onClick={() => setQuery("")}
+                  className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-navy px-4 text-xs font-bold text-white hover:bg-navy-panel"
+                >
+                  Show All Guides
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-navy px-4 text-xs font-bold text-white hover:bg-navy-panel"
+                >
+                  Show All Guides
+                </button>
+              )}
             </div>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

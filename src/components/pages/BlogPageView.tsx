@@ -1,13 +1,19 @@
 import PageCtaSection from '@/components/common/PageCtaSection'
 import BlogListClient from '@/components/sections/blog/BlogListClient'
-import { getAllBlogPosts } from '@/lib/blog'
+import { getAllBlogPosts, type BlogCategory } from '@/lib/blog'
 
-export default function BlogPageView() {
+interface BlogPageViewProps {
+  initialCategory?: 'All' | BlogCategory
+}
+
+export default function BlogPageView({
+  initialCategory = 'All',
+}: BlogPageViewProps) {
   const posts = getAllBlogPosts()
 
   return (
     <>
-      <BlogListClient posts={posts} />
+      <BlogListClient posts={posts} initialCategory={initialCategory} />
 
       <PageCtaSection
         badge="Try the tool"

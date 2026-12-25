@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { formatBlogDate, getBlogPostPath, type BlogPost } from "@/lib/blog";
+import {
+  formatBlogDate,
+  getBlogCategoryPath,
+  getBlogPostPath,
+  type BlogPost,
+} from "@/lib/blog";
 import { absoluteUrl } from "@/lib/seo";
 import { containerClass } from "@/lib/styles";
 import Icon from "@/components/common/Icon";
@@ -55,9 +60,12 @@ export default function BlogDetailPageView({
           <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
             {/* Left Content */}
             <div className="min-w-0">
-              <span className="inline-flex rounded-full border border-gold-border bg-white px-3.5 py-1 text-xs font-bold text-gold-dark shadow-xs">
+              <Link
+                href={getBlogCategoryPath(post.category)}
+                className="inline-flex rounded-full border border-gold-border bg-white px-3.5 py-1 text-xs font-bold text-gold-dark shadow-xs transition-colors hover:border-gold"
+              >
                 {post.category}
-              </span>
+              </Link>
 
               <h1 className="mt-4 text-[clamp(1.95rem,4vw,3.05rem)] leading-[1.08] font-extrabold tracking-[-0.035em] text-navy">
                 {post.title}
