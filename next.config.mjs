@@ -22,6 +22,9 @@ const nextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  experimental: {
+    turbopackPluginRuntimeStrategy: 'workerThreads',
+  },
   async redirects() {
     return [
       {

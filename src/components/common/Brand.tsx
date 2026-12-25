@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Icon from './Icon'
 
 interface BrandProps {
   dark?: boolean
@@ -14,11 +13,18 @@ export default function Brand({ dark = false }: BrandProps) {
       }`}
     >
       <span
-        className={`grid size-10 place-items-center rounded-[10px] ${
-          dark ? 'border border-[#75674a] bg-[#d4a843]/12 text-[#efca75]' : 'bg-navy text-gold'
+        className={`grid size-10 shrink-0 place-items-center overflow-hidden rounded-[10px] ${
+          dark ? 'border border-[#75674a] bg-white p-0.5' : 'bg-white'
         }`}
       >
-        <Icon name="gold" className="size-6" />
+        <img
+          src="/logo.webp"
+          alt="GoldCalculator logo"
+          width={40}
+          height={40}
+          decoding="async"
+          className="size-full object-contain"
+        />
       </span>
       <span>
         GoldCalculator

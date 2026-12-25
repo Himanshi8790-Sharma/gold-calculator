@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { formatBlogDate, type BlogPost } from "@/lib/blog";
+import { formatBlogDate, getBlogPostPath, type BlogPost } from "@/lib/blog";
+import { absoluteUrl } from "@/lib/seo";
 import { containerClass } from "@/lib/styles";
 import Icon from "@/components/common/Icon";
 import PageCtaSection from "@/components/common/PageCtaSection";
@@ -17,7 +18,7 @@ export default function BlogDetailPageView({
   post,
   relatedPosts,
 }: BlogDetailPageViewProps) {
-  const canonicalUrl = `https://GoldCalculator.us.com/blog/${post.slug}/`;
+  const canonicalUrl = absoluteUrl(getBlogPostPath(post));
 
   return (
     <>
@@ -393,7 +394,7 @@ export default function BlogDetailPageView({
                   className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_6px_18px_rgba(23,37,84,0.04)] transition-all hover:border-gold"
                 >
                   <Link
-                    href={`/blog/${related.slug}/`}
+                    href={getBlogPostPath(related)}
                     className="block overflow-hidden bg-navy-deep"
                   >
                     <img
@@ -412,7 +413,7 @@ export default function BlogDetailPageView({
                     </span>
                     <h3 className="mt-2.5 text-base font-bold leading-snug text-navy">
                       <Link
-                        href={`/blog/${related.slug}/`}
+                        href={getBlogPostPath(related)}
                         className="hover:text-gold-dark"
                       >
                         {related.title}
@@ -422,7 +423,7 @@ export default function BlogDetailPageView({
                       {related.excerpt}
                     </p>
                     <Link
-                      href={`/blog/${related.slug}/`}
+                      href={getBlogPostPath(related)}
                       className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy group-hover:text-gold-dark"
                     >
                       Read Article <Icon name="arrow" className="size-3.5" />

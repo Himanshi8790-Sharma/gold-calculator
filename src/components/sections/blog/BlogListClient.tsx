@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import {
   blogCategories,
   formatBlogDate,
+  getBlogPostPath,
   type BlogCategory,
   type BlogPost,
 } from "@/lib/blog";
@@ -189,7 +190,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
           {featuredPost && (
             <article className="group mb-8 grid overflow-hidden rounded-3xl border border-gold-border bg-cream/55 shadow-[0_10px_30px_rgba(23,37,84,0.06)] transition-all hover:border-gold md:grid-cols-[1.08fr_1fr]">
               <Link
-                href={`/blog/${featuredPost.slug}/`}
+                href={getBlogPostPath(featuredPost)}
                 className="relative block overflow-hidden bg-navy-deep"
               >
                 <img
@@ -219,7 +220,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
                 <h2 className="mt-3 text-2xl leading-snug font-extrabold tracking-tight text-navy sm:text-[28px]">
                   <Link
-                    href={`/blog/${featuredPost.slug}/`}
+                    href={getBlogPostPath(featuredPost)}
                     className="hover:text-gold-dark"
                   >
                     {featuredPost.title}
@@ -231,7 +232,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 </p>
 
                 <Link
-                  href={`/blog/${featuredPost.slug}/`}
+                  href={getBlogPostPath(featuredPost)}
                   className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-bold text-navy transition-colors hover:text-gold-dark"
                 >
                   Read Full Article{" "}
@@ -269,7 +270,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_6px_18px_rgba(23,37,84,0.04)] transition-all hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_14px_30px_rgba(23,37,84,0.08)]"
                 >
                   <Link
-                    href={`/blog/${post.slug}/`}
+                    href={getBlogPostPath(post)}
                     className="block overflow-hidden bg-navy-deep"
                   >
                     <img
@@ -293,7 +294,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
                     <h2 className="mt-3 text-lg leading-snug font-bold tracking-tight text-navy">
                       <Link
-                        href={`/blog/${post.slug}/`}
+                        href={getBlogPostPath(post)}
                         className="hover:text-gold-dark"
                       >
                         {post.title}
@@ -309,7 +310,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                         {formatBlogDate(post.publishedAt)}
                       </time>
                       <Link
-                        href={`/blog/${post.slug}/`}
+                        href={getBlogPostPath(post)}
                         className="inline-flex items-center gap-1 font-bold text-navy group-hover:text-gold-dark"
                       >
                         Read Article <Icon name="arrow" className="size-3.5" />

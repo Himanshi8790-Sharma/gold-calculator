@@ -444,12 +444,36 @@ export const blogPosts: readonly BlogPost[] = [
   },
 ] as const;
 
+export function getBlogCategorySlug(category: BlogCategory): string {
+  return category
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function getBlogPostPath(
+  post: Pick<BlogPost, "category" | "slug">,
+): string {
+  return `/blog/${getBlogCategorySlug(post.category)}/${post.slug}/`;
+}
+
 export function getAllBlogPosts(): readonly BlogPost[] {
   return blogPosts;
 }
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
+}
+
+export function getBlogPostByCategoryAndSlug(
+  categorySlug: string,
+  slug: string,
+): BlogPost | undefined {
+  return blogPosts.find(
+    (post) =>
+      getBlogCategorySlug(post.category) === categorySlug && post.slug === slug,
+  );
 }
 
 export function getRelatedBlogPosts(

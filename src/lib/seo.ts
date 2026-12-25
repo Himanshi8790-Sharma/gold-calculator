@@ -111,9 +111,7 @@ export function organizationSchema() {
     // email: SITE_EMAIL,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrlImage("/favicon.png"),
-      width: 96,
-      height: 96,
+      url: absoluteUrlImage("/logo.webp"),
     },
   };
 }

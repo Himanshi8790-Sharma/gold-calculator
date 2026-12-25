@@ -60,11 +60,9 @@ export const metadata: Metadata = {
     images: [absoluteUrlImage(DEFAULT_OG_IMAGE)],
   },
   icons: {
-    icon: [
-      { url: '/gold-mark.svg', type: 'image/svg+xml' },
-      { url: '/favicon.png', type: 'image/png' },
-    ],
-    apple: [{ url: '/favicon.png', type: 'image/png' }],
+    icon: [{ url: '/favicon.ico', type: 'image/x-icon' }],
+    shortcut: [{ url: '/favicon.ico', type: 'image/x-icon' }],
+    apple: [{ url: '/favicon.ico', type: 'image/x-icon' }],
   },
   formatDetection: {
     telephone: false,

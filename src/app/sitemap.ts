@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getAllBlogPosts } from '@/lib/blog'
+import { getAllBlogPosts, getBlogPostPath } from '@/lib/blog'
 import { absoluteUrl } from '@/lib/seo'
 
 const staticRoutes: Array<{
@@ -73,7 +73,7 @@ const staticRoutes: Array<{
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogRoutes: MetadataRoute.Sitemap = getAllBlogPosts().map((post) => ({
-    url: absoluteUrl(`/blog/${post.slug}/`),
+    url: absoluteUrl(getBlogPostPath(post)),
     lastModified: new Date(post.updatedAt),
     changeFrequency: 'monthly',
     priority: 0.7,

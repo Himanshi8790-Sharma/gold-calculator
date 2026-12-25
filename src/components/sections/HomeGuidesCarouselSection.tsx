@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { formatBlogDate, type BlogPost } from "@/lib/blog";
+import { formatBlogDate, getBlogPostPath, type BlogPost } from "@/lib/blog";
 import { containerClass } from "@/lib/styles";
 import Icon from "@/components/common/Icon";
 
@@ -106,7 +106,7 @@ export default function HomeGuidesCarouselSection({
                 }`}
               >
                 <Link
-                  href={`/blog/${post.slug}/`}
+                  href={getBlogPostPath(post)}
                   className="relative block overflow-hidden bg-navy-deep"
                 >
                   <img
@@ -142,7 +142,7 @@ export default function HomeGuidesCarouselSection({
 
                   <h3 className="mt-2.5 line-clamp-2 text-[17px] leading-snug font-extrabold tracking-tight text-navy">
                     <Link
-                      href={`/blog/${post.slug}/`}
+                      href={getBlogPostPath(post)}
                       className="hover:text-gold-dark"
                     >
                       {post.title}
@@ -158,7 +158,7 @@ export default function HomeGuidesCarouselSection({
                       By {post.author.replace(" Editorial", "")}
                     </span>
                     <Link
-                      href={`/blog/${post.slug}/`}
+                      href={getBlogPostPath(post)}
                       className="inline-flex shrink-0 items-center gap-1 font-bold text-navy group-hover:text-gold-dark"
                     >
                       Read guide <Icon name="arrow" className="size-3.5" />
