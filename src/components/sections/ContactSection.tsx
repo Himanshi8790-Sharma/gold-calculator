@@ -22,13 +22,28 @@ export default function ContactSection() {
   const [topic, setTopic] = useState("General Question");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [savedToInbox, setSavedToInbox] = useState(false);
+  const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const fullName = `${firstName} ${lastName}`.trim();
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ firstName, lastName, email, topic, message }),
+      });
+      setSavedToInbox(res.ok);
+    } catch {
+      setSavedToInbox(false);
+    } finally {
+      setSending(false);
+      setSubmitted(true);
+    }
   };
 
   const handleCopyEmail = async () => {
@@ -129,9 +144,9 @@ export default function ContactSection() {
                 Thank you, {fullName || "there"}!
               </p>
               <p className="mt-2 leading-relaxed">
-                This static form preview has drafted your message locally (no
-                backend email was sent). To send it directly, open your email
-                client below:
+                {savedToInbox
+                  ? "Your message has been saved and received by our team. You can also send a direct email copy below if you prefer:"
+                  : "This static form preview has drafted your message locally (no backend email was sent). To send it directly, open your email client below:"}
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <a

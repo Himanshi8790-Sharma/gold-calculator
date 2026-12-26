@@ -29,3 +29,33 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# uploads and user-generated files
+/uploads/*
+!/uploads/.gitkeep
+
+# logs
+logs/
+*.log
+
+# cache
+.cache/
+.turbo/
+
+# test and coverage
+/coverage/
+
+# temporary files
+*.tmp
+*.temp
+*.bak
+
+# local database files
+*.sqlite
+*.sqlite3
+*.db
+
+# editor and OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

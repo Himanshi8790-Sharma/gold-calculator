@@ -15,6 +15,7 @@ const securityHeaders = [
 
 const nextConfig = {
   trailingSlash: true,
+  skipTrailingSlashRedirect: true,
   poweredByHeader: false,
   images: {
     unoptimized: true,

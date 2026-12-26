@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import type { ReactNode } from 'react'
-import Footer from '@/components/common/Footer'
-import Header from '@/components/common/Header'
 import JsonLd from '@/components/common/JsonLd'
 import { MarketProvider } from '@/components/common/MarketProvider'
-import SpotPriceTicker from '@/components/common/SpotPriceTicker'
+import SiteChrome from '@/components/common/SiteChrome'
 import {
   DEFAULT_OG_IMAGE,
   DEFAULT_OG_IMAGE_ALT,
@@ -94,12 +92,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <MarketProvider>
-          <Header />
-          <SpotPriceTicker />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <SiteChrome>{children}</SiteChrome>
         </MarketProvider>
         <JsonLd data={siteGraph} />
       </body>

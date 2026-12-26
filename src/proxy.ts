@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { resolveDynamicRedirect } from '@/lib/admin/redirectsCache'
 
 const PREFERRED_HOST = 'goldscalculator.us.com'
+const SESSION_COOKIE_NAME = 'gc_admin_session'
+
 const MANAGED_HOSTS = new Set([
   'goldscalculator.us.com',
   'www.goldscalculator.us.com',
@@ -32,8 +35,6 @@ function isClientHttp(request: NextRequest): boolean {
   if (cfVisitor) {
     return /"scheme"\s*:\s*"http"/i.test(cfVisitor)
   }
-  // Never infer HTTP from request.nextUrl.protocol behind a reverse proxy
-  // (internal hops to `next start` are HTTP even for HTTPS clients).
   return false
 }
 
@@ -45,34 +46,61 @@ function normalizePathname(pathname: string): string {
   return `${pathname}/`
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const host = getRequestHost(request)
-
-  // Skip local dev and preview/staging hosts (e.g. *.hostingersite.com)
-  if (!MANAGED_HOSTS.has(host)) {
-    return NextResponse.next()
-  }
-
   const originalPath = request.nextUrl.pathname
-  const normalizedPath = normalizePathname(originalPath)
 
-  const needsRedirect =
-    isClientHttp(request) ||
-    host !== PREFERRED_HOST ||
-    normalizedPath !== originalPath
+  // Canonical HTTPS non-WWW 301 redirect for managed production hosts
+  if (MANAGED_HOSTS.has(host)) {
+    const normalizedPath = normalizePathname(originalPath)
+    const needsRedirect =
+      isClientHttp(request) ||
+      host !== PREFERRED_HOST ||
+      normalizedPath !== originalPath
 
-  if (!needsRedirect) {
-    return NextResponse.next()
+    if (needsRedirect) {
+      const destination = new URL(
+        `https://${PREFERRED_HOST}${normalizedPath}${request.nextUrl.search}`,
+      )
+      return NextResponse.redirect(destination, 301)
+    }
   }
 
-  const destination = new URL(
-    `https://${PREFERRED_HOST}${normalizedPath}${request.nextUrl.search}`,
-  )
-  return NextResponse.redirect(destination, 301)
+  // Protect /admin routes (full DB session validation also happens in every page & API)
+  const isAdminRoute = originalPath === '/admin' || originalPath.startsWith('/admin/')
+  const isLoginRoute =
+    originalPath === '/admin/login' || originalPath === '/admin/login/'
+
+  if (isAdminRoute) {
+    const hasSessionCookie = Boolean(request.cookies.get(SESSION_COOKIE_NAME)?.value)
+    if (!isLoginRoute && !hasSessionCookie) {
+      const loginUrl = new URL('/admin/login/', request.url)
+      return NextResponse.redirect(loginUrl)
+    }
+    const response = NextResponse.next()
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive')
+    return response
+  }
+
+  // Execute dynamic admin-managed 301/308 redirects (cached in-memory for 30s)
+  const dynamicRule = await resolveDynamicRedirect(originalPath)
+  if (dynamicRule) {
+    const destination = /^https?:\/\//i.test(dynamicRule.targetUrl)
+      ? new URL(dynamicRule.targetUrl)
+      : new URL(dynamicRule.targetUrl, request.url)
+    if (
+      destination.pathname.replace(/\/+$/, '') !== originalPath.replace(/\/+$/, '') ||
+      destination.host !== request.nextUrl.host
+    ) {
+      return NextResponse.redirect(destination, dynamicRule.statusCode)
+    }
+  }
+
+  return NextResponse.next()
 }
 
 export const config = {
   matcher: [
-    '/((?!api|_next/static|_next/image|favicon\\.ico|.*\\.(?:webp|jpg|jpeg|png|svg|ico|css|js|woff2?)$).*)',
+    '/((?!api|_next/|favicon\\.ico|.*\\.(?:webp|jpg|jpeg|png|svg|ico|css|js|woff2?)$).*)',
   ],
 }
