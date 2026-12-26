@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://GoldCalculator.us.com";
+export const PREFERRED_HOST = "goldscalculator.us.com";
+export const SITE_URL = `https://${PREFERRED_HOST}`;
 export const SITE_NAME = "GoldCalculator.us.com";
 // export const SITE_EMAIL = 'contact@GoldCalculator.us.com'
 export const DEFAULT_OG_IMAGE = "/gold-bullion.webp";
