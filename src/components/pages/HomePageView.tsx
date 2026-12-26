@@ -10,11 +10,11 @@ import HeroSection from '@/components/sections/HeroSection'
 import HomeGuidesCarouselSection from '@/components/sections/HomeGuidesCarouselSection'
 import HowCalculatorWorksSection from '@/components/sections/HowCalculatorWorksSection'
 import WhyChooseSection from '@/components/sections/WhyChooseSection'
-import { getAllBlogPosts } from '@/lib/blog'
+import { getPublishedBlogPosts } from '@/lib/blogDb'
 import { homeFaqs } from '@/lib/gold'
 
-export default function HomePageView() {
-  const posts = getAllBlogPosts()
+export default async function HomePageView() {
+  const posts = await getPublishedBlogPosts()
 
   return (
     <>

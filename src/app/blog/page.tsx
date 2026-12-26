@@ -8,6 +8,8 @@ import {
   webPageSchema,
 } from '@/lib/seo'
 
+export const dynamic = 'force-dynamic'
+
 const title = 'Blog & Practical Gold Guides'
 const description =
   'Gold valuation guides covering karat purity, spot vs. retail prices, troy ounces, US Mint coins, making charges, and practical selling tips.'

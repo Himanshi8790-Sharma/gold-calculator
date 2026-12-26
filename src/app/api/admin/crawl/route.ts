@@ -1,11 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { apiError, requireAdminApi } from '@/lib/admin/auth'
-import {
-  getAllBlogCategories,
-  getAllBlogPosts,
-  getBlogCategoryPath,
-  getBlogPostPath,
-} from '@/lib/blog'
+import { getBlogCategoryPath, getBlogPostPath } from '@/lib/blog'
+import { getPublishedBlogCategories, getPublishedBlogPosts } from '@/lib/blogDb'
 
 interface CrawlResult {
   path: string
@@ -43,13 +39,17 @@ export async function GET(request: NextRequest) {
   try {
     // Always crawl the current server's own origin (prevents SSRF)
     const origin = request.nextUrl.origin
+    const [categories, posts] = await Promise.all([
+      getPublishedBlogCategories(),
+      getPublishedBlogPosts(),
+    ])
     const targets: Array<{ path: string; group: 'page' | 'category' | 'blog' }> = [
       ...STATIC_PATHS.map((path) => ({ path, group: 'page' as const })),
-      ...getAllBlogCategories().map((cat) => ({
+      ...categories.map((cat) => ({
         path: getBlogCategoryPath(cat),
         group: 'category' as const,
       })),
-      ...getAllBlogPosts().map((post) => ({
+      ...posts.map((post) => ({
         path: getBlogPostPath(post),
         group: 'blog' as const,
       })),

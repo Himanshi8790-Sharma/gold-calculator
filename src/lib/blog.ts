@@ -29,6 +29,7 @@ export interface BlogPost {
   readonly keyTakeaways: readonly string[];
   readonly sections: readonly BlogSection[];
   readonly faqs: readonly BlogFaq[];
+  readonly contentHtml?: string;
 }
 
 export const blogCategories = [
@@ -41,13 +42,17 @@ export const blogCategories = [
   "US Gold Coins",
 ] as const;
 
-export type BlogCategory = Exclude<(typeof blogCategories)[number], "All">;
+export type BlogCategory = string;
 
 /**
- * Static blog dataset structured for easy replacement with a CMS, database,
- * or API fetch later without changing page or UI components.
+ * Static blog dataset preserved commented out below so it can be restored
+ * if ever needed. Public blog pages now load published posts dynamically from
+ * MySQL via `src/lib/blogDb.ts` (managed through `/admin/blogs/`).
  */
-export const blogPosts: readonly BlogPost[] = [
+export const blogPosts: readonly BlogPost[] = [];
+
+/*
+const _preservedStaticBlogPosts: readonly BlogPost[] = [
   {
     slug: "how-gold-purity-is-measured-12k-to-24k",
     title:
@@ -443,6 +448,7 @@ export const blogPosts: readonly BlogPost[] = [
     ],
   },
 ] as const;
+*/
 
 export function getBlogCategorySlug(category: BlogCategory): string {
   return category
@@ -453,9 +459,7 @@ export function getBlogCategorySlug(category: BlogCategory): string {
 }
 
 export function getAllBlogCategories(): readonly BlogCategory[] {
-  return blogCategories.filter(
-    (category): category is BlogCategory => category !== "All",
-  );
+  return blogCategories.filter((category) => category !== "All");
 }
 
 export function getBlogCategoryBySlug(

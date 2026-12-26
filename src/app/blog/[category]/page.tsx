@@ -1,19 +1,19 @@
 import { notFound, permanentRedirect } from 'next/navigation'
+import { getBlogCategoryPath, getBlogPostPath } from '@/lib/blog'
 import {
-  getBlogCategoryBySlug,
-  getBlogCategoryPath,
-  getBlogPostBySlug,
-  getBlogPostPath,
-} from '@/lib/blog'
+  getPublishedBlogCategoryBySlug,
+  getPublishedBlogPostBySlug,
+} from '@/lib/blogDb'
+
+export const dynamic = 'force-dynamic'
 
 interface BlogSingleSegmentPageProps {
   params: Promise<{ category: string }>
 }
 
 /**
- * Handles legacy single-segment blog URLs using the same `[category]` dynamic
- * segment name as `[category]/[slug]` to avoid Next.js dynamic route conflicts.
- * - `/blog/<post-slug>/` -> 308 redirect to `/blog/<category-slug>/<post-slug>/`
+ * Handles legacy single-segment blog URLs:
+ * - `/blog/<post-slug>/` -> 308 redirect to `/blog/category/<post-slug>/`
  * - `/blog/<category-slug>/` -> 308 redirect to `/blog/category/<category-slug>/`
  */
 export default async function BlogSingleSegmentRedirectPage({
@@ -21,12 +21,12 @@ export default async function BlogSingleSegmentRedirectPage({
 }: BlogSingleSegmentPageProps) {
   const { category: segment } = await params
 
-  const post = getBlogPostBySlug(segment)
+  const post = await getPublishedBlogPostBySlug(segment)
   if (post) {
     permanentRedirect(getBlogPostPath(post))
   }
 
-  const matchedCategory = getBlogCategoryBySlug(segment)
+  const matchedCategory = await getPublishedBlogCategoryBySlug(segment)
   if (matchedCategory) {
     permanentRedirect(getBlogCategoryPath(matchedCategory))
   }

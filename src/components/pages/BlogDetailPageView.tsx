@@ -131,15 +131,15 @@ export default function BlogDetailPageView({
 
             {/* Right Framed Featured Image Card */}
             <figure className="overflow-hidden rounded-3xl border border-gold-border bg-white p-2.5 shadow-[0_18px_46px_rgba(23,37,84,0.12)] sm:p-3">
-              <div className="overflow-hidden rounded-2xl bg-navy-deep">
+              <div className="aspect-video w-full overflow-hidden rounded-2xl bg-white">
                 <img
                   src={post.image}
-                  width={1280}
-                  height={720}
+                  width={1200}
+                  height={675}
                   alt={post.imageAlt}
                   fetchPriority="high"
                   decoding="async"
-                  className="aspect-video w-full object-cover object-center"
+                  className="block size-full object-contain object-center"
                 />
               </div>
               <figcaption className="px-3 pt-3 pb-1 text-center text-xs leading-relaxed text-muted">
@@ -238,81 +238,88 @@ export default function BlogDetailPageView({
               </div>
             )}
 
-            {/* Structured Content Sections */}
-            <div className="divide-y divide-line">
-              {post.sections.map((section, idx) => (
-                <section
-                  key={section.id}
-                  id={section.id}
-                  className={`scroll-mt-28 ${idx === 0 ? "pb-8" : "py-8"}`}
-                >
-                  <h2 className="text-2xl font-bold tracking-tight text-navy">
-                    {section.heading}
-                  </h2>
-                  <div className="mt-3 space-y-3.5 text-[15px] leading-relaxed text-[#3f495c] sm:text-base">
-                    {section.paragraphs.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
-
-                  {section.bullets && section.bullets.length > 0 && (
-                    <ul className="mt-4 grid gap-2.5">
-                      {section.bullets.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 rounded-xl border border-gold-border/80 bg-cream/65 px-4 py-3 text-sm leading-relaxed text-navy"
-                        >
-                          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-dark">
-                            <Icon name="check" className="size-3" />
-                          </span>
-                          <span>{item}</span>
-                        </li>
+            {/* Dynamic CKEditor 5 HTML Content or Structured Sections */}
+            {post.contentHtml ? (
+              <div
+                className="blog-article-html pb-8"
+                dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+              />
+            ) : (
+              <div className="divide-y divide-line">
+                {post.sections.map((section, idx) => (
+                  <section
+                    key={section.id}
+                    id={section.id}
+                    className={`scroll-mt-28 ${idx === 0 ? "pb-8" : "py-8"}`}
+                  >
+                    <h2 className="text-2xl font-bold tracking-tight text-navy">
+                      {section.heading}
+                    </h2>
+                    <div className="mt-3 space-y-3.5 text-[15px] leading-relaxed text-[#3f495c] sm:text-base">
+                      {section.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
                       ))}
-                    </ul>
-                  )}
-
-                  {section.tip && (
-                    <div className="mt-5 flex items-start gap-3 rounded-2xl border border-gold/35 bg-gold-tint p-4 text-sm text-navy">
-                      <Icon
-                        name="info"
-                        className="mt-0.5 size-5 shrink-0 text-gold-dark"
-                      />
-                      <p className="leading-relaxed">
-                        <strong>Pro tip:</strong> {section.tip}
-                      </p>
                     </div>
-                  )}
-                </section>
-              ))}
 
-              {/* Article FAQ Section */}
-              {post.faqs.length > 0 && (
-                <section id="article-faq" className="scroll-mt-28 py-8">
-                  <h2 className="text-2xl font-bold tracking-tight text-navy">
-                    Frequently Asked Questions
-                  </h2>
-                  <div className="mt-4 grid gap-2.5">
-                    {post.faqs.map(({ question, answer }) => (
-                      <details
-                        key={question}
-                        className="group rounded-xl border border-line bg-cream/45 open:bg-white"
-                      >
-                        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-3 text-sm font-bold text-navy sm:px-5">
-                          {question}
-                          <Icon
-                            name="plus"
-                            className="size-[18px] shrink-0 text-gold-dark transition-transform group-open:rotate-45"
-                          />
-                        </summary>
-                        <p className="px-4 pb-4 text-sm leading-relaxed text-muted sm:px-5">
-                          {answer}
+                    {section.bullets && section.bullets.length > 0 && (
+                      <ul className="mt-4 grid gap-2.5">
+                        {section.bullets.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 rounded-xl border border-gold-border/80 bg-cream/65 px-4 py-3 text-sm leading-relaxed text-navy"
+                          >
+                            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-dark">
+                              <Icon name="check" className="size-3" />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {section.tip && (
+                      <div className="mt-5 flex items-start gap-3 rounded-2xl border border-gold/35 bg-gold-tint p-4 text-sm text-navy">
+                        <Icon
+                          name="info"
+                          className="mt-0.5 size-5 shrink-0 text-gold-dark"
+                        />
+                        <p className="leading-relaxed">
+                          <strong>Pro tip:</strong> {section.tip}
                         </p>
-                      </details>
-                    ))}
-                  </div>
-                </section>
-              )}
-            </div>
+                      </div>
+                    )}
+                  </section>
+                ))}
+              </div>
+            )}
+
+            {/* Article FAQ Section */}
+            {post.faqs.length > 0 && (
+              <section id="article-faq" className="scroll-mt-28 border-t border-line py-8">
+                <h2 className="text-2xl font-bold tracking-tight text-navy">
+                  Frequently Asked Questions
+                </h2>
+                <div className="mt-4 grid gap-2.5">
+                  {post.faqs.map(({ question, answer }) => (
+                    <details
+                      key={question}
+                      className="group rounded-xl border border-line bg-cream/45 open:bg-white"
+                    >
+                      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-3 text-sm font-bold text-navy sm:px-5">
+                        {question}
+                        <Icon
+                          name="plus"
+                          className="size-[18px] shrink-0 text-gold-dark transition-transform group-open:rotate-45"
+                        />
+                      </summary>
+                      <p className="px-4 pb-4 text-sm leading-relaxed text-muted sm:px-5">
+                        {answer}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Bottom Section Matching Reference Image 2 */}
             <div className="border-t border-line pt-6">
@@ -403,16 +410,16 @@ export default function BlogDetailPageView({
                 >
                   <Link
                     href={getBlogPostPath(related)}
-                    className="block overflow-hidden bg-navy-deep"
+                    className="block aspect-video w-full overflow-hidden bg-white"
                   >
                     <img
                       src={related.image}
-                      width={1280}
-                      height={720}
+                      width={1200}
+                      height={675}
                       alt={related.imageAlt}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-video w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="block size-full object-contain object-center"
                     />
                   </Link>
                   <div className="flex flex-1 flex-col p-5">

@@ -1,11 +1,7 @@
 import type { MetadataRoute } from 'next'
 import type { RowDataPacket } from 'mysql2/promise'
-import {
-  getAllBlogCategories,
-  getAllBlogPosts,
-  getBlogCategoryPath,
-  getBlogPostPath,
-} from '@/lib/blog'
+import { getBlogCategoryPath, getBlogPostPath } from '@/lib/blog'
+import { getPublishedBlogCategories, getPublishedBlogPosts } from '@/lib/blogDb'
 import { getDbPool } from '@/lib/db'
 import { absoluteUrl } from '@/lib/seo'
 
@@ -39,7 +35,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
     }
   >()
-  let dbBlogEntries: MetadataRoute.Sitemap | null = null
 
   try {
     if (process.env.DATABASE_URL?.trim()) {
@@ -56,23 +51,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ) as MetadataRoute.Sitemap[number]['changeFrequency'],
         })
       }
-
-      const [blogRows] = await pool.query<RowDataPacket[]>(
-        "SELECT slug, updated_at, robots_index FROM blogs WHERE status = 'published' ORDER BY published_at DESC",
-      )
-      if (blogRows.length > 0) {
-        dbBlogEntries = blogRows
-          .filter((r) => Boolean(r.robots_index))
-          .map((r) => ({
-            url: absoluteUrl(`/blog/category/${String(r.slug)}/`),
-            lastModified: new Date(r.updated_at),
-            changeFrequency: 'monthly' as const,
-            priority: 0.7,
-          }))
-      }
     }
   } catch {
-    // Graceful fallback to static sitemap routes if DB is not reachable or migrated yet
+    // Graceful fallback to static page routes if DB is temporarily unreachable
   }
 
   const pages: MetadataRoute.Sitemap = staticRoutes
@@ -90,16 +71,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     })
 
-  const categoryRoutes: MetadataRoute.Sitemap = getAllBlogCategories().map((category) => ({
+  const [categories, posts] = await Promise.all([
+    getPublishedBlogCategories(),
+    getPublishedBlogPosts(),
+  ])
+
+  const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => ({
     url: absoluteUrl(getBlogCategoryPath(category)),
-    lastModified: new Date('2026-12-25'),
+    lastModified: new Date(),
     changeFrequency: 'weekly',
     priority: 0.7,
   }))
 
-  const blogRoutes: MetadataRoute.Sitemap =
-    dbBlogEntries ??
-    getAllBlogPosts().map((post) => ({
+  const blogRoutes: MetadataRoute.Sitemap = posts
+    .filter((post) => post.robotsIndex)
+    .map((post) => ({
       url: absoluteUrl(getBlogPostPath(post)),
       lastModified: new Date(post.updatedAt),
       changeFrequency: 'monthly',

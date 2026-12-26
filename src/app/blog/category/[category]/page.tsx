@@ -3,17 +3,13 @@ import { notFound } from 'next/navigation'
 import JsonLd from '@/components/common/JsonLd'
 import BlogDetailPageView from '@/components/pages/BlogDetailPageView'
 import BlogPageView from '@/components/pages/BlogPageView'
+import { getBlogCategoryPath, getBlogPostPath } from '@/lib/blog'
 import {
-  getAdjacentBlogPosts,
-  getAllBlogCategories,
-  getAllBlogPosts,
-  getBlogCategoryBySlug,
-  getBlogCategoryPath,
-  getBlogCategorySlug,
-  getBlogPostBySlug,
-  getBlogPostPath,
-  getRelatedBlogPosts,
-} from '@/lib/blog'
+  getPublishedAdjacentBlogPosts,
+  getPublishedBlogCategoryBySlug,
+  getPublishedBlogPostBySlug,
+  getPublishedRelatedBlogPosts,
+} from '@/lib/blogDb'
 import {
   ORGANIZATION_ID,
   SITE_NAME,
@@ -27,18 +23,10 @@ import {
   webPageSchema,
 } from '@/lib/seo'
 
+export const dynamic = 'force-dynamic'
+
 interface BlogCategoryRouteProps {
   params: Promise<{ category: string }>
-}
-
-export async function generateStaticParams() {
-  const postParams = getAllBlogPosts().map((post) => ({
-    category: post.slug,
-  }))
-  const categoryParams = getAllBlogCategories().map((category) => ({
-    category: getBlogCategorySlug(category),
-  }))
-  return [...postParams, ...categoryParams]
 }
 
 export async function generateMetadata({
@@ -46,21 +34,44 @@ export async function generateMetadata({
 }: BlogCategoryRouteProps): Promise<Metadata> {
   const { category: param } = await params
 
-  const post = getBlogPostBySlug(param)
+  const post = await getPublishedBlogPostBySlug(param)
   if (post) {
-    return buildPageMetadata({
-      title: post.title,
-      description: post.excerpt,
-      path: getBlogPostPath(post),
+    const metadata = buildPageMetadata({
+      title: post.metaTitle || post.title,
+      description: post.metaDescription || post.excerpt,
+      path: post.canonicalUrl || getBlogPostPath(post),
       ogType: 'article',
-      image: post.image,
+      image: post.ogImage || post.image,
       imageAlt: post.imageAlt,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
     })
+
+    return {
+      ...metadata,
+      robots: {
+        index: post.robotsIndex,
+        follow: post.robotsFollow,
+      },
+      openGraph: metadata.openGraph
+        ? {
+            ...metadata.openGraph,
+            title: post.ogTitle || post.metaTitle || post.title,
+            description: post.ogDescription || post.metaDescription || post.excerpt,
+          }
+        : undefined,
+      twitter: metadata.twitter
+        ? {
+            ...metadata.twitter,
+            title: post.twitterTitle || post.metaTitle || post.title,
+            description:
+              post.twitterDescription || post.metaDescription || post.excerpt,
+          }
+        : undefined,
+    }
   }
 
-  const matchedCategory = getBlogCategoryBySlug(param)
+  const matchedCategory = await getPublishedBlogCategoryBySlug(param)
   if (matchedCategory) {
     return buildPageMetadata({
       title: `${matchedCategory} – Gold Guides & Articles`,
@@ -81,20 +92,34 @@ export default async function BlogCategoryOrDetailPage({
   const { category: param } = await params
 
   // 1. Literal article route: /blog/category/<post-slug>/
-  const post = getBlogPostBySlug(param)
+  const post = await getPublishedBlogPostBySlug(param)
   if (post) {
-    const relatedPosts = getRelatedBlogPosts(post.slug, 3)
-    const { prev, next } = getAdjacentBlogPosts(post.slug)
+    const [relatedPosts, { prev, next }] = await Promise.all([
+      getPublishedRelatedBlogPosts(post.slug, 3),
+      getPublishedAdjacentBlogPosts(post.slug),
+    ])
     const postPath = getBlogPostPath(post)
-    const canonicalUrl = absoluteUrl(postPath)
+    const canonicalUrl = absoluteUrl(post.canonicalUrl || postPath)
+
+    let customSchema: Record<string, unknown> | null = null
+    if (post.schemaJson?.trim()) {
+      try {
+        const parsed = JSON.parse(post.schemaJson)
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          customSchema = parsed as Record<string, unknown>
+        }
+      } catch {
+        customSchema = null
+      }
+    }
 
     const structuredData = jsonLdGraph([
       {
         '@type': 'WebPage',
         '@id': `${canonicalUrl}#webpage`,
         url: canonicalUrl,
-        name: post.title,
-        description: post.excerpt,
+        name: post.metaTitle || post.title,
+        description: post.metaDescription || post.excerpt,
         inLanguage: 'en-US',
         isPartOf: { '@id': WEBSITE_ID },
       },
@@ -136,6 +161,7 @@ export default async function BlogCategoryOrDetailPage({
         { name: post.title, path: postPath },
       ]),
       ...(post.faqs.length > 0 ? [faqSchema(post.faqs)] : []),
+      ...(customSchema ? [customSchema] : []),
     ])
 
     return (
@@ -152,7 +178,7 @@ export default async function BlogCategoryOrDetailPage({
   }
 
   // 2. Category filter route: /blog/category/<category-slug>/
-  const matchedCategory = getBlogCategoryBySlug(param)
+  const matchedCategory = await getPublishedBlogCategoryBySlug(param)
   if (matchedCategory) {
     const path = getBlogCategoryPath(matchedCategory)
     const title = `${matchedCategory} – Gold Guides & Articles`

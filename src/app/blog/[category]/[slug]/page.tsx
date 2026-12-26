@@ -1,5 +1,8 @@
 import { notFound, permanentRedirect } from 'next/navigation'
-import { getBlogPostByCategoryAndSlug, getBlogPostPath } from '@/lib/blog'
+import { getBlogPostPath } from '@/lib/blog'
+import { getPublishedBlogPostByCategoryAndSlug } from '@/lib/blogDb'
+
+export const dynamic = 'force-dynamic'
 
 interface LegacyNestedBlogPageProps {
   params: Promise<{ category: string; slug: string }>
@@ -13,7 +16,7 @@ export default async function LegacyNestedBlogRedirectPage({
   params,
 }: LegacyNestedBlogPageProps) {
   const { category, slug } = await params
-  const post = getBlogPostByCategoryAndSlug(category, slug)
+  const post = await getPublishedBlogPostByCategoryAndSlug(category, slug)
   if (!post) notFound()
   permanentRedirect(getBlogPostPath(post))
 }

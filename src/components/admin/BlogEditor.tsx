@@ -564,13 +564,22 @@ export default function BlogEditor({ blogId }: { blogId?: number }) {
           </AdminCard>
 
           <AdminCard className="space-y-4">
-            <h2 className="text-base font-extrabold text-navy">Featured Image</h2>
+            <div>
+              <h2 className="text-base font-extrabold text-navy">Featured Image</h2>
+              <p className="mt-0.5 text-[11px] text-muted">
+                Recommended: 1200 × 675 px WebP (16:9 ratio — displays full without cropping)
+              </p>
+            </div>
             {form.featuredImageUrl && (
-              <img
-                src={form.featuredImageUrl}
-                alt={form.featuredImageAlt || 'Featured preview'}
-                className="aspect-video w-full rounded-xl border border-line object-cover"
-              />
+              <div className="aspect-video w-full overflow-hidden rounded-xl border border-line bg-cream/40">
+                <img
+                  src={form.featuredImageUrl}
+                  width={1200}
+                  height={675}
+                  alt={form.featuredImageAlt || 'Featured preview'}
+                  className="block size-full object-contain object-center"
+                />
+              </div>
             )}
             <div className="flex gap-2">
               <input

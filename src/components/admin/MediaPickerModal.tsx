@@ -122,11 +122,11 @@ export default function MediaPickerModal({
                   }}
                   className="group relative overflow-hidden rounded-xl border border-line bg-cream text-left transition-all hover:border-gold hover:shadow-md"
                 >
-                  <div className="aspect-video w-full overflow-hidden bg-navy-deep/5">
+                  <div className="aspect-video w-full overflow-hidden bg-white">
                     <img
                       src={item.url}
                       alt={item.altText || item.originalName}
-                      className="size-full object-cover transition-transform group-hover:scale-105"
+                      className="block size-full object-contain object-center"
                     />
                   </div>
                   <p className="truncate px-2.5 py-2 text-[11px] font-semibold text-navy">

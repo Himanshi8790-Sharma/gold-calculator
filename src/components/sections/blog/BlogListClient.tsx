@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  blogCategories,
   formatBlogDate,
   getBlogCategoryPath,
   getBlogPostPath,
@@ -15,26 +14,41 @@ import Icon from "@/components/common/Icon";
 
 interface BlogListClientProps {
   posts: readonly BlogPost[];
+  categories?: readonly string[];
   initialCategory?: "All" | BlogCategory;
 }
 
 export default function BlogListClient({
   posts,
+  categories,
   initialCategory = "All",
 }: BlogListClientProps) {
   const selectedCategory = initialCategory;
   const [query, setQuery] = useState("");
 
+  const availableCategories = useMemo(() => {
+    const unique = new Set<string>();
+    if (categories && categories.length > 0) {
+      for (const c of categories) {
+        if (c && c !== "All") unique.add(c);
+      }
+    }
+    for (const p of posts) {
+      if (p.category && p.category !== "All") unique.add(p.category);
+    }
+    return ["All", ...Array.from(unique)];
+  }, [categories, posts]);
+
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { All: posts.length };
-    for (const category of blogCategories) {
+    for (const category of availableCategories) {
       if (category === "All") continue;
       counts[category] = posts.filter(
         (post) => post.category === category,
       ).length;
     }
     return counts;
-  }, [posts]);
+  }, [availableCategories, posts]);
 
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -151,7 +165,7 @@ export default function BlogListClient({
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-2.5">
-              {blogCategories.map((category) => {
+              {availableCategories.map((category) => {
                 const active = selectedCategory === category;
                 return (
                   <Link
@@ -215,19 +229,19 @@ export default function BlogListClient({
 
           {/* Featured Lead Article */}
           {featuredPost && (
-            <article className="group mb-8 grid overflow-hidden rounded-3xl border border-gold-border bg-cream/55 shadow-[0_10px_30px_rgba(23,37,84,0.06)] transition-all hover:border-gold md:grid-cols-[1.08fr_1fr]">
+            <article className="group mb-8 grid items-center overflow-hidden rounded-3xl border border-gold-border bg-cream/55 shadow-[0_10px_30px_rgba(23,37,84,0.06)] transition-all hover:border-gold md:grid-cols-[1.08fr_1fr]">
               <Link
                 href={getBlogPostPath(featuredPost)}
-                className="relative block overflow-hidden bg-navy-deep"
+                className="relative block aspect-video w-full overflow-hidden bg-white"
               >
                 <img
                   src={featuredPost.image}
-                  width={1280}
-                  height={720}
+                  width={1200}
+                  height={675}
                   alt={featuredPost.imageAlt}
                   fetchPriority="high"
                   decoding="async"
-                  className="aspect-video h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="block size-full object-contain object-center"
                 />
                 <span className="absolute top-4 left-4 rounded-full bg-gold px-3 py-1 text-[11px] font-bold text-navy-deep">
                   Featured Guide
@@ -305,16 +319,16 @@ export default function BlogListClient({
                 >
                   <Link
                     href={getBlogPostPath(post)}
-                    className="block overflow-hidden bg-navy-deep"
+                    className="block aspect-video w-full overflow-hidden bg-white"
                   >
                     <img
                       src={post.image}
-                      width={1280}
-                      height={720}
+                      width={1200}
+                      height={675}
                       alt={post.imageAlt}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-video w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="block size-full object-contain object-center"
                     />
                   </Link>
 

@@ -126,11 +126,11 @@ export default function MediaLibraryManager() {
                 key={item.id}
                 className="flex flex-col overflow-hidden rounded-2xl border border-line bg-cream/40"
               >
-                <div className="aspect-video w-full overflow-hidden bg-navy-deep/5">
+                <div className="aspect-video w-full overflow-hidden bg-white">
                   <img
                     src={item.url}
                     alt={item.altText || item.originalName}
-                    className="size-full object-cover"
+                    className="block size-full object-contain object-center"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-3.5">

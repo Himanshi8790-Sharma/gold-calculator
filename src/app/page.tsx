@@ -9,6 +9,8 @@ import {
   webPageSchema,
 } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 const pageTitle =
   "Gold Calculator – Live Gold Value by Weight & Purity | GoldCalculator.us.com";
 const pageDescription =

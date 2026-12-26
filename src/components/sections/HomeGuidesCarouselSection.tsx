@@ -107,16 +107,16 @@ export default function HomeGuidesCarouselSection({
               >
                 <Link
                   href={getBlogPostPath(post)}
-                  className="relative block overflow-hidden bg-navy-deep"
+                  className="relative block aspect-video w-full overflow-hidden bg-white"
                 >
                   <img
                     src={post.image}
-                    width={1280}
-                    height={720}
+                    width={1200}
+                    height={675}
                     alt={post.imageAlt}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-video w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="block size-full object-contain object-center"
                   />
                   <span className="absolute top-3 left-3 rounded-full bg-navy/90 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
                     {post.category}
